@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>capi afiş 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FCFCF7; --grid: #DEE6EE; --ink: #1A2434; --soft: #5A6A80; --red: #E8344E;
+    --bio: #B6F03C; --kim: #FF5FA2; --mat: #6CCBFF; --alm: #FFC93C; --edb: #C3A6FF; --ing: #FF9F5A;
+    --display: "Bricolage Grotesque", sans-serif; --body: "Work Sans", sans-serif; --hand: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1190px; height: 1684px; overflow: hidden; }
+  .poster {
+    position: relative; width: 1190px; height: 1684px; overflow: hidden;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+    background-size: 34px 34px; color: var(--ink); font-family: var(--body);
+    padding: 76px 86px 0 128px;
+  }
+  .poster::before { content: ""; position: absolute; left: 88px; top: 0; bottom: 0; width: 3px; background: var(--red); }
+  .hl { background-image: linear-gradient(to top, var(--c, var(--bio)) 0 86%, transparent 86%); padding: 0 .1em; }
+
+  /* üst: afiş 2'nin logosu + afiş 1'in rozeti */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 46px; letter-spacing: -.03em; line-height: 1; }
+  .badge { border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); background: var(--alm); padding: 12px 20px; font-family: var(--display); font-weight: 800; font-size: 24px; transform: rotate(3deg); }
+
+  h1 { font-family: var(--display); font-weight: 800; font-size: 124px; line-height: .96; letter-spacing: -.045em; margin: 72px 0 0; }
+  .sub { font-size: 30px; color: var(--soft); margin: 26px 0 0; }
+
+  /* ders kartları: yalnızca adlar */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+  .card { background: var(--paper); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 24px 22px; }
+  .card b { font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -.02em; }
+
+  h2 { font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -.02em; margin: 60px 0 22px; }
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; padding: 0; margin: 0; list-style: none; max-width: 690px; }
+  .feats li { font-size: 21px; line-height: 1.35; padding-left: 34px; position: relative; }
+  .feats li::before { content: "✓"; position: absolute; left: 0; top: -1px; font-family: var(--display); font-weight: 800; color: #1E9E5A; font-size: 24px; }
+  .feats li b { font-weight: 600; }
+
+  /* Mikey kupayla */
+  .mikey { position: absolute; right: 56px; top: 990px; width: 330px; height: 280px; }
+  .mikey img { position: absolute; left: 0; bottom: 0; width: 330px; }
+  .mikey .cup { position: absolute; right: -8px; bottom: 55px; font-size: 104px; line-height: 1; font-family: "Noto Color Emoji", sans-serif; transform: rotate(6deg); }
+  .mikey .spark { position: absolute; font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+  .tag { position: absolute; right: 250px; top: 948px; font-family: var(--hand); font-weight: 700; font-size: 40px; color: var(--red); transform: rotate(-6deg); }
+  .tag svg { position: absolute; left: 92px; top: 30px; overflow: visible; }
+
+  /* alt bar + küçük, gerçekten bakan kapibara */
+  .cta { position: absolute; left: 128px; right: 86px; bottom: 110px; height: 200px; display: flex; align-items: center; gap: 36px; background: var(--ink); color: var(--paper); padding: 0 34px; box-shadow: 8px 8px 0 var(--red); z-index: 1; }
+  .cta .qr { width: 146px; height: 146px; background: #fff; padding: 12px; color: var(--ink); flex: none; }
+  .cta .qr svg { width: 100%; height: 100%; display: block; }
+  .cta b { font-family: var(--display); font-weight: 800; font-size: 54px; letter-spacing: -.03em; display: block; line-height: 1.05; }
+  .cta .url { font-size: 30px; margin-top: 12px; display: block; color: var(--alm); font-weight: 600; }
+  .peek { position: absolute; left: 330px; bottom: 283px; width: 200px; z-index: 2; }
+
+  .foot { position: absolute; left: 128px; right: 86px; bottom: 36px; display: flex; justify-content: space-between; align-items: baseline; font-size: 19px; color: var(--soft); }
+  .foot .motto { font-family: var(--display); font-weight: 700; font-size: 26px; color: var(--ink); letter-spacing: -.01em; }
+  .foot .sig { font-family: var(--hand); font-weight: 700; color: var(--ink); font-size: 32px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="top">
+    <div class="brand">capi</div>
+    <div class="badge">Ücretsiz!</div>
+  </div>
+
+  <h1>Yazılıya<br><span class="hl">hazır mısın</span>?</h1>
+  <p class="sub">10. sınıf dersleri için kısa testler ve konu anlatımları.</p>
+
+  <div class="grid">
+    <div class="card"><b class="hl" style="--c:var(--bio)">Biyoloji</b></div>
+    <div class="card"><b class="hl" style="--c:var(--kim)">Kimya</b></div>
+    <div class="card"><b class="hl" style="--c:var(--mat)">Matematik</b></div>
+    <div class="card"><b class="hl" style="--c:var(--alm)">Almanca</b></div>
+    <div class="card"><b class="hl" style="--c:var(--edb)">Edebiyat</b></div>
+    <div class="card"><b class="hl" style="--c:var(--ing)">İngilizce</b></div>
+  </div>
+
+  <h2>Neler var?</h2>
+  <ul class="feats">
+    <li><b>Konu anlatımı:</b> Mikey ile adım adım</li>
+    <li><b>Her cevaba</b> açıklama ve geri bildirim</li>
+    <li><b>Çoktan seçmeli,</b> boşluk doldurma, eşleştirme…</li>
+    <li><b>Dinleme</b> ve cümle kurma (Almanca, İngilizce)</li>
+    <li><b>Açık uçlu sorular:</b> puan anahtarıyla kendini değerlendir</li>
+    <li><b>Kelime ipuçları:</b> dokun, anlamını gör</li>
+    <li><b>Boş bırak:</b> bilmediğin soru ortalamanı düşürmez</li>
+    <li><b>İlerleme takibi</b> ve günlük seri</li>
+  </ul>
+
+  <div class="tag">bu Mikey<svg width="70" height="60" viewBox="0 0 70 60"><path d="M4 6 C 30 4, 48 24, 50 62 M38 50 L 50 64 L 60 50" fill="none" stroke="#E8344E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mikey">
+    <img src="capy-hands.png" alt="">
+    <span class="cup">🏆</span>
+    <span class="spark" style="right:84px; top:52px; font-size:36px; transform:rotate(-12deg)">✨</span>
+    <span class="spark" style="right:-30px; top:40px; font-size:30px">✨</span>
+  </div>
+
+  <img class="peek" src="capy-peek-hd.png" alt="">
+  <div class="cta">
+    <div class="qr"></div>
+    <div>
+      <b>Hemen çalışmaya başla</b>
+      <span class="url">ahmojunior.github.io/capi</span>
+    </div>
+  </div>
+
+  <div class="foot"><span class="motto">OAL’den, OAL için.</span><span><span class="sig">ahmojunior</span> tarafından yapıldı</span></div>
+</div>
+<script>
+fetch("qr.svg").then(r => r.text()).then(t => { document.querySelectorAll(".qr").forEach(q => q.innerHTML = t); });
+</script>
+</body>
+</html>
