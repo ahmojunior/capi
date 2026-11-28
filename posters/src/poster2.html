@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>capi afiş 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FCFCF7; --grid: #DEE6EE; --ink: #1A2434; --soft: #5A6A80; --red: #E8344E;
+    --bio: #B6F03C; --kim: #FF5FA2; --mat: #6CCBFF; --alm: #FFC93C; --edb: #C3A6FF; --ing: #FF9F5A;
+    --display: "Bricolage Grotesque", sans-serif; --body: "Work Sans", sans-serif; --hand: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1190px; height: 1684px; overflow: hidden; }
+  .poster {
+    position: relative; width: 1190px; height: 1684px; overflow: hidden;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+    background-size: 34px 34px; color: var(--ink); font-family: var(--body);
+    padding: 84px 90px 0 136px;
+  }
+  .poster::before { content: ""; position: absolute; left: 92px; top: 0; bottom: 0; width: 3px; background: var(--red); }
+  .hl { background-image: linear-gradient(to top, var(--c, var(--bio)) 0 86%, transparent 86%); padding: 0 .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  .brand { font-family: var(--display); font-weight: 800; font-size: 46px; letter-spacing: -.03em; line-height: 1; }
+
+  h1 { font-family: var(--display); font-weight: 800; font-size: 186px; line-height: .92; letter-spacing: -.05em; margin: 160px 0 0; }
+  .sub { font-size: 34px; line-height: 1.35; color: var(--soft); margin: 40px 0 0; }
+  .sub b { color: var(--ink); font-weight: 600; }
+
+  .subjects { display: flex; flex-wrap: wrap; gap: 18px 26px; margin: 100px 0 0; padding: 0; list-style: none; max-width: 940px; }
+  .subjects li { font-family: var(--display); font-weight: 800; font-size: 60px; letter-spacing: -.025em; line-height: 1.1; }
+
+  .cta { position: absolute; left: 136px; right: 90px; bottom: 120px; height: 250px; display: flex; align-items: center; gap: 40px; background: var(--ink); color: var(--paper); padding: 0 44px; box-shadow: 10px 10px 0 var(--red); }
+  .peek { position: absolute; right: 110px; bottom: 317px; width: 380px; z-index: 2; }
+  .qr { width: 172px; height: 172px; background: #fff; padding: 14px; color: var(--ink); flex: none; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .cta b { font-family: var(--display); font-weight: 800; font-size: 50px; letter-spacing: -.02em; display: block; line-height: 1; color: var(--alm); }
+  .cta span { display: block; font-size: 24px; margin-top: 16px; opacity: .8; }
+
+  .credit { position: absolute; right: 90px; bottom: 44px; font-size: 19px; color: var(--soft); }
+  .credit i { font-family: var(--hand); font-style: normal; font-weight: 700; color: var(--ink); font-size: 30px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="brand">capi</div>
+
+  <h1>Yazılıya<br><span class="hl">hazır mısın</span>?</h1>
+  <p class="sub">10. sınıf için <b>1173 soru.</b> Her cevabın açıklaması,<br>her konunun anlatımı içinde.</p>
+
+  <ul class="subjects">
+    <li><span class="hl" style="--c:var(--bio)">Biyoloji</span></li>
+    <li><span class="hl" style="--c:var(--kim)">Kimya</span></li>
+    <li><span class="hl" style="--c:var(--mat)">Matematik</span></li>
+    <li><span class="hl" style="--c:var(--alm)">Almanca</span></li>
+    <li><span class="hl" style="--c:var(--edb)">Edebiyat</span></li>
+    <li><span class="hl" style="--c:var(--ing)">İngilizce</span></li>
+  </ul>
+
+  <img class="peek" src="capy-peek-hd.png" alt="">
+  <div class="cta">
+    <div class="qr"></div>
+    <div>
+      <b>ahmojunior.github.io/capi</b>
+      <span>Ücretsiz · üyelik yok · telefonda çalışır</span>
+    </div>
+  </div>
+
+  <div class="credit"><i>ahmojunior</i> tarafından yapıldı</div>
+</div>
+<script>
+fetch("qr.svg").then(r => r.text()).then(t => { document.querySelectorAll(".qr").forEach(q => q.innerHTML = t); });
+</script>
+</body>
+</html>
