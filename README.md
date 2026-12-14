@@ -10,7 +10,7 @@
 
 ## <div align="center">About the Project</div>
 
-**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, and English with short, interactive quizzes. Choose a subject, practice across all its topics or focus on one, and review explanations after each answer.
+**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, and English with short, interactive quizzes. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
 
 ## <div align="center">Features</div>
 
@@ -72,6 +72,10 @@ See your topic accuracy and daily study streak. Progress is saved in your browse
 
 ## <div align="center">Question Banks</div>
 
+Each subject has separate content for each written exam. The current questions and lessons belong to the first exam and live in `docs/yazili-1/`; the second exam's files are in `docs/yazili-2/` and are still empty, so that exam shows *Yakında eklenecek* until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+
+First exam (*1. Dönem 1. Yazılı*):
+
 - **Biology:** 90 questions across 4 topics
 - **Chemistry:** 201 questions across 7 topics
 - **Math:** 192 questions across 6 topics
@@ -79,7 +83,7 @@ See your topic accuracy and daily study streak. Progress is saved in your browse
 - **Literature:** 244 questions across 12 topics
 - **English:** 234 questions across 12 topics
 
-Question banks live in `docs/questions-bio.json`, `docs/questions-kim.json`, `docs/questions-mat.json`, `docs/questions-alm.json`, `docs/questions-edb.json`, and `docs/questions-ing.json`. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
+Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json`. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
 
 | Type | Answer data |
 | --- | --- |
@@ -93,7 +97,7 @@ Question banks live in `docs/questions-bio.json`, `docs/questions-kim.json`, `do
 
 Any question can also carry an optional `fig` (a figure as a list of drawing commands) or `table` (`h` for the header row and `r` for the rows), a `gold` flag (`true` for golden exam questions), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
 
-Topic lessons live in `docs/lessons-bio.json`, `docs/lessons-kim.json`, `docs/lessons-mat.json`, `docs/lessons-alm.json`, `docs/lessons-edb.json`, and `docs/lessons-ing.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
+Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, and `lessons-ing.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
 
 The app validates question and lesson entries when loading them and skips invalid entries.
 
@@ -120,19 +124,34 @@ docs/
 ├── glossary-alm.json
 ├── glossary-edb.json
 ├── glossary-ing.json
+├── img/
 ├── index.html
-├── lessons-alm.json
-├── lessons-bio.json
-├── lessons-edb.json
-├── lessons-ing.json
-├── lessons-kim.json
-├── lessons-mat.json
-├── questions-alm.json
-├── questions-bio.json
-├── questions-edb.json
-├── questions-ing.json
-├── questions-kim.json
-└── questions-mat.json
+├── yazili-1/
+│   ├── lessons-alm.json
+│   ├── lessons-bio.json
+│   ├── lessons-edb.json
+│   ├── lessons-ing.json
+│   ├── lessons-kim.json
+│   ├── lessons-mat.json
+│   ├── questions-alm.json
+│   ├── questions-bio.json
+│   ├── questions-edb.json
+│   ├── questions-ing.json
+│   ├── questions-kim.json
+│   └── questions-mat.json
+└── yazili-2/
+    ├── lessons-alm.json
+    ├── lessons-bio.json
+    ├── lessons-edb.json
+    ├── lessons-ing.json
+    ├── lessons-kim.json
+    ├── lessons-mat.json
+    ├── questions-alm.json
+    ├── questions-bio.json
+    ├── questions-edb.json
+    ├── questions-ing.json
+    ├── questions-kim.json
+    └── questions-mat.json
 ```
 
 <div align="center">

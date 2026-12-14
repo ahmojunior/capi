@@ -143,6 +143,10 @@
   }
   .subject:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
   .subject .count { display: block; font-family: var(--body); font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--ink-soft); margin-top: 6px; }
+  .subject.exam { font-size: 24px; }
+  .subject.exam:disabled { cursor: default; box-shadow: none; border-style: dashed; color: var(--ink-soft); }
+  .subject.exam:disabled:active { transform: none; }
+  .examtag { font-size: 14px; color: var(--ink-soft); margin: -6px 0 14px; }
 
   .scribble { font-size: 14px; color: var(--ink-soft); padding-top: 12px; margin: 0; }
 
@@ -682,6 +686,12 @@ const SUBJECTS = [
     listenHint: "“forty-two” → 42, “seven thirty” → 7:30",
     goldNote: "kitaptaki kelime listesi", goldTag: "★ Kelime listesi" }
 ];
+// her dersin soruları ve konu anlatımları yazılıya göre ayrı klasörde durur: yazili-1/, yazili-2/ ...
+// sözlükler (glossary) yazılılar arasında ortaktır
+const EXAMS = [
+  { n: 1, name: "1. Dönem 1. Yazılı", dir: "yazili-1/" },
+  { n: 2, name: "1. Dönem 2. Yazılı", dir: "yazili-2/" }
+];
 // sözlük ve karşılaştırmalar için küçük harf dönüşümü: Almanca ve İngilizcede "I" → "i", Türkçede "I" → "ı"
 function subjectLocale(key) {
   const s = SUBJECTS.find(x => x.key === key);
@@ -700,8 +710,19 @@ if ("ResizeObserver" in window) {
   }).observe(foot);
 }
 
+// examBanks[n][ders] ve examLessons[n][ders]: tüm yazılıların verisi;
+// banks ve lessons o an seçili yazılının verisini gösterir
+let examBanks = {};
+let examLessons = {};
+let exam = 1;
 let banks = {};
 let lessons = {};
+function useExam(n) {
+  exam = n;
+  banks = examBanks[n] || {};
+  lessons = examLessons[n] || {};
+}
+function examOf(n) { return EXAMS.find(e => e.n === n); }
 let glossaries = {};
 let loadErrors = [];
 let state = null;
@@ -792,18 +813,29 @@ function validTable(t) {
 }
 
 async function loadBanks() {
-  for (const s of SUBJECTS) {
+  for (const ex of EXAMS) {
+    useExam(ex.n);
+    examBanks[ex.n] = banks = {};
+    examLessons[ex.n] = lessons = {};
+    for (const s of SUBJECTS) await loadSubject(s, ex);
+  }
+  useExam(1);
+  if (loadErrors.length) console.warn("Soru bankası uyarıları:\n" + loadErrors.join("\n"));
+}
+async function loadSubject(s, ex) {
+  const tag = ex.n > 1 ? " (" + ex.name + ")" : "";
+  {
     try {
-      const res = await fetch(s.file, { cache: "no-store" });
+      const res = await fetch(ex.dir + s.file, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      banks[s.key] = data.filter((q, i) => validate(q, i, s.key));
+      banks[s.key] = data.filter((q, i) => validate(q, i, s.key + tag));
     } catch (e) {
       banks[s.key] = [];
-      loadErrors.push(s.name + " yüklenemedi: " + e.message);
+      loadErrors.push(s.name + tag + " yüklenemedi: " + e.message);
     }
     // kelime sözlüğü isteğe bağlıdır: yoksa kelimelerin altı çizilmez
-    if (s.glossary) {
+    if (s.glossary && !glossaries[s.key]) {
       try {
         const res = await fetch(s.glossary, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -817,7 +849,7 @@ async function loadBanks() {
     }
     // konu anlatımı isteğe bağlıdır: dosya yoksa düğme görünmez
     try {
-      const res = await fetch(s.lessons, { cache: "no-store" });
+      const res = await fetch(ex.dir + s.lessons, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       lessons[s.key] = {};
@@ -827,7 +859,7 @@ async function loadBanks() {
         steps.forEach(st => {
           if (st.check != null) {
             const ok = [].concat(st.check).filter(validCheck);
-            if (ok.length < [].concat(st.check).length) loadErrors.push(s.key + " ders " + unit + ": geçersiz check atlandı");
+            if (ok.length < [].concat(st.check).length) loadErrors.push(s.key + tag + " ders " + unit + ": geçersiz check atlandı");
             st.check = ok;
           }
         });
@@ -835,10 +867,9 @@ async function loadBanks() {
       }
     } catch (e) {
       lessons[s.key] = {};
-      loadErrors.push(s.name + " konu anlatımı yüklenemedi: " + e.message);
+      loadErrors.push(s.name + tag + " konu anlatımı yüklenemedi: " + e.message);
     }
   }
-  if (loadErrors.length) console.warn("Soru bankası uyarıları:\n" + loadErrors.join("\n"));
 }
 
 /* ---------- yardımcılar ---------- */
@@ -1179,16 +1210,15 @@ function renderHome() {
   app.appendChild(el("p", { class: "credit" }, [
     el("span", { class: "hand", text: "ahmojunior.  " }), "ㅤtarafından yapıldı"
   ]));
-  app.appendChild(el("p", { class: "hero-note", text: "Bir ders seç, 10 soruluk tur başlasın." }));
+  app.appendChild(el("p", { class: "hero-note", text: "Bir ders seç, sonra çalışacağın yazılıyı seç." }));
 
   if (loadErrors.length) {
     app.appendChild(el("p", { class: "warn", text: loadErrors.length + " soru uyarısı var, ayrıntısı tarayıcı konsolunda." }));
   }
 
   for (const s of SUBJECTS) {
-    const b = el("button", { class: "subject", "data-subject": s.key, onclick: () => renderSubject(s.key) }, [
-      highlight(s.name),
-      el("span", { class: "count", text: banks[s.key].length + " soru" })
+    const b = el("button", { class: "subject", "data-subject": s.key, onclick: () => renderExams(s.key) }, [
+      highlight(s.name)
     ]);
     app.appendChild(b);
   }
@@ -1203,8 +1233,10 @@ function renderHome() {
   }));
 }
 
-function renderSubject(key) {
+// derse tıklanınca: hangi yazılıya çalışılacağı seçilir
+function renderExams(key) {
   closeGloss();
+  state = null;
   const subj = SUBJECTS.find(s => s.key === key);
   setSubject(key);
   foot.hidden = true;
@@ -1212,6 +1244,31 @@ function renderSubject(key) {
 
   app.appendChild(topbar(renderHome));
   app.appendChild(el("h1", { class: "hero" }, [highlight(subj.name)]));
+  app.appendChild(el("p", { class: "hero-note", text: "Hangi yazılıya çalışıyorsun?" }));
+  for (const ex of EXAMS) {
+    const qs = (examBanks[ex.n] || {})[key] || [];
+    const nUnits = new Set(qs.map(q => q.unit)).size;
+    app.appendChild(el("button", {
+      class: "subject exam",
+      disabled: !qs.length,
+      onclick: () => { useExam(ex.n); renderSubject(key); }
+    }, [
+      ex.name,
+      el("span", { class: "count", text: qs.length ? nUnits + " konu" : "Yakında eklenecek" })
+    ]));
+  }
+}
+
+function renderSubject(key) {
+  closeGloss();
+  const subj = SUBJECTS.find(s => s.key === key);
+  setSubject(key);
+  foot.hidden = true;
+  app.innerHTML = "";
+
+  app.appendChild(topbar(() => renderExams(key)));
+  app.appendChild(el("h1", { class: "hero" }, [highlight(subj.name)]));
+  app.appendChild(el("p", { class: "examtag", text: examOf(exam).name }));
   app.appendChild(el("p", { class: "hero-note", text: "Karışık çalış ya da tek konu seç." }));
   const hasLessons = Object.keys(lessons[key] || {}).length > 0;
   if (hasLessons) app.appendChild(buddy("idle", "İstersen önce konuyu ben anlatayım!").row);
@@ -1247,7 +1304,7 @@ function renderSubject(key) {
 // araya hızlı kontrol soruları girer ve ders sonunda kısa bir son kontrol ile kutlama ekranı gelir.
 const LESSON_XP = 10;
 
-function lessonKey(key, unit) { return key + "/" + unit; }
+function lessonKey(key, unit) { return key + (exam > 1 ? "@" + exam : "") + "/" + unit; }
 function lessonDone(key, unit) { return !!(store.les && store.les[lessonKey(key, unit)]); }
 
 // adım içeriğini sırayla gösterilecek parçalara böler
