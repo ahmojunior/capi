@@ -10,7 +10,7 @@
 
 ## <div align="center">About the Project</div>
 
-**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, and English with short, interactive quizzes. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
+**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, and English with short, interactive quizzes, and for preparing for the TÜBİTAK Science Olympiad in computer science. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
 
 ## <div align="center">Features</div>
 
@@ -52,6 +52,17 @@ The English course follows the 10th grade MEB coursebook: *Revision 1* (people, 
 
 All texts are written for the app; they practise the coursebook's vocabulary and structures without copying its reading or listening texts. English words in questions have word hints from `docs/glossary-ing.json`.
 
+### Computer Olympiad Practice
+The **Bilgisayar Olimpiyatı** subject prepares students for the first-stage exam of the TÜBİTAK Science Olympiads in computer science (50 multiple-choice questions in 150 minutes, where four wrong answers cancel one right answer). It is not split into written exams: tapping the subject opens its topics right away. Topics follow the official syllabus:
+
+- **★ Sınav Provası:** original questions in the style of the real exam (dice sums, word arrangements, grouping, greedy pairing, C code tracing, BFS layers), at the top of the topic list. Its lesson explains the exam format and how the net score is calculated.
+- **Math:** counting (permutations, combinations, stars and bars, Stirling numbers, derangements), probability (including Bayes), number theory and number bases, and logic, relations, functions, polynomials, and logarithms.
+- **General ability and algorithms:** rule-based arrangement puzzles, truth-teller puzzles, sequences, and step-by-step procedures such as stacks and queues, binary search, greedy choices, Huffman merging, and the Josephus problem.
+- **Graph theory:** graph basics and representations, BFS and DFS, topological sorting, and strongly connected components, with drawn graphs (directed edges have arrowheads).
+- **C programming:** operators, conditions and loops, arrays and matrices, functions and recursion, pointers and strings, bitwise operations, and structs, unions, enums, preprocessor commands, and files. Code is shown in a monospaced block that keeps its indentation and highlights keywords, strings, numbers, and comments.
+
+At the end of each round the app also shows the net score (*Net = doğru − yanlış / 4*). All questions are written for the app; none are copied from past exams. Every C answer was checked by compiling and running the code with gcc, and every counting answer by brute force.
+
 ### Skipping Questions
 Not sure about an answer? Leave the question blank with **Boş bırak**. The correct answer and explanation are shown right away, skipped questions do not lower your accuracy, and they come back more often in later rounds. Wrong and skipped questions can be repeated together at the end of a round.
 
@@ -72,7 +83,7 @@ See your topic accuracy and daily study streak. Progress is saved in your browse
 
 ## <div align="center">Question Banks</div>
 
-Each subject has separate content for each written exam. The current questions and lessons belong to the first exam and live in `docs/yazili-1/`; the second exam's files are in `docs/yazili-2/` and are still empty, so that exam shows *Yakında eklenecek* until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+Each school subject has separate content for each written exam. The current questions and lessons belong to the first exam and live in `docs/yazili-1/`; the second exam's files are in `docs/yazili-2/` and are still empty, so that exam shows *Yakında eklenecek* until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
 
 First exam (*1. Dönem 1. Yazılı*):
 
@@ -83,7 +94,11 @@ First exam (*1. Dönem 1. Yazılı*):
 - **Literature:** 244 questions across 12 topics
 - **English:** 234 questions across 12 topics
 
-Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json`. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
+Computer Olympiad (*TÜBİTAK Bilim Olimpiyatları · 1. Aşama*), in `docs/olimpiyat/`:
+
+- **Computer Olympiad:** 230 questions across 17 topics
+
+Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json`; the Computer Olympiad bank is `docs/olimpiyat/questions-bil.json`. A subject's `exams` list in `index.html` names the sections it has; subjects without one use the two written exams. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
 
 | Type | Answer data |
 | --- | --- |
@@ -95,9 +110,9 @@ Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json
 | `listen` | `tts` text read aloud and `blanks`, each with a `label` shown next to the box and a numeric `answer`; only digits are compared, so a time such as `7:30` also accepts `7.30` |
 | `write` | `rubric`, a list of scoring points (`t` text and `p` points), and an optional `model` answer |
 
-Any question can also carry an optional `fig` (a figure as a list of drawing commands) or `table` (`h` for the header row and `r` for the rows), a `gold` flag (`true` for golden exam questions), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
+Any question can also carry an optional `fig` (a figure as a list of drawing commands), `table` (`h` for the header row and `r` for the rows), or `code` (a C program shown in a code block; `"mono": true` shows the choices in a monospaced font), a `gold` flag (`true` for golden exam questions), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
 
-Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, and `lessons-ing.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
+Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, and `lessons-ing.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
 
 The app validates question and lesson entries when loading them and skips invalid entries.
 
@@ -126,6 +141,9 @@ docs/
 ├── glossary-ing.json
 ├── img/
 ├── index.html
+├── olimpiyat/
+│   ├── lessons-bil.json
+│   └── questions-bil.json
 ├── yazili-1/
 │   ├── lessons-alm.json
 │   ├── lessons-bio.json

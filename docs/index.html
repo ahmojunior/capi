@@ -27,6 +27,7 @@
     --alm: #FFC93C;
     --edb: #C3A6FF;
     --ing: #FF9F5A;
+    --bil: #3FE0C5;
     --hl: var(--bio);
     --shadow: 3px 3px 0 var(--ink);
     --display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -58,6 +59,7 @@
   [data-subject="alm"] { --hl: var(--alm); }
   [data-subject="edb"] { --hl: var(--edb); }
   [data-subject="ing"] { --hl: var(--ing); }
+  [data-subject="bil"] { --hl: var(--bil); }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -427,6 +429,27 @@
   .fig .fi { fill: var(--ink); }
   .fig .b1 { fill: #8A9AB0; }
   .fig .b2 { fill: #F2994A; }
+  .fig .nd { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .fig .ndh { fill: var(--hl); stroke: var(--ink); stroke-width: 2; }
+  .fig .ed { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+
+  /* C kodu: girinti korunur, uzun satırlar yatay kayar */
+  .code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13.5px; line-height: 1.5; white-space: pre; tab-size: 4; overflow-x: auto;
+    background: color-mix(in srgb, var(--hl) 9%, var(--paper)); color: var(--ink);
+    border: 2px solid var(--ink); border-left-width: 5px; border-left-color: var(--hl); border-radius: 2px;
+    padding: 10px 12px; margin: 12px 0 6px;
+  }
+  .code .kw { font-weight: 700; }
+  .code .ty { font-weight: 700; color: var(--ink-soft); }
+  .code .st { color: var(--green); }
+  .code .nu { color: var(--red); }
+  .code .cm { color: var(--ink-soft); font-style: italic; }
+  .code .pp { color: var(--ink-soft); font-weight: 600; }
+  .miss .code { font-size: 12px; margin: 6px 0; }
+  .lcheck .code { font-size: 12.5px; }
+  .choice .label.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14.5px; white-space: pre-wrap; }
   .tablewrap { overflow-x: auto; margin: 12px 0 4px; }
   .dtable { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 100%; }
   .dtable th, .dtable td { border: 1.5px solid var(--ink-soft); padding: 6px 8px; text-align: center; }
@@ -684,14 +707,23 @@ const SUBJECTS = [
     goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
   { key: "ing", name: "İngilizce", file: "questions-ing.json", lessons: "lessons-ing.json", lang: "en-GB", glossary: "glossary-ing.json", locale: "en",
     listenHint: "“forty-two” → 42, “seven thirty” → 7:30",
-    goldNote: "kitaptaki kelime listesi", goldTag: "★ Kelime listesi" }
+    goldNote: "kitaptaki kelime listesi", goldTag: "★ Kelime listesi" },
+  // olimpiyat dersi yazılılara bölünmez: tek bölümü (exams) olimpiyat/ klasöründedir
+  { key: "bil", name: "Bilgisayar Olimpiyatı", file: "questions-bil.json", lessons: "lessons-bil.json", exams: [3], net: true,
+    goldNote: "sınav tipi sorular", goldTag: "★ Sınav provası" }
 ];
 // her dersin soruları ve konu anlatımları yazılıya göre ayrı klasörde durur: yazili-1/, yazili-2/ ...
 // sözlükler (glossary) yazılılar arasında ortaktır
 const EXAMS = [
   { n: 1, name: "1. Dönem 1. Yazılı", dir: "yazili-1/" },
-  { n: 2, name: "1. Dönem 2. Yazılı", dir: "yazili-2/" }
+  { n: 2, name: "1. Dönem 2. Yazılı", dir: "yazili-2/" },
+  { n: 3, name: "TÜBİTAK Bilim Olimpiyatları · 1. Aşama", dir: "olimpiyat/" }
 ];
+// bir dersin bölümleri: exams verilmemişse iki yazılı
+function subjectExams(s) {
+  const ns = s.exams || [1, 2];
+  return EXAMS.filter(e => ns.includes(e.n));
+}
 // sözlük ve karşılaştırmalar için küçük harf dönüşümü: Almanca ve İngilizcede "I" → "i", Türkçede "I" → "ı"
 function subjectLocale(key) {
   const s = SUBJECTS.find(x => x.key === key);
@@ -803,6 +835,7 @@ function validate(q, i, key) {
   }
   if (q.fig && !validFig(q.fig)) return bad("fig biçimi bozuk");
   if (q.table && !validTable(q.table)) return bad("table biçimi bozuk");
+  if (q.code != null && (typeof q.code !== "string" || !q.code)) return bad("code metin değil");
   return true;
 }
 function validFig(f) {
@@ -817,7 +850,7 @@ async function loadBanks() {
     useExam(ex.n);
     examBanks[ex.n] = banks = {};
     examLessons[ex.n] = lessons = {};
-    for (const s of SUBJECTS) await loadSubject(s, ex);
+    for (const s of SUBJECTS) if (subjectExams(s).includes(ex)) await loadSubject(s, ex);
   }
   useExam(1);
   if (loadErrors.length) console.warn("Soru bankası uyarıları:\n" + loadErrors.join("\n"));
@@ -855,7 +888,7 @@ async function loadSubject(s, ex) {
       lessons[s.key] = {};
       for (const unit in data) {
         const steps = (data[unit] || []).filter(st => st && st.title && st.say &&
-          (!st.fig || validFig(st.fig)) && (!st.table || validTable(st.table)));
+          (!st.fig || validFig(st.fig)) && (!st.table || validTable(st.table)) && (st.code == null || typeof st.code === "string"));
         steps.forEach(st => {
           if (st.check != null) {
             const ok = [].concat(st.check).filter(validCheck);
@@ -1071,8 +1104,31 @@ function renderTable(t) {
   return el("div", { class: "tablewrap" }, [el("table", { class: "dtable" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]);
 }
 function appendMedia(parent, item) {
+  if (item.code) parent.appendChild(codeBlock(item.code));
   if (item.fig) parent.appendChild(renderFig(item.fig));
   if (item.table) parent.appendChild(renderTable(item.table));
+}
+
+/* ---------- C kodu ---------- */
+
+// küçük bir C renklendiricisi: anahtar sözcük, tür, metin, sayı, yorum ve ön işlemci satırları
+const C_KW = new Set("if else for while do switch case default break continue return goto sizeof typedef struct union enum const static extern".split(" "));
+const C_TY = new Set("int char float double void long short unsigned signed FILE NULL".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", { class: "code" }, []);
+  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(^[ \t]*#[^\n]*)|\b(\d+(?:\.\d+)?[uUlLfF]?|0x[0-9a-fA-F]+)\b|\b([A-Za-z_]\w*)\b/gm;
+  let pos = 0, m;
+  const add = (t, cls) => pre.appendChild(cls ? el("span", { class: cls, text: t }) : document.createTextNode(t));
+  while ((m = re.exec(src))) {
+    const cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "pp" : m[4] ? "nu"
+      : C_KW.has(m[5]) ? "kw" : C_TY.has(m[5]) ? "ty" : null;
+    if (!cls) continue;
+    if (m.index > pos) add(src.slice(pos, m.index));
+    add(m[0], cls);
+    pos = m.index + m[0].length;
+  }
+  if (pos < src.length) add(src.slice(pos));
+  return pre;
 }
 
 /* ---------- maskot: Mikey ---------- */
@@ -1159,7 +1215,13 @@ const MIKEY_LINES_ING = {
   happy: ["Well done! Aferin!", "Brilliant!", "Spot on! Tam isabet!", "Awesome!"],
   sad:   ["No worries! Sorun yok.", "Keep going, devam!", "Every little bit helps!"]
 };
-const MIKEY_LINES_BY = { alm: MIKEY_LINES_ALM, edb: MIKEY_LINES_EDB, ing: MIKEY_LINES_ING };
+// Bilgisayar Olimpiyatında Mikey kodu satır satır izlemeyi hatırlatır
+const MIKEY_LINES_BIL = {
+  start: ["Kodu satır satır izle, değişkenleri yaz!", "Önce küçük örnekle dene.", "Emin değilsen boş bırak: 4 yanlış 1 doğruyu götürür."],
+  happy: ["Derlendi, çalıştı!", "Hatasız çıktı!", "Algoritma ustası!"],
+  sad:   ["Bir tablo çizip değişkenleri tekrar izleyelim.", "Bug bulduk, düzeltiriz!"]
+};
+const MIKEY_LINES_BY = { alm: MIKEY_LINES_ALM, edb: MIKEY_LINES_EDB, ing: MIKEY_LINES_ING, bil: MIKEY_LINES_BIL };
 function mikeyLine(kind) {
   let a = MIKEY_LINES[kind];
   const extra = MIKEY_LINES_BY[document.body.dataset.subject];
@@ -1238,6 +1300,9 @@ function renderExams(key) {
   closeGloss();
   state = null;
   const subj = SUBJECTS.find(s => s.key === key);
+  // tek bölümlü derste seçim ekranı atlanır
+  const own = subjectExams(subj);
+  if (own.length === 1) { useExam(own[0].n); renderSubject(key); return; }
   setSubject(key);
   foot.hidden = true;
   app.innerHTML = "";
@@ -1245,7 +1310,7 @@ function renderExams(key) {
   app.appendChild(topbar(renderHome));
   app.appendChild(el("h1", { class: "hero" }, [highlight(subj.name)]));
   app.appendChild(el("p", { class: "hero-note", text: "Hangi yazılıya çalışıyorsun?" }));
-  for (const ex of EXAMS) {
+  for (const ex of subjectExams(subj)) {
     const qs = (examBanks[ex.n] || {})[key] || [];
     const nUnits = new Set(qs.map(q => q.unit)).size;
     app.appendChild(el("button", {
@@ -1266,7 +1331,7 @@ function renderSubject(key) {
   foot.hidden = true;
   app.innerHTML = "";
 
-  app.appendChild(topbar(() => renderExams(key)));
+  app.appendChild(topbar(() => subjectExams(subj).length > 1 ? renderExams(key) : renderHome()));
   app.appendChild(el("h1", { class: "hero" }, [highlight(subj.name)]));
   app.appendChild(el("p", { class: "examtag", text: examOf(exam).name }));
   app.appendChild(el("p", { class: "hero-note", text: "Karışık çalış ya da tek konu seç." }));
@@ -1312,6 +1377,7 @@ function lessonBeats(key, st, si) {
   const beats = [];
   if (st.poem) beats.push({ k: "poem", t: st.poem });
   (st.text || []).forEach(t => beats.push({ k: "text", t }));
+  if (st.code) beats.push({ k: "code" });
   if (st.f && st.f.length) beats.push({ k: "f", f: st.f });
   if (st.list && st.list.length) {
     for (let i = 0; i < st.list.length; i += 3) beats.push({ k: "list", items: st.list.slice(i, i + 3), start: i });
@@ -1358,7 +1424,7 @@ function validCheck(c) {
 function finalChecks(key, unit) {
   const pool = (banks[key] || []).filter(q => q.unit === unit && (q.type === "mc" || q.type === "fill" || q.type === "tf"));
   return shuffle(pool).slice(0, 2).map(q => ({
-    q: q.q, src: q.src, table: q.table, fig: q.fig,
+    q: q.q, src: q.src, table: q.table, fig: q.fig, code: q.code, mono: q.mono,
     choices: q.type === "tf" ? null : q.choices, answer: q.answer, why: q.why
   }));
 }
@@ -1416,6 +1482,7 @@ function renderLesson(key, unit, i) {
   function beatNode(b) {
     if (b.k === "text") return el("p", { text: b.t });
     if (b.k === "poem") return el("p", { class: "poem", text: b.t });
+    if (b.k === "code") return codeBlock(st.code);
     if (b.k === "f") return el("div", { class: "formula" }, b.f.flatMap((t, k) => k ? [el("br"), t] : [t]));
     if (b.k === "list") return el("ul", { class: "beatlist" }, b.items.map(t => el("li", { text: t })));
     if (b.k === "fig") return el("div", {}, [renderFig(st.fig)]);
@@ -1534,7 +1601,7 @@ function lessonCheck(c, mate, practiceOnly, onDone) {
   const box = el("div", { class: "lcheck" }, [el("div", { class: "lchead" }, ["⚡ Hızlı kontrol"])]);
   box.appendChild(el("div", { class: "lcq", text: c.q }));
   if (c.src) box.appendChild(el("div", { class: "lcsrc", text: c.src }));
-  if (c.fig || c.table) appendMedia(box, c);
+  if (c.code || c.fig || c.table) appendMedia(box, c);
   const opts = c.choices
     ? shuffle(c.choices.map((t, idx) => ({ t, v: idx })))
     : [{ t: "Doğru", v: true }, { t: "Yanlış", v: false }];
@@ -1543,7 +1610,7 @@ function lessonCheck(c, mate, practiceOnly, onDone) {
   opts.forEach((o, pos) => {
     const b = el("button", { class: "choice", onclick: () => pick(o, b) }, [
       el("span", { class: "key", text: c.choices ? KEYS[pos] : (o.v ? "D" : "Y") }),
-      el("span", { class: "label", text: o.t })
+      el("span", { class: "label" + (c.mono && c.choices ? " mono" : ""), text: o.t })
     ]);
     b.dataset.v = String(o.v);
     btns.push(b);
@@ -1768,7 +1835,7 @@ function hasAnswer() {
   return false;
 }
 
-function choiceButton(body, label, key, value) {
+function choiceButton(body, label, key, value, mono) {
   const b = el("button", { class: "choice", onclick: () => {
     if (state.answered) return;
     state.sel = value;
@@ -1777,7 +1844,7 @@ function choiceButton(body, label, key, value) {
     refreshCheck();
   } }, [
     el("span", { class: "key", text: key }),
-    el("span", { class: "label", text: label })
+    el("span", { class: "label" + (mono ? " mono" : ""), text: label })
   ]);
   body.appendChild(b);
   return b;
@@ -1785,7 +1852,7 @@ function choiceButton(body, label, key, value) {
 
 function renderChoices(body, q) {
   shuffle(q.choices.map((c, i) => i)).forEach((idx, pos) => {
-    const b = choiceButton(body, q.choices[idx], KEYS[pos], idx);
+    const b = choiceButton(body, q.choices[idx], KEYS[pos], idx, q.mono);
     b.dataset.idx = idx;
   });
 }
@@ -2264,6 +2331,11 @@ function renderResult() {
     el("p", { class: "note", text: missCount === 0 ? "Hepsi doğru."
       : [wrongCount ? wrongCount + " yanlış" : "", skipCount ? skipCount + " boş" : ""].filter(Boolean).join(", ") + "; aşağıda duruyorlar." })
   ]));
+  // olimpiyatta 4 yanlış 1 doğruyu götürür
+  if (SUBJECTS.find(s => s.key === state.key).net) {
+    const net = state.correct - wrongCount / 4;
+    app.appendChild(el("p", { class: "examtag netline", text: "Net: " + net.toLocaleString("tr", { maximumFractionDigits: 2 }) + " · 4 yanlış 1 doğruyu götürür, boşlar götürmez." }));
+  }
   const ratio = state.correct / n;
   const [mood, line] =
     missCount === 0 ? ["happy", "Mükemmel, hepsi doğru!"]
@@ -2296,6 +2368,7 @@ function renderResult() {
       box.appendChild(el("div", { class: "miss" + (skipped ? " skipped" : "") }, [
         el("span", { class: "tag " + (skipped ? "s" : "w"), text: skipped ? "Boş" : "Yanlış" }),
         el("div", { class: "q", text: q.src ? q.q + " " + q.src : q.q }),
+        q.code ? codeBlock(q.code) : "",
         el("div", { class: "a", text: correctText(q) }),
         el("div", { class: "e", text: q.why })
       ]));
