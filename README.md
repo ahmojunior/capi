@@ -79,7 +79,7 @@ Every topic has a short, step-by-step lesson narrated by Mikey. Open it with the
 Mikey, a cheerful little mascot with a round golden head, joins every question and lesson across all subjects. It cheers when you get an answer right, gets sad when you miss one, stays calm when you skip, and celebrates answer streaks and finished rounds.
 
 ### Disclaimer
-When the site is opened in a new tab, a pop-up styled like a workplace safety sign appears: the capybara logo in a yellow hard hat raising a stop hand, drawn like the worker on construction-site signs, and the notice *Bu site yazılıya hazırlıkta birincil kaynak değildir!* Below it is a short legal disclaimer: the site is unofficial and not affiliated with any school, MEB, or TÜBİTAK, its content may contain errors, golden-question tags are only guesses, and it is provided as is. It closes with *Okudum, anladım* (or Esc) and does not appear again until the next visit.
+When the site is opened in a new tab, a pop-up styled like a workplace safety sign appears: the capybara logo dressed as a referee, blowing a whistle and raising a stop hand, and the notice *Bu site yazılıya hazırlıkta birincil kaynak değildir!* Below it is a short legal disclaimer: the site is unofficial and not affiliated with any school, MEB, or TÜBİTAK, its content may contain errors, golden-question tags are only guesses, and it is provided as is. It closes with *Okudum, anladım* (or Esc) and does not appear again until the next visit.
 
 ### Progress Tracking
 See your topic accuracy and daily study streak. Progress is saved in your browser, so it stays available on the same browser and device.
