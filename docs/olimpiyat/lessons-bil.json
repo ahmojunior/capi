@@ -1,0 +1,1756 @@
+{
+ "Sınav Provası": [
+  {
+   "say": "Merhaba! Bilgisayar Olimpiyatı 1. aşamasını birlikte tanıyalım.",
+   "title": "Sınav nasıl bir sınav?",
+   "text": [
+    "TÜBİTAK Bilim Olimpiyatları Bilgisayar 1. aşama sınavı 50 soruluk çoktan seçmeli bir testtir; süre 150 dakikadır, yani soru başına ortalama 3 dakika.",
+    "Herkes aynı soruları çözer. Hesap makinesi ve karalama kâğıdı yasaktır; işlemleri soru kitapçığındaki boşluklarda yaparsın."
+   ],
+   "table": {
+    "h": [
+     "Soru türü",
+     "Ne ölçer?"
+    ],
+    "r": [
+     [
+      "Matematik",
+      "Sayma, olasılık, sayılar, mantık (geometri yok)"
+     ],
+     [
+      "Genel yetenek",
+      "Kurallı yerleştirme, analitik düşünme"
+     ],
+     [
+      "Zekâ",
+      "Örüntü, dizi, bulmaca"
+     ],
+     [
+      "Çizge teorisi",
+      "BFS, DFS, topolojik sıralama, bileşenler"
+     ],
+     [
+      "Algoritma becerisi",
+      "Metinde verilen bir yöntemi adım adım uygulama"
+     ],
+     [
+      "Programlama",
+      "C kodunun çıktısını bulma"
+     ]
+    ]
+   },
+   "tip": "Algoritma sorularında ön bilgi gerekmez: soru metni yöntemi anlatır, sen dikkatle uygularsın."
+  },
+  {
+   "say": "Puanlamada küçük bir tuzak var, dikkat!",
+   "title": "Net hesabı: 4 yanlış 1 doğruyu götürür",
+   "text": [
+    "Her soru eşit puanlıdır. Her 4 yanlış cevap 1 doğru cevabı götürür, boş bırakılan soru ise puanı etkilemez."
+   ],
+   "f": [
+    "Net = Doğru − Yanlış / 4"
+   ],
+   "list": [
+    "5 şıktan ikisini kesin eleyebiliyorsan tahmin etmek ortalamada kazandırır.",
+    "Hiç fikrin yoksa boş bırakmak daha güvenlidir.",
+    "Sorular zorluk sırasında değildir; önce hepsine bir göz at."
+   ],
+   "check": {
+    "q": "36 doğru, 8 yanlış ve 6 boş yapan bir öğrencinin neti kaçtır?",
+    "choices": [
+     "34",
+     "36",
+     "28",
+     "30"
+    ],
+    "answer": 0,
+    "why": "8 yanlış 2 doğruyu götürür: 36 − 8/4 = 34. Boşlar hesaba girmez."
+   }
+  },
+  {
+   "say": "Kod sorularında en iyi dostun bir değişken tablosu.",
+   "title": "Kod sorularına nasıl yaklaşılır?",
+   "text": [
+    "Kod sorularında gcc derleyicisinin kullanıldığı ve gerekli başlık dosyalarının eklendiği varsayılır. Programı kafanda çalıştırırken değişkenlerin değerlerini bir tabloya yaz; her satırdan sonra tabloyu güncelle."
+   ],
+   "code": "int i, s = 0;\nfor (i = 1; i <= 4; i++)\n    s += i * i;\nprintf(\"%d\", s);",
+   "table": {
+    "h": [
+     "i",
+     "s (sonra)"
+    ],
+    "r": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "5"
+     ],
+     [
+      "3",
+      "14"
+     ],
+     [
+      "4",
+      "30"
+     ]
+    ]
+   },
+   "tip": "Döngü bittikten sonra i'nin değeri 5'tir; çıktıyı sorarlarsa unutma!"
+  }
+ ],
+ "Sayma: Permütasyon ve Kombinasyon": [
+  {
+   "say": "Saymanın iki altın kuralıyla başlayalım.",
+   "title": "Toplama ve çarpma kuralı",
+   "text": [
+    "Bir iş ya A yoluyla ya B yoluyla yapılıyorsa (ikisi aynı anda değil) yolların sayıları toplanır.",
+    "Bir iş art arda adımlardan oluşuyorsa her adımın seçenek sayıları çarpılır."
+   ],
+   "f": [
+    "P(n, r) = n! / (n − r)!   (sıralı seçim)",
+    "C(n, r) = n! / (r! · (n − r)!)   (sırasız seçim)"
+   ],
+   "check": {
+    "q": "5 kişiden bir başkan ve bir yardımcı kaç yolla seçilir?",
+    "choices": [
+     "20",
+     "10",
+     "25",
+     "120"
+    ],
+    "answer": 0,
+    "why": "Sıra önemli: başkan için 5, yardımcı için 4 seçenek → 5·4 = 20."
+   }
+  },
+  {
+   "say": "Tekrarlı harfler ve yuvarlak masa, olimpiyatın sevdiği konular.",
+   "title": "Tekrarlı ve dairesel permütasyon",
+   "f": [
+    "Tekrarlı: n! / (a! · b! · ...)",
+    "Yuvarlak masa: (n − 1)!"
+   ],
+   "text": [
+    "ANANAS kelimesinde 6 harf var; A 3 kez, N 2 kez geçiyor: 6! / (3!·2!) = 60 farklı diziliş.",
+    "Yuvarlak masada döndürülen oturuşlar aynı sayılır; bir kişiyi sabitleyip kalanları dizeriz."
+   ],
+   "tip": "\"Yan yana olmasın\" sorularında önce yan yana olanları sayıp tümünden çıkarmak (tümleyen) çoğu zaman en kısa yoldur.",
+   "check": {
+    "q": "5 kişi yuvarlak bir masaya kaç farklı şekilde oturur?",
+    "choices": [
+     "24",
+     "120",
+     "60",
+     "12"
+    ],
+    "answer": 0,
+    "why": "(5 − 1)! = 24."
+   }
+  },
+  {
+   "say": "Şimdi topları kutulara dağıtalım.",
+   "title": "Çubuk–yıldız ve zar toplamları",
+   "text": [
+    "x₁ + x₂ + ... + xₖ = n denkleminin negatif olmayan tamsayı çözümleri, n yıldızı k − 1 çubukla bölmek gibidir."
+   ],
+   "f": [
+    "Negatif olmayan çözüm: C(n + k − 1, k − 1)",
+    "Pozitif çözüm: C(n − 1, k − 1)"
+   ],
+   "list": [
+    "Zar sorularında her zardan 1 çıkarınca denklem negatif olmayan çözüme döner.",
+    "Bir değişken 5'i aşabiliyorsa (zar 6'dan büyük olamaz) o durumları içerme–dışarma ile çıkar."
+   ],
+   "check": {
+    "q": "3 farklı zarın toplamının 6 olduğu kaç sonuç vardır?",
+    "choices": [
+     "10",
+     "6",
+     "15",
+     "20"
+    ],
+    "answer": 0,
+    "why": "Her zardan 1 çıkar: x + y + z = 3 → C(5, 2) = 10."
+   }
+  },
+  {
+   "say": "Son olarak gruplar ve dengesizlik.",
+   "title": "Gruplara ayırma ve kimse yerinde değil",
+   "table": {
+    "h": [
+     "Durum",
+     "Sayı"
+    ],
+    "r": [
+     [
+      "n kişiyi k dolu, isimsiz gruba ayırma",
+      "Stirling S(n, k)"
+     ],
+     [
+      "S(n, 2)",
+      "2ⁿ⁻¹ − 1"
+     ],
+     [
+      "Hiçbiri kendi yerinde değil",
+      "D(n) = (n−1)(D(n−1) + D(n−2))"
+     ],
+     [
+      "D(1), D(2), D(3), D(4), D(5)",
+      "0, 1, 2, 9, 44"
+     ]
+    ]
+   },
+   "f": [
+    "S(n, k) = S(n−1, k−1) + k · S(n−1, k)"
+   ],
+   "tip": "Etiketli k gruba dağıtım (her grup dolu) sayısı k!·S(n, k)'dir. Grup adları önemsizse k!'e bölmeyi unutma."
+  }
+ ],
+ "Olasılık": [
+  {
+   "say": "Olasılık, istenen durumların tüm durumlara oranıdır.",
+   "title": "Temel olasılık",
+   "f": [
+    "P(A) = istenen durum sayısı / tüm durum sayısı",
+    "P(A′) = 1 − P(A)"
+   ],
+   "text": [
+    "Durumların eşit olası olduğundan emin ol: iki zarın toplamı 2 ile 7 eşit olası değildir, ama 36 sıralı sonuç eşit olasıdır."
+   ],
+   "check": {
+    "q": "İki zarın toplamının 2 olma olasılığı kaçtır?",
+    "choices": [
+     "1/36",
+     "1/11",
+     "1/6",
+     "2/36"
+    ],
+    "answer": 0,
+    "why": "Yalnızca (1, 1): 1/36."
+   }
+  },
+  {
+   "say": "Koşullu olasılık ve Bayes, olimpiyatta sık çıkar.",
+   "title": "Koşullu olasılık ve Bayes",
+   "f": [
+    "P(A | B) = P(A ∩ B) / P(B)",
+    "P(A | B) = P(B | A) · P(A) / P(B)"
+   ],
+   "text": [
+    "Bayes sorularında bir tablo kur: grupları (hasta / sağlam, spam / normal) ve olayı (test pozitif, kelime geçiyor) yaz, her hücrenin olasılığını çarparak bul.",
+    "Bağımsız olaylarda P(A ∩ B) = P(A)·P(B) olur."
+   ],
+   "tip": "\"En az bir\" gördüğünde tümleyene bak: P(en az bir) = 1 − P(hiç)."
+  },
+  {
+   "say": "Ortalama ne beklemeliyiz?",
+   "title": "Beklenen değer",
+   "text": [
+    "Beklenen değer, her sonucun olasılığıyla çarpılıp toplanmasıdır. Toplamın beklenen değeri, beklenen değerlerin toplamıdır."
+   ],
+   "f": [
+    "E[X] = Σ x · P(X = x)",
+    "Başarı olasılığı p ise ilk başarıya kadar beklenen deneme: 1 / p"
+   ],
+   "check": {
+    "q": "Hilesiz bir parayla ilk yazıyı görene kadar ortalama kaç atış yapılır?",
+    "choices": [
+     "2",
+     "1",
+     "1,5",
+     "4"
+    ],
+    "answer": 0,
+    "why": "p = 1/2 olduğu için 1/p = 2."
+   }
+  }
+ ],
+ "Sayılar Teorisi": [
+  {
+   "say": "Her şey asal çarpanlarla başlar.",
+   "title": "Bölen sayısı, EBOB ve EKOK",
+   "text": [
+    "n = p₁^a₁ · p₂^a₂ · ... ise pozitif bölen sayısı (a₁ + 1)(a₂ + 1)... olur."
+   ],
+   "f": [
+    "EBOB(a, b) · EKOK(a, b) = a · b",
+    "Öklid: EBOB(a, b) = EBOB(b, a mod b)"
+   ],
+   "check": {
+    "q": "72 = 2³·3² sayısının kaç pozitif böleni vardır?",
+    "choices": [
+     "12",
+     "6",
+     "9",
+     "18"
+    ],
+    "answer": 0,
+    "why": "(3 + 1)(2 + 1) = 12."
+   }
+  },
+  {
+   "say": "Kalanlarla hesap yapmak bilgisayarcıların süper gücü.",
+   "title": "Modüler aritmetik",
+   "text": [
+    "a ≡ b (mod m), a ile b'nin m'ye bölümünden kalanların eşit olması demektir. Toplama ve çarpmada kalanlarla çalışabilirsin."
+   ],
+   "list": [
+    "Son basamak = sayının mod 10'u.",
+    "Kuvvetlerde döngüyü bul: 3'ün son basamakları 3, 9, 7, 1, 3, ...",
+    "C'de % işleci kalanı verir; ama negatif sayıda sonuç negatif olabilir: -7 % 3 = -1."
+   ],
+   "check": {
+    "q": "3¹⁰¹ sayısının son basamağı kaçtır?",
+    "choices": [
+     "3",
+     "9",
+     "7",
+     "1"
+    ],
+    "answer": 0,
+    "why": "Döngü uzunluğu 4; 101 = 4·25 + 1 → döngünün 1. elemanı: 3."
+   }
+  },
+  {
+   "say": "Faktöriyelin sonundaki sıfırlar ve tabanlar.",
+   "title": "Legendre ve sayı tabanları",
+   "f": [
+    "n! içindeki p'nin kuvveti: ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + ..."
+   ],
+   "text": [
+    "Bilgisayar sorularında ikilik (2), sekizlik (8) ve onaltılık (16) tabanlar sık çıkar. Onaltılıkta A = 10, ..., F = 15."
+   ],
+   "table": {
+    "h": [
+     "Onluk",
+     "İkilik",
+     "Onaltılık"
+    ],
+    "r": [
+     [
+      "5",
+      "101",
+      "5"
+     ],
+     [
+      "10",
+      "1010",
+      "A"
+     ],
+     [
+      "15",
+      "1111",
+      "F"
+     ],
+     [
+      "32",
+      "100000",
+      "20"
+     ],
+     [
+      "255",
+      "11111111",
+      "FF"
+     ]
+    ]
+   },
+   "tip": "Bir onaltılık basamak tam 4 ikilik basamağa karşılık gelir: 0x5A = 0101 1010."
+  }
+ ],
+ "Mantık, Bağıntı ve Fonksiyon": [
+  {
+   "say": "Doğruluk tablosu, mantık sorularının anahtarı.",
+   "title": "Önermeler ve bağlaçlar",
+   "table": {
+    "h": [
+     "p",
+     "q",
+     "p ∧ q",
+     "p ∨ q",
+     "p → q"
+    ],
+    "r": [
+     [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ]
+   },
+   "text": [
+    "p → q yalnızca p doğru, q yanlış olduğunda yanlıştır. p → q ≡ p′ ∨ q ≡ q′ → p′ (karşıt ters)."
+   ],
+   "tip": "C'de && \"ve\", || \"veya\", ! \"değil\" demektir; sıfır olmayan her değer doğru sayılır."
+  },
+  {
+   "say": "Bağıntılar küme elemanları arasındaki ilişkilerdir.",
+   "title": "Bağıntı ve özellikleri",
+   "text": [
+    "A kümesinde bağıntı, A × A'nın bir alt kümesidir. n elemanlı kümede 2^(n²) bağıntı vardır."
+   ],
+   "list": [
+    "Yansıyan: her a için (a, a) ∈ R",
+    "Simetrik: (a, b) ∈ R ise (b, a) ∈ R",
+    "Geçişken: (a, b), (b, c) ∈ R ise (a, c) ∈ R",
+    "Yansıyan + simetrik + geçişken = denklik bağıntısı"
+   ],
+   "check": {
+    "q": "2 elemanlı bir kümede kaç farklı bağıntı vardır?",
+    "choices": [
+     "16",
+     "4",
+     "8",
+     "2"
+    ],
+    "answer": 0,
+    "why": "A × A'nın 4 elemanı var: 2⁴ = 16."
+   }
+  },
+  {
+   "say": "Fonksiyonları saymak ve birleştirmek.",
+   "title": "Fonksiyonlar, polinom ve logaritma",
+   "f": [
+    "|A| = m, |B| = n: fonksiyon sayısı nᵐ",
+    "Bire bir: n·(n−1)·...·(n−m+1)",
+    "(f ∘ g)(x) = f(g(x))",
+    "log_a b = c ⟺ aᶜ = b"
+   ],
+   "text": [
+    "P(x)'in (x − a) ile bölümünden kalan P(a)'dır. Katsayılar toplamı P(1)'dir.",
+    "N sayısının basamak sayısı ⌊log₁₀ N⌋ + 1; n elemanlı sıralı dizide ikili arama en fazla ⌈log₂(n + 1)⌉ adım sürer."
+   ],
+   "check": {
+    "q": "f(x) = 2x + 1 ve g(x) = x² ise (f ∘ g)(3) kaçtır?",
+    "choices": [
+     "19",
+     "49",
+     "13",
+     "10"
+    ],
+    "answer": 0,
+    "why": "Önce g: g(3) = 9, sonra f: 2·9 + 1 = 19."
+   }
+  }
+ ],
+ "Genel Yetenek ve Zekâ": [
+  {
+   "say": "Kurallı yerleştirme sorularında sabırlı ol, tablo çiz.",
+   "title": "Kurallı yerleştirme soruları",
+   "text": [
+    "Bu sorularda kişiler, kitaplar ya da görevler kurallara uyacak şekilde sıraya ya da gruplara yerleştirilir. Genellikle bir açıklama birkaç soruya ortaktır."
+   ],
+   "list": [
+    "Kuralları kısaltmalarla yaz: G H (bitişik), L < F, K ≠ 1, 6.",
+    "En kısıtlayıcı kuraldan başla (bitişik bloklar, sabit konumlar).",
+    "\"Kesinlikle doğru\" sorusunda her olasılıkta doğru olanı, \"olabilir\" sorusunda en az bir örneği ara.",
+    "Şıkları tek tek dene: kuralı bozan şıkkı ele."
+   ],
+   "tip": "\"Eğer X ise\" diye başlayan sorularda yeni bilgiyi yalnızca o soru için kullan, sonraki soruya taşıma."
+  },
+  {
+   "say": "Yalancılar ve dürüstler adası!",
+   "title": "Doğruluk bulmacaları",
+   "text": [
+    "Her kişi için \"dürüst\" ya da \"yalancı\" varsay ve söylediklerinin bu varsayımla çelişip çelişmediğine bak. 3 kişide en fazla 8 durum vardır, hepsini denemek mümkündür.",
+    "Kendisi hakkında \"Ben yalancıyım\" diyen biri olamaz: dürüstse yalan söylemiş, yalancıysa doğru söylemiş olur."
+   ],
+   "check": {
+    "q": "A: \"B ile ben aynı türdeniz.\" B: \"A yalancı.\" Kim dürüsttür?",
+    "choices": [
+     "Yalnızca B",
+     "Yalnızca A",
+     "İkisi de",
+     "Hiçbiri"
+    ],
+    "answer": 0,
+    "why": "A dürüst olsaydı B de dürüst olurdu, ama B \"A yalancı\" diyor: çelişki. A yalancıysa A ile B farklı türdendir, B dürüsttür ve sözü doğrudur."
+   }
+  },
+  {
+   "say": "Örüntüleri yakalamak için farklara bak.",
+   "title": "Dizi ve örüntü soruları",
+   "list": [
+    "Ardışık farkları yaz; farklar sabitse aritmetik dizi.",
+    "Farklar da artıyorsa ikinci farklara bak (kare sayılar).",
+    "Oranlar sabitse geometrik dizi; 2ⁿ ± 1 gibi kalıpları hatırla.",
+    "Fibonacci: her terim önceki ikisinin toplamı."
+   ],
+   "check": {
+    "q": "1, 2, 4, 7, 11, 16, ? dizisinde sıradaki sayı kaçtır?",
+    "choices": [
+     "22",
+     "21",
+     "23",
+     "20"
+    ],
+    "answer": 0,
+    "why": "Farklar 1, 2, 3, 4, 5; sıradaki fark 6: 16 + 6 = 22."
+   }
+  }
+ ],
+ "Algoritma Becerisi": [
+  {
+   "say": "Algoritma, adım adım tarif edilmiş bir yöntemdir.",
+   "title": "Bir algoritmayı uygulamak",
+   "text": [
+    "Bu sorularda yöntem metinde anlatılır; senden onu küçük bir girdi üzerinde doğru uygulaman beklenir. Bir algoritmayı ezbere bilmen gerekmez."
+   ],
+   "list": [
+    "Her adımda durumu (liste, yığın, değişkenler) yeniden yaz.",
+    "Eşitlik durumlarında metnin ne dediğine dikkat et (en küçük numaralı, en soldaki...).",
+    "Bir döngü sayısı soruluyorsa küçük örneklerle başlayıp örüntüyü bul."
+   ]
+  },
+  {
+   "say": "İki temel veri yapısı: yığın ve kuyruk.",
+   "title": "Yığın (stack) ve kuyruk (queue)",
+   "table": {
+    "h": [
+     "Yapı",
+     "Kural"
+    ],
+    "r": [
+     [
+      "Yığın",
+      "Son giren ilk çıkar (LIFO)"
+     ],
+     [
+      "Kuyruk",
+      "İlk giren ilk çıkar (FIFO)"
+     ],
+     [
+      "DFS",
+      "Yığın ya da özyineleme kullanır"
+     ],
+     [
+      "BFS",
+      "Kuyruk kullanır"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Boş yığına 1, 2, 3 eklenip bir eleman çıkarılırsa hangisi çıkar?",
+    "choices": [
+     "3",
+     "1",
+     "2",
+     "Hiçbiri"
+    ],
+    "answer": 0,
+    "why": "Yığında son giren (3) ilk çıkar."
+   }
+  },
+  {
+   "say": "Açgözlü mü, her şeyi denemek mi?",
+   "title": "Açgözlü yöntem ve özyineleme",
+   "text": [
+    "Açgözlü (greedy) yöntem her adımda o an en iyi görünen seçimi yapar. Bazen en iyi sonucu verir (Huffman, sıralayıp komşuları eşleme), bazen vermez (1, 4, 6 kuruşla 8 kuruş).",
+    "Çok sayıda seçenek varsa problemi küçük parçalara böl: merdiven sorusunda y(n) = y(n − 1) + y(n − 2) gibi."
+   ],
+   "f": [
+    "Hanoi: 2ⁿ − 1 hamle",
+    "Ters çift sayısı = eklemeli sıralamadaki yer değiştirme sayısı"
+   ],
+   "check": {
+    "q": "4 basamaklı merdiven 1 ya da 2 basamak adımlarla kaç yolla çıkılır?",
+    "choices": [
+     "5",
+     "4",
+     "8",
+     "6"
+    ],
+    "answer": 0,
+    "why": "1, 2, 3, 5 → y(4) = 5: 1111, 112, 121, 211, 22."
+   }
+  }
+ ],
+ "Çizge Temelleri": [
+  {
+   "say": "Çizge, noktalar ve onları bağlayan çizgilerden oluşur.",
+   "title": "Çizge nedir?",
+   "text": [
+    "Bir çizge (graph) düğümlerden (köşe) ve iki düğümü birleştiren kenarlardan oluşur. Kenarlar yönlü (ok) ya da yönsüz olabilir; ağırlıklı da olabilir.",
+    "Bir düğümün derecesi ona bağlı kenar sayısıdır. Yönlü çizgede giriş ve çıkış derecesi ayrı sayılır."
+   ],
+   "fig": {
+    "w": 222,
+    "h": 127,
+    "e": [
+     [
+      "l",
+      45.0,
+      30.0,
+      105.0,
+      30.0,
+      "ed"
+     ],
+     [
+      "l",
+      135.0,
+      30.0,
+      195.0,
+      30.0,
+      "ed"
+     ],
+     [
+      "l",
+      37.0,
+      43.3,
+      68.0,
+      101.7,
+      "ed"
+     ],
+     [
+      "l",
+      113.0,
+      43.3,
+      82.0,
+      101.7,
+      "ed"
+     ],
+     [
+      "l",
+      127.0,
+      43.3,
+      158.0,
+      101.7,
+      "ed"
+     ],
+     [
+      "l",
+      203.0,
+      43.3,
+      172.0,
+      101.7,
+      "ed"
+     ],
+     [
+      "c",
+      30,
+      30,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      30,
+      30,
+      "A",
+      "pt"
+     ],
+     [
+      "c",
+      120,
+      30,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      120,
+      30,
+      "B",
+      "pt"
+     ],
+     [
+      "c",
+      210,
+      30,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      210,
+      30,
+      "C",
+      "pt"
+     ],
+     [
+      "c",
+      75,
+      115,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      75,
+      115,
+      "D",
+      "pt"
+     ],
+     [
+      "c",
+      165,
+      115,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      165,
+      115,
+      "E",
+      "pt"
+     ]
+    ],
+    "x": 9,
+    "y": 9
+   },
+   "f": [
+    "Derecelerin toplamı = 2 · kenar sayısı"
+   ],
+   "check": {
+    "q": "Şekildeki çizgede B'nin derecesi kaçtır?",
+    "choices": [
+     "4",
+     "3",
+     "2",
+     "5"
+    ],
+    "answer": 0,
+    "why": "B; A, C, D ve E'ye bağlıdır: 4."
+   }
+  },
+  {
+   "say": "Bilgisayar bir çizgeyi nasıl saklar?",
+   "title": "Komşuluk matrisi ve komşuluk listesi",
+   "text": [
+    "Komşuluk matrisinde A[i][j] = 1, i'den j'ye kenar olduğunu gösterir. Yönsüz çizgede matris simetriktir.",
+    "Komşuluk listesinde her düğüm için komşularının listesi tutulur, ör. B: [A, C, D, E]."
+   ],
+   "table": {
+    "h": [
+     "",
+     "Matris",
+     "Liste"
+    ],
+    "r": [
+     [
+      "Bellek",
+      "O(n²)",
+      "O(n + m)"
+     ],
+     [
+      "u–v kenarı var mı?",
+      "O(1)",
+      "O(derece)"
+     ],
+     [
+      "Tüm komşuları gez",
+      "O(n)",
+      "O(derece)"
+     ],
+     [
+      "Uygun olduğu çizge",
+      "Yoğun",
+      "Seyrek"
+     ]
+    ]
+   },
+   "tip": "Yönlü çizgede satırdaki 1'ler çıkış derecesini, sütundaki 1'ler giriş derecesini verir."
+  },
+  {
+   "say": "Birkaç önemli çizge türünü tanıyalım.",
+   "title": "Yol, döngü, ağaç ve tam çizge",
+   "list": [
+    "Yol: düğümleri tekrar etmeyen kenar dizisi.",
+    "Döngü: başladığı yerde biten yol.",
+    "Bağlantılı çizge: her düğüm çiftini bir yol birleştirir.",
+    "Ağaç: bağlantılı ve döngüsüz; n düğümde n − 1 kenar.",
+    "Tam çizge Kₙ: her çift arasında kenar; C(n, 2) kenar.",
+    "Bağlantılı bileşen: birbirine ulaşabilen düğümlerin en büyük grubu."
+   ],
+   "check": {
+    "q": "7 düğümlü bir ağaçta kaç kenar vardır?",
+    "choices": [
+     "6",
+     "7",
+     "21",
+     "8"
+    ],
+    "answer": 0,
+    "why": "n − 1 = 6."
+   }
+  }
+ ],
+ "BFS ve DFS": [
+  {
+   "say": "BFS, suya atılan taşın halkaları gibi yayılır.",
+   "title": "Genişlik Öncelikli Arama (BFS)",
+   "text": [
+    "BFS başlangıçtan başlar, önce bütün komşuları, sonra onların komşularını gezer. Bunun için kuyruk kullanır.",
+    "Ağırlıksız bir çizgede BFS, başlangıçtan her düğüme en az kenarlı yolu bulur."
+   ],
+   "fig": {
+    "w": 292,
+    "h": 152,
+    "e": [
+     [
+      "l",
+      42.4,
+      71.5,
+      97.6,
+      33.5,
+      "ed"
+     ],
+     [
+      "l",
+      42.4,
+      88.5,
+      97.6,
+      126.5,
+      "ed"
+     ],
+     [
+      "l",
+      125.0,
+      25.0,
+      185.0,
+      25.0,
+      "ed"
+     ],
+     [
+      "l",
+      125.0,
+      135.0,
+      185.0,
+      135.0,
+      "ed"
+     ],
+     [
+      "l",
+      119.5,
+      36.6,
+      190.5,
+      123.4,
+      "ed"
+     ],
+     [
+      "l",
+      212.4,
+      33.5,
+      267.6,
+      71.5,
+      "ed"
+     ],
+     [
+      "l",
+      212.4,
+      126.5,
+      267.6,
+      88.5,
+      "ed"
+     ],
+     [
+      "c",
+      30,
+      80,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      30,
+      80,
+      "S",
+      "pt"
+     ],
+     [
+      "c",
+      110,
+      25,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      110,
+      25,
+      "A",
+      "pt"
+     ],
+     [
+      "c",
+      110,
+      135,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      110,
+      135,
+      "B",
+      "pt"
+     ],
+     [
+      "c",
+      200,
+      25,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      200,
+      25,
+      "C",
+      "pt"
+     ],
+     [
+      "c",
+      200,
+      135,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      200,
+      135,
+      "D",
+      "pt"
+     ],
+     [
+      "c",
+      280,
+      80,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      280,
+      80,
+      "E",
+      "pt"
+     ]
+    ],
+    "x": 9,
+    "y": 4
+   },
+   "code": "kuyruğa S'yi koy, S'yi işaretle\nkuyruk boş olmadıkça:\n    u = kuyruğun başı, çıkar\n    u'nun işaretsiz her komşusu v için:\n        v'yi işaretle, kuyruğa ekle",
+   "check": {
+    "q": "Şekilde S'den BFS (komşular alfabetik) hangi sırayı verir?",
+    "choices": [
+     "S A B C D E",
+     "S A C E D B",
+     "S A B D C E",
+     "S B A D C E"
+    ],
+    "answer": 0,
+    "why": "Katmanlar: S; A, B; C, D; E."
+   }
+  },
+  {
+   "say": "DFS ise labirentte bir duvarı takip etmek gibidir.",
+   "title": "Derinlik Öncelikli Arama (DFS)",
+   "text": [
+    "DFS bir komşuya gider, oradan da gezilmemiş bir komşuya... Çıkmaza girince bir önceki düğüme geri döner. Yığın ya da özyineleme kullanır."
+   ],
+   "code": "void dfs(int u) {\n    gezildi[u] = 1;\n    for (her komşu v)\n        if (!gezildi[v]) dfs(v);\n}",
+   "check": {
+    "q": "Aynı şekilde S'den DFS (komşular alfabetik) hangi sırayı verir?",
+    "choices": [
+     "S A C E D B",
+     "S A B C D E",
+     "S B D E C A",
+     "S A D B E C"
+    ],
+    "answer": 0,
+    "why": "S → A → C → E → D → B. D'den B'ye geçilir; S'nin komşusu B zaten gezilmiş olur."
+   }
+  },
+  {
+   "say": "Hangisi ne zaman kullanılır?",
+   "title": "BFS mi, DFS mi?",
+   "table": {
+    "h": [
+     "",
+     "BFS",
+     "DFS"
+    ],
+    "r": [
+     [
+      "Veri yapısı",
+      "Kuyruk",
+      "Yığın / özyineleme"
+     ],
+     [
+      "En kısa yol (ağırlıksız)",
+      "Evet",
+      "Hayır"
+     ],
+     [
+      "Döngü bulma",
+      "Olur",
+      "Çok uygun"
+     ],
+     [
+      "Topolojik sıralama",
+      "Kahn ile",
+      "Bitiş sırasının tersi"
+     ],
+     [
+      "Süre (komşuluk listesi)",
+      "O(V + E)",
+      "O(V + E)"
+     ]
+    ]
+   },
+   "tip": "\"Kaç farklı BFS/DFS sırası olabilir?\" sorularında her adımda hangi seçimin serbest olduğunu ağaç gibi dallandırarak say."
+  }
+ ],
+ "Topolojik Sıralama ve Güçlü Bağlı Bileşenler": [
+  {
+   "say": "Önce çorap, sonra ayakkabı!",
+   "title": "Topolojik sıralama",
+   "text": [
+    "Yönlü bir çizgede her u → v kenarı için u'nun v'den önce geldiği sıralamaya topolojik sıralama denir. Önkoşullu dersler, giyinme sırası, derleme sırası buna örnektir.",
+    "Topolojik sıralama yalnızca yönlü döngü içermeyen çizgelerde (DAG) vardır ve genellikle tek değildir."
+   ],
+   "list": [
+    "Kahn yöntemi: giriş derecesi 0 olanları sırayla çıkar, kenarlarını sil.",
+    "DFS yöntemi: DFS'te düğümlerin bitiş sırasının tersi.",
+    "Sıralama sayısı sorulursa: her adımda giriş derecesi 0 olan seçenekleri dallandırarak say."
+   ],
+   "check": {
+    "q": "A → B, A → C kenarlarından oluşan çizgenin kaç topolojik sıralaması vardır?",
+    "choices": [
+     "2",
+     "1",
+     "3",
+     "6"
+    ],
+    "answer": 0,
+    "why": "A başta; B ve C istenen sırada: A B C ve A C B."
+   }
+  },
+  {
+   "say": "Birbirine gidip gelebilenler aynı takımdadır.",
+   "title": "Güçlü bağlı bileşenler (SCC)",
+   "text": [
+    "Yönlü bir çizgede u'dan v'ye ve v'den u'ya yol varsa u ile v aynı güçlü bağlı bileşendedir. Her düğüm tam bir bileşene aittir."
+   ],
+   "fig": {
+    "w": 222,
+    "h": 132,
+    "e": [
+     [
+      "l",
+      45.0,
+      30.0,
+      97.0,
+      30.0,
+      "ed"
+     ],
+     [
+      "pg",
+      "105.0,30.0 96.0,34.5 96.0,25.5",
+      "fi"
+     ],
+     [
+      "l",
+      135.0,
+      30.0,
+      187.0,
+      30.0,
+      "ed"
+     ],
+     [
+      "pg",
+      "195.0,30.0 186.0,34.5 186.0,25.5",
+      "fi"
+     ],
+     [
+      "p",
+      "M196.6 36.7Q120.0 75.0 49.7 39.8",
+      "ed"
+     ],
+     [
+      "pg",
+      "43.4,36.7 53.5,36.7 49.5,44.8",
+      "fi"
+     ],
+     [
+      "l",
+      210.0,
+      45.0,
+      210.0,
+      97.0,
+      "ed"
+     ],
+     [
+      "pg",
+      "210.0,105.0 205.5,96.0 214.5,96.0",
+      "fi"
+     ],
+     [
+      "p",
+      "M44.3 124.5Q75.0 134.0 99.0 126.5",
+      "ed"
+     ],
+     [
+      "pg",
+      "105.7,124.5 98.4,131.4 95.7,122.8",
+      "fi"
+     ],
+     [
+      "p",
+      "M105.7 115.5Q75.0 106.0 51.0 113.5",
+      "ed"
+     ],
+     [
+      "pg",
+      "44.3,115.5 51.6,108.6 54.3,117.2",
+      "fi"
+     ],
+     [
+      "l",
+      120.0,
+      45.0,
+      120.0,
+      97.0,
+      "ed"
+     ],
+     [
+      "pg",
+      "120.0,105.0 115.5,96.0 124.5,96.0",
+      "fi"
+     ],
+     [
+      "l",
+      135.0,
+      120.0,
+      187.0,
+      120.0,
+      "ed"
+     ],
+     [
+      "pg",
+      "195.0,120.0 186.0,124.5 186.0,115.5",
+      "fi"
+     ],
+     [
+      "c",
+      30,
+      30,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      30,
+      30,
+      "A",
+      "pt"
+     ],
+     [
+      "c",
+      120,
+      30,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      120,
+      30,
+      "B",
+      "pt"
+     ],
+     [
+      "c",
+      210,
+      30,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      210,
+      30,
+      "C",
+      "pt"
+     ],
+     [
+      "c",
+      30,
+      120,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      30,
+      120,
+      "D",
+      "pt"
+     ],
+     [
+      "c",
+      120,
+      120,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      120,
+      120,
+      "E",
+      "pt"
+     ],
+     [
+      "c",
+      210,
+      120,
+      15,
+      "nd"
+     ],
+     [
+      "t",
+      210,
+      120,
+      "F",
+      "pt"
+     ]
+    ],
+    "x": 9,
+    "y": 9
+   },
+   "check": {
+    "q": "Şekildeki çizgede kaç güçlü bağlı bileşen vardır?",
+    "choices": [
+     "3",
+     "2",
+     "4",
+     "6"
+    ],
+    "answer": 0,
+    "why": "{A, B, C} bir döngüdür; {D, E} karşılıklı kenarlarla bağlıdır; F'den hiçbir yere gidilmez, tek başına bir bileşendir. B → E kenarı tek yönlü olduğu için iki grubu birleştirmez."
+   }
+  },
+  {
+   "say": "Bileşenleri tek düğüme sıkıştıralım.",
+   "title": "Sıkıştırılmış çizge",
+   "text": [
+    "Her bileşeni tek bir düğüm yapınca ortaya çıkan çizge her zaman döngüsüzdür (DAG). Bu yüzden bileşenler de topolojik sıralanabilir.",
+    "Bütün çizgenin tek bileşen olması için her düğümden her düğüme yol olmalıdır; bunu kontrol etmek için bir düğümden DFS yapıp tüm düğümlere ulaşılıyor mu, sonra kenarlar ters çevrilince yine ulaşılıyor mu diye bakılır."
+   ],
+   "tip": "Döngü içermeyen bir çizgede her düğüm tek başına bir bileşendir; n düğüm → n bileşen."
+  }
+ ],
+ "C: Değişkenler ve İşleçler": [
+  {
+   "say": "C programı main fonksiyonundan başlar.",
+   "title": "İlk program ve değişkenler",
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 15;          // tamsayı\n    double boy = 1.72;     // ondalıklı\n    char harf = 'A';       // tek karakter\n    printf(\"%d %.2f %c\\n\", yas, boy, harf);\n    return 0;\n}",
+   "text": [
+    "Her değişkenin bir türü vardır. printf'te %d tamsayı, %f ondalıklı, %c karakter, %s dizgi yazar. scanf(\"%d\", &x) klavyeden okur."
+   ],
+   "table": {
+    "h": [
+     "Biçim",
+     "Anlamı"
+    ],
+    "r": [
+     [
+      "%d",
+      "int"
+     ],
+     [
+      "%f / %.2f",
+      "double (2 basamak)"
+     ],
+     [
+      "%c",
+      "char"
+     ],
+     [
+      "%s",
+      "dizgi"
+     ],
+     [
+      "%5d",
+      "5 karakter genişlik"
+     ],
+     [
+      "%03d",
+      "başı 0 dolgulu"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Tamsayı bölmesi en sevdiğim tuzak!",
+   "title": "Aritmetik işleçler",
+   "text": [
+    "İki tamsayının bölümü tamsayıdır, kesirli kısım atılır (sıfıra doğru): 7 / 2 = 3, -7 / 2 = -3. % kalanı verir: 7 % 2 = 1.",
+    "Bir taraf ondalıklıysa sonuç ondalıklıdır: 7 / 2.0 = 3.5. Dönüştürme (cast) ile tür değiştirilir: (double) 7 / 2 = 3.5."
+   ],
+   "list": [
+    "*, /, % önce; + ve - sonra yapılır.",
+    "Aynı öncelikte soldan sağa gidilir.",
+    "x += 3, x = x + 3 demektir."
+   ],
+   "check": {
+    "q": "int x = 17 % 5 * 2 / 3; ifadesinden sonra x kaçtır?",
+    "choices": [
+     "1",
+     "2",
+     "0",
+     "4"
+    ],
+    "answer": 0,
+    "why": "Soldan sağa: 17 % 5 = 2, 2 * 2 = 4, 4 / 3 = 1."
+   }
+  },
+  {
+   "say": "++ işlecinin yeri çok önemli.",
+   "title": "++, -- ve karşılaştırmalar",
+   "code": "int a = 5;\nint b = a++;   // b = 5, sonra a = 6\nint c = ++a;   // önce a = 7, c = 7",
+   "text": [
+    "x++ önce değeri kullanır, sonra artırır; ++x önce artırır, sonra kullanır.",
+    "Karşılaştırmalar (<, >, ==, !=) 1 (doğru) ya da 0 (yanlış) verir. && ve || kısa devre yapar: sonuç belli olunca sağ taraf hiç çalışmaz.",
+    "koşul ? a : b ifadesi koşul doğruysa a'yı, değilse b'yi verir."
+   ],
+   "tip": "= atama, == karşılaştırmadır. if (x = 0) her zaman yanlıştır ve x'i 0 yapar!",
+   "check": {
+    "q": "int a = 0, b = 5; if (a != 0 && b++ > 0) {} sonrasında b kaçtır?",
+    "choices": [
+     "5",
+     "6",
+     "0",
+     "4"
+    ],
+    "answer": 0,
+    "why": "a != 0 yanlış olduğu için && sağ tarafa hiç bakmaz; b++ çalışmaz."
+   }
+  }
+ ],
+ "C: Koşullar ve Döngüler": [
+  {
+   "say": "Program yol ayrımına geldiğinde if kullanır.",
+   "title": "if-else ve switch",
+   "code": "switch (gun) {\n    case 1: printf(\"Pzt\"); break;\n    case 2: printf(\"Sal\"); break;\n    default: printf(\"?\");\n}",
+   "text": [
+    "else her zaman kendinden önceki en yakın eşleşmemiş if'e bağlanır; girintiye aldanma.",
+    "switch'te break yoksa çalışma bir sonraki case'e akar (fall-through)."
+   ],
+   "check": {
+    "q": "switch (2) { case 1: x++; case 2: x++; case 3: x++; } sonrası x kaç artar?",
+    "choices": [
+     "2",
+     "1",
+     "3",
+     "0"
+    ],
+    "answer": 0,
+    "why": "case 2'den girer, break olmadığı için case 3 de çalışır: 2 kez."
+   }
+  },
+  {
+   "say": "Döngüler aynı işi tekrar tekrar yapar.",
+   "title": "for, while, do-while",
+   "code": "for (i = 0; i < n; i++) { ... }   // başta kontrol\nwhile (kosul) { ... }              // başta kontrol\ndo { ... } while (kosul);          // sonda kontrol: en az 1 kez",
+   "list": [
+    "break döngüden tamamen çıkar.",
+    "continue o turun kalanını atlar, sonraki tura geçer.",
+    "goto etiket; kodu etiketin olduğu yere atlatır.",
+    "for (...); şeklinde sonda ; varsa gövde boştur!"
+   ],
+   "check": {
+    "q": "int i = 10; do { i++; } while (i < 5); sonrasında i kaçtır?",
+    "choices": [
+     "11",
+     "10",
+     "5",
+     "6"
+    ],
+    "answer": 0,
+    "why": "do-while gövdeyi bir kez çalıştırır (i = 11), sonra 11 < 5 yanlış."
+   }
+  },
+  {
+   "say": "İç içe döngülerde tur saymayı öğrenelim.",
+   "title": "Kaç kez döner?",
+   "text": [
+    "for (i = 0; i < n; i += k) yaklaşık ⌈n / k⌉ kez döner. i *= 2 ile ilerleyen döngü log₂ n civarında döner.",
+    "İç döngü dış değişkene bağlıysa her dış tur için iç tur sayısını yazıp topla: n + (n − 1) + ... + 1 = n(n + 1)/2."
+   ],
+   "code": "for (i = 1; i <= 4; i++)\n    for (j = 1; j <= i; j++)\n        c++;   // 1 + 2 + 3 + 4 = 10",
+   "tip": "Emin olamıyorsan küçük bir n ile tabloyu doldur, sonra örüntüyü büyüt."
+  }
+ ],
+ "C: Diziler ve Matrisler": [
+  {
+   "say": "Dizi, aynı türden değerlerin sıralı kutularıdır.",
+   "title": "Tek boyutlu diziler",
+   "code": "int a[5] = {4, 8, 15};   // a = {4, 8, 15, 0, 0}\na[0] = 1;                 // indis 0'dan başlar\n// son eleman a[4]; a[5] dizinin dışıdır!",
+   "text": [
+    "n elemanlı dizinin indisleri 0 ile n − 1 arasındadır. Kısmen ilk değer verilen dizinin geri kalanı 0 olur.",
+    "sizeof(a) / sizeof(a[0]) dizinin eleman sayısını verir."
+   ],
+   "check": {
+    "q": "int a[4] = {2}; ise a[3] kaçtır?",
+    "choices": [
+     "0",
+     "2",
+     "Belirsiz",
+     "4"
+    ],
+    "answer": 0,
+    "why": "İlk değer verilmeyen elemanlar 0 olur."
+   }
+  },
+  {
+   "say": "Matrisler, satır satır dizilmiş dizilerdir.",
+   "title": "İki ve çok boyutlu diziler",
+   "code": "int m[3][4];    // 3 satır, 4 sütun\nm[i][j]         // i. satır, j. sütun\n// bellekte m[i][j], m[0][0]'dan i*4 + j eleman sonra",
+   "list": [
+    "Ana köşegen: m[i][i]",
+    "Yan köşegen (n×n): m[i][n − 1 − i]",
+    "Transpoz: t[j][i] = m[i][j]",
+    "int k[2][3][4] toplam 24 eleman tutar."
+   ]
+  },
+  {
+   "say": "Dizilerle sık kullanılan kalıplar.",
+   "title": "Dizi kalıpları",
+   "list": [
+    "Ön toplam: a[i] += a[i − 1]; sonra aralık toplamı a[r] − a[l − 1].",
+    "Sayma dizisi: f[deger]++ ile her değerin kaç kez geçtiğini bul.",
+    "Yer değiştirme: t = a[i]; a[i] = a[j]; a[j] = t;",
+    "Ters çevirme: yalnızca dizinin ilk yarısında dön, yoksa iki kez çevirirsin!"
+   ],
+   "code": "for (j = 0; j < n - 1; j++)\n    if (a[j] > a[j + 1]) {   // kabarcık: komşuları karşılaştır\n        t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n    }\n// bir geçişten sonra en büyük eleman sondadır",
+   "tip": "a[a[i]] gibi iç içe indislerde içten dışa doğru çöz."
+  }
+ ],
+ "C: Fonksiyonlar ve Özyineleme": [
+  {
+   "say": "Fonksiyonlar, kodu adı olan parçalara ayırır.",
+   "title": "Tanımlama, prototip, return",
+   "code": "int topla(int a, int b);        // prototip\n\nint main() {\n    printf(\"%d\", topla(2, 3));\n    return 0;\n}\n\nint topla(int a, int b) {       // tanım\n    return a + b;\n}",
+   "text": [
+    "Fonksiyon main'den sonra tanımlanacaksa önce prototipi yazılır. void fonksiyon değer döndürmez.",
+    "Argümanlar değerle aktarılır: fonksiyon, değişkenin kopyasıyla çalışır. Asıl değişkeni değiştirmek için adresini (işaretçi) vermek gerekir. Diziler ise zaten adres olarak gider."
+   ],
+   "check": {
+    "q": "void f(int x) { x = 9; } ile a = 1; f(a); sonrası a kaçtır?",
+    "choices": [
+     "1",
+     "9",
+     "0",
+     "10"
+    ],
+    "answer": 0,
+    "why": "f, a'nın kopyasını değiştirir."
+   }
+  },
+  {
+   "say": "Kendini çağıran fonksiyon: özyineleme!",
+   "title": "Özyinelemeli fonksiyonlar",
+   "code": "int fakt(int n) {\n    if (n <= 1) return 1;       // durma koşulu\n    return n * fakt(n - 1);     // kendini çağırır\n}",
+   "text": [
+    "Her özyinelemeli fonksiyonun bir durma koşulu olmalıdır. Çağrıları bir ağaç gibi çiz: önce aşağı inilir, dönüşte sonuçlar birleştirilir.",
+    "Özyinelemeli çağrıdan önceki printf iniş sırasında, sonraki printf dönüş sırasında çalışır."
+   ],
+   "check": {
+    "q": "fakt(5) kaç döner?",
+    "choices": [
+     "120",
+     "24",
+     "15",
+     "720"
+    ],
+    "answer": 0,
+    "why": "5·4·3·2·1 = 120."
+   }
+  },
+  {
+   "say": "Değişkenlerin yaşadığı yerler farklıdır.",
+   "title": "Kapsam ve static",
+   "table": {
+    "h": [
+     "Tür",
+     "Nerede, ne kadar yaşar?"
+    ],
+    "r": [
+     [
+      "Yerel (auto)",
+      "Fonksiyon içinde; her çağrıda yeniden oluşur"
+     ],
+     [
+      "Global",
+      "Tüm programda; ilk değeri 0"
+     ],
+     [
+      "static yerel",
+      "Fonksiyon içinde görünür, değerini çağrılar arasında korur"
+     ],
+     [
+      "Parametre",
+      "Fonksiyonun yerel kopyası"
+     ]
+    ]
+   },
+   "text": [
+    "Bir yerel değişken aynı adlı global değişkeni gölgeler; fonksiyon içindeki ad yerel olanı gösterir."
+   ],
+   "tip": "Fibonacci gibi iki kez kendini çağıran fonksiyonlarda çağrı sayısı hızla büyür: C(n) = 1 + C(n − 1) + C(n − 2)."
+  }
+ ],
+ "C: İşaretçiler ve Dizgiler": [
+  {
+   "say": "İşaretçi, bir değişkenin adresini tutan değişkendir.",
+   "title": "& ve * işleçleri",
+   "code": "int x = 7;\nint *p = &x;   // p, x'in adresini tutar\n*p = 10;       // x artık 10\nint **q = &p;  // işaretçiyi gösteren işaretçi",
+   "text": [
+    "&x, x'in adresidir. *p, p'nin gösterdiği yerdeki değerdir. İşaretçiyle fonksiyona adres verilince fonksiyon asıl değişkeni değiştirebilir (swap örneği)."
+   ],
+   "check": {
+    "q": "int a = 3; int *p = &a; *p += 4; sonrası a kaçtır?",
+    "choices": [
+     "7",
+     "3",
+     "4",
+     "Adres"
+    ],
+    "answer": 0,
+    "why": "*p, a'nın kendisidir: 3 + 4 = 7."
+   }
+  },
+  {
+   "say": "Diziler ve işaretçiler yakın akrabadır.",
+   "title": "İşaretçi aritmetiği",
+   "code": "int d[4] = {10, 20, 30, 40};\nint *p = d;      // p = &d[0]\n*(p + 2)         // d[2] = 30\np[3]             // d[3] = 40\n*p++             // önce *p, sonra p ilerler\n(*p)++           // gösterilen değeri artırır",
+   "text": [
+    "p + 1 bir sonraki elemanı gösterir (bayt değil, eleman atlar). Aynı dizideki iki işaretçinin farkı aradaki eleman sayısıdır.",
+    "malloc ile çalışma anında bellek ayrılır, iş bitince free ile geri verilir. calloc ayırdığı alanı sıfırlar."
+   ]
+  },
+  {
+   "say": "Dizgi, sonunda '\\0' olan bir char dizisidir.",
+   "title": "Dizgiler ve ASCII",
+   "code": "char s[10] = \"kod\";   // k o d \\0 ...\nstrlen(s)    // 3: \\0'a kadar sayar\nsizeof(s)    // 10: ayrılan yer\nstrcpy(a, b) // b'yi a'ya kopyala\nstrcat(a, b) // b'yi a'nın sonuna ekle\nstrcmp(a, b) // sözlük sırası: <0, 0, >0",
+   "table": {
+    "h": [
+     "Karakter",
+     "ASCII"
+    ],
+    "r": [
+     [
+      "'0'",
+      "48"
+     ],
+     [
+      "'A'",
+      "65"
+     ],
+     [
+      "'a'",
+      "97"
+     ],
+     [
+      "' ' (boşluk)",
+      "32"
+     ],
+     [
+      "'@'",
+      "64"
+     ]
+    ]
+   },
+   "tip": "Küçük harf = büyük harf + 32. Rakamın değeri: c − '0'."
+  }
+ ],
+ "C: Bit İşlemleri": [
+  {
+   "say": "Bilgisayar her şeyi 0 ve 1'lerle tutar.",
+   "title": "Bit düzeyinde mantıksal işleçler",
+   "table": {
+    "h": [
+     "a",
+     "b",
+     "a & b",
+     "a | b",
+     "a ^ b"
+    ],
+    "r": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "1",
+      "1",
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "text": [
+    "& (VE), | (VEYA), ^ (ÖZEL VEYA) her bit üzerinde ayrı ayrı çalışır. ~ bütün bitleri ters çevirir: ~x = −x − 1."
+   ],
+   "check": {
+    "q": "6 & 3 kaçtır?",
+    "choices": [
+     "2",
+     "7",
+     "5",
+     "1"
+    ],
+    "answer": 0,
+    "why": "110 & 011 = 010 = 2."
+   }
+  },
+  {
+   "say": "Kaydırmak, 2 ile çarpmak ya da bölmek gibidir.",
+   "title": "Kaydırma işleçleri",
+   "f": [
+    "x << k = x · 2ᵏ",
+    "x >> k = x / 2ᵏ (pozitif x için, aşağı yuvarlanır)"
+   ],
+   "code": "1 << 3        // 8 = 1000₂\n(x >> i) & 1  // x'in i. biti\nx & 1         // tek mi? (son bit)",
+   "check": {
+    "q": "3 << 4 kaçtır?",
+    "choices": [
+     "48",
+     "12",
+     "7",
+     "34"
+    ],
+    "answer": 0,
+    "why": "3·2⁴ = 48."
+   }
+  },
+  {
+   "say": "Maskeleme ile istediğin biti açar, kapatır, değiştirirsin.",
+   "title": "Maskeleme kalıpları",
+   "table": {
+    "h": [
+     "İşlem",
+     "Kod"
+    ],
+    "r": [
+     [
+      "i. biti 1 yap",
+      "x | (1 << i)"
+     ],
+     [
+      "i. biti 0 yap",
+      "x & ~(1 << i)"
+     ],
+     [
+      "i. biti ters çevir",
+      "x ^ (1 << i)"
+     ],
+     [
+      "En sağdaki 1'i sil",
+      "x & (x − 1)"
+     ],
+     [
+      "En sağdaki 1'in değeri",
+      "x & −x"
+     ],
+     [
+      "2'nin kuvveti mi?",
+      "(x & (x − 1)) == 0"
+     ]
+    ]
+   },
+   "code": "int c = 0;\nwhile (n) {        // 1 bitlerini say\n    c += n & 1;\n    n >>= 1;\n}",
+   "tip": "Bit sorularında sayıyı önce ikilik tabanda yaz; sonra işlemi bit bit uygula."
+  }
+ ],
+ "C: Yapılar, Türler ve Önişlemci": [
+  {
+   "say": "struct, farklı türleri tek pakette toplar.",
+   "title": "struct, typedef ve bağlantılı liste",
+   "code": "typedef struct Dugum {\n    int deger;\n    struct Dugum *sonraki;\n} Dugum;\n\nDugum *p = malloc(sizeof(Dugum));\np->deger = 5;        // (*p).deger ile aynı\np->sonraki = NULL;",
+   "text": [
+    "Yapının alanlarına nokta (a.x) ile, işaretçi üzerinden ok (p->x) ile erişilir. typedef türe kısa bir ad verir.",
+    "Bağlantılı listede her düğüm bir sonrakinin adresini tutar. Başa eklenen düğümler listeyi ters sırada kurar."
+   ]
+  },
+  {
+   "say": "union ve enum da birer tür tanımıdır.",
+   "title": "union ve enum",
+   "list": [
+    "union'ın bütün üyeleri aynı belleği paylaşır; boyutu en büyük üyesi kadardır. Bir üyeye yazmak diğerlerini değiştirir.",
+    "enum adlandırılmış tamsayı sabitleridir: enum { A, B, C } → 0, 1, 2. Değer verilmeyen sabit bir öncekinden 1 fazladır.",
+    "Tamsayılar ikiye tümleyenle tutulur; unsigned türlerde taşma değeri başa sarar (unsigned char: 255 + 1 = 0).",
+    "double sayılar tam tutulamayabilir: 0.1 + 0.2 == 0.3 yanlıştır."
+   ],
+   "check": {
+    "q": "enum { X = 3, Y, Z = 10, T }; için Y + T kaçtır?",
+    "choices": [
+     "15",
+     "13",
+     "14",
+     "4"
+    ],
+    "answer": 0,
+    "why": "Y = 4, T = 11: 15."
+   }
+  },
+  {
+   "say": "Derlemeden önce önişlemci çalışır.",
+   "title": "#include, #define ve dosyalar",
+   "code": "#define N 100\n#define KARE(x) ((x) * (x))   // parantezleri unutma!\n\nFILE *f = fopen(\"veri.txt\", \"r\");\nwhile (fscanf(f, \"%d\", &x) == 1) { ... }\nfclose(f);",
+   "text": [
+    "#define metni olduğu gibi yerine koyar; parantezsiz makro KARE(2 + 3) → 2 + 3 * 2 + 3 = 11 hesaplar.",
+    "#include <...> sistem başlıklarını, #include \"...\" kendi başlık dosyalarını ekler.",
+    "Dosyalar fopen ile açılır (\"r\" oku, \"w\" yaz, \"a\" ekle), fprintf/fscanf ile kullanılır, fclose ile kapatılır."
+   ],
+   "tip": "Makroya i++ gibi yan etkili ifade verme; ifade makroda iki kez geçerse iki kez çalışır."
+  }
+ ]
+}
