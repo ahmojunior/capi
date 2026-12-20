@@ -120,7 +120,7 @@
     border: 5px solid var(--sign-red); border-radius: 12px;
     display: flex; flex-direction: column; align-items: center;
   }
-  #warn .symbol { width: 176px; height: 176px; display: block; }
+  #warn .symbol { width: 230px; max-width: 100%; height: auto; display: block; }
   #warn .panel {
     width: 100%; margin: 14px 0 0; padding: 12px 14px; border-radius: 10px;
     background: var(--sign-red); color: #FFF; text-align: center;
@@ -733,17 +733,12 @@
 </div>
 <dialog id="warn" aria-labelledby="warn-title" aria-describedby="warn-legal">
   <div class="frame">
-    <!-- yasak işareti: kırmızı halka ve çizgi, solda kapibara logosu, önde "dur" eli -->
-    <svg class="symbol" viewBox="0 0 200 200" role="img" aria-label="Yasak işareti: kapibara logosu ve dur diyen el">
-      <defs>
-        <clipPath id="warn-capy"><circle cx="62" cy="102" r="33"/></clipPath>
-        <clipPath id="warn-inner"><circle cx="100" cy="100" r="80"/></clipPath>
-      </defs>
-      <circle cx="100" cy="100" r="80" fill="#FFF"/>
-      <g clip-path="url(#warn-inner)">
-        <image href="img/capy-circle.png" x="29" y="69" width="66" height="66" clip-path="url(#warn-capy)" preserveAspectRatio="xMidYMid slice"/>
-        <circle cx="62" cy="102" r="33" fill="none" stroke="#1A1A1A" stroke-width="3"/>
-        <line x1="40" y1="40" x2="160" y2="160" stroke="#D7202F" stroke-width="16"/>
+    <!-- tabela sembolü: kapibara logosu ve önünde "dur" diyen el -->
+    <svg class="symbol" viewBox="14 40 180 130" role="img" aria-label="Kapibara logosu ve dur diyen el">
+      <defs><clipPath id="warn-capy"><circle cx="72" cy="104" r="56"/></clipPath></defs>
+      <image href="img/capy-circle.png" x="16" y="48" width="112" height="112" clip-path="url(#warn-capy)" preserveAspectRatio="xMidYMid slice"/>
+      <circle cx="72" cy="104" r="56" fill="none" stroke="#1A1A1A" stroke-width="3.5"/>
+      <g transform="translate(22 4)">
         <g stroke-linecap="round">
           <!-- başparmak ve parmaklar: beyaz kenar komşusundan ayırır, avuç alttan örter -->
           <path d="M110 146 L93 114" stroke="#FFF" stroke-width="21"/>
@@ -759,7 +754,6 @@
         </g>
         <path d="M106 104 L163 106 L162 134 Q157 160 133 161 Q113 161 105 144 Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
       </g>
-      <circle cx="100" cy="100" r="80" fill="none" stroke="#D7202F" stroke-width="16"/>
     </svg>
     <h1 class="panel" id="warn-title">BU SİTE YAZILIYA HAZIRLIKTA BİRİNCİL KAYNAK DEĞİLDİR!<small>Asıl kaynak ders kitabın ve öğretmenin.</small></h1>
     <div class="legal" id="warn-legal">
