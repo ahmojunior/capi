@@ -105,6 +105,45 @@
   @keyframes pop { from { transform: scale(.55) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
 
+  /* ---- giriş uyarısı: iş güvenliği tabelası gibi ---- */
+  /* tabela renkleri gerçek tabelalardaki gibi sabittir, koyu temada da değişmez */
+  #warn {
+    --sign-red: #D7202F;
+    width: min(400px, calc(100vw - 28px)); max-height: calc(100dvh - 28px);
+    padding: 0; border: 3px solid var(--ink); border-radius: 18px;
+    background: #FFF; color: #1A1A1A; box-shadow: 6px 6px 0 var(--ink);
+    overflow: auto; overscroll-behavior: contain;
+  }
+  #warn::backdrop { background: rgba(17, 22, 30, .72); }
+  #warn .frame {
+    margin: 10px; padding: 18px 16px 16px;
+    border: 5px solid var(--sign-red); border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  #warn .symbol { width: 176px; height: 176px; display: block; }
+  #warn .panel {
+    width: 100%; margin: 14px 0 0; padding: 12px 14px; border-radius: 10px;
+    background: var(--sign-red); color: #FFF; text-align: center;
+    font-family: var(--display); font-weight: 800; font-size: 23px; line-height: 1.12;
+    letter-spacing: .01em;
+  }
+  #warn .panel small { display: block; margin-top: 6px; font-family: var(--body); font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+  #warn .legal { width: 100%; margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: #3A4250; }
+  #warn .legal h2 { margin: 0 0 6px; font-family: var(--display); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #1A1A1A; }
+  #warn .legal ol { margin: 0; padding-left: 18px; }
+  #warn .legal li { margin: 0 0 6px; }
+  #warn .legal li::marker { font-weight: 700; color: var(--sign-red); }
+  #warn .legal .last { margin: 8px 0 0; font-weight: 600; color: #1A1A1A; }
+  #warn .btn { margin: 14px 0 0; background: #1A1A1A; color: #FFF; border-color: #1A1A1A; box-shadow: 3px 3px 0 var(--sign-red); }
+  #warn .btn:active { box-shadow: none; }
+  #warn .btn:focus-visible { outline-color: var(--sign-red); }
+  @media (prefers-reduced-motion: no-preference) {
+    #warn[open] { animation: warnin .42s cubic-bezier(.2,1.4,.4,1) both; }
+    #warn[open]::backdrop { animation: warnfade .3s ease both; }
+  }
+  @keyframes warnin { from { transform: scale(.85) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes warnfade { from { opacity: 0; } to { opacity: 1; } }
+
   /* ---- ekran üstü gezinme ---- */
   .topbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 0; min-height: 44px; }
   .backbtn {
@@ -692,6 +731,52 @@
 <div id="intro">
   <img src="img/capy-circle.png" alt="ahmojunior">
 </div>
+<dialog id="warn" aria-labelledby="warn-title" aria-describedby="warn-legal">
+  <div class="frame">
+    <!-- yasak işareti: kırmızı halka ve çizgi, solda kapibara logosu, önde "dur" eli -->
+    <svg class="symbol" viewBox="0 0 200 200" role="img" aria-label="Yasak işareti: kapibara logosu ve dur diyen el">
+      <defs>
+        <clipPath id="warn-capy"><circle cx="62" cy="102" r="33"/></clipPath>
+        <clipPath id="warn-inner"><circle cx="100" cy="100" r="80"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="80" fill="#FFF"/>
+      <g clip-path="url(#warn-inner)">
+        <image href="img/capy-circle.png" x="29" y="69" width="66" height="66" clip-path="url(#warn-capy)" preserveAspectRatio="xMidYMid slice"/>
+        <circle cx="62" cy="102" r="33" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+        <line x1="40" y1="40" x2="160" y2="160" stroke="#D7202F" stroke-width="16"/>
+        <g stroke-linecap="round">
+          <!-- başparmak ve parmaklar: beyaz kenar komşusundan ayırır, avuç alttan örter -->
+          <path d="M110 146 L93 114" stroke="#FFF" stroke-width="21"/>
+          <path d="M110 146 L93 114" stroke="#1A1A1A" stroke-width="15"/>
+          <path d="M113 112 L109 66" stroke="#FFF" stroke-width="19"/>
+          <path d="M113 112 L109 66" stroke="#1A1A1A" stroke-width="14"/>
+          <path d="M128 110 L127 54" stroke="#FFF" stroke-width="19"/>
+          <path d="M128 110 L127 54" stroke="#1A1A1A" stroke-width="14"/>
+          <path d="M143 112 L145 60" stroke="#FFF" stroke-width="19"/>
+          <path d="M143 112 L145 60" stroke="#1A1A1A" stroke-width="14"/>
+          <path d="M156 118 L160 84" stroke="#FFF" stroke-width="17"/>
+          <path d="M156 118 L160 84" stroke="#1A1A1A" stroke-width="12"/>
+        </g>
+        <path d="M106 104 L163 106 L162 134 Q157 160 133 161 Q113 161 105 144 Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#D7202F" stroke-width="16"/>
+    </svg>
+    <h1 class="panel" id="warn-title">BU SİTE YAZILIYA HAZIRLIKTA BİRİNCİL KAYNAK DEĞİLDİR!<small>Asıl kaynak ders kitabın ve öğretmenin.</small></h1>
+    <div class="legal" id="warn-legal">
+      <h2>Yasal uyarı ve sorumluluk reddi</h2>
+      <ol>
+        <li>Bu site, ders tekrarına yardımcı olmak için hazırlanmış kişisel, gayriresmî ve ticari olmayan bir çalışma aracıdır. Herhangi bir okul, öğretmen, Millî Eğitim Bakanlığı (MEB) veya TÜBİTAK ile bağlantısı yoktur; bu kurumlarca onaylanmamış ya da denetlenmemiştir.</li>
+        <li>Sorular, konu anlatımları ve çözümler hata, eksik ya da güncelliğini yitirmiş bilgi içerebilir. Yazılıya hazırlıkta birincil kaynak ders kitabın, defterin ve öğretmeninin anlattıklarıdır; buradaki içeriği her zaman onlarla karşılaştır.</li>
+        <li>“Altın soru”, “Yazılı provası” gibi işaretler yalnızca tahmindir; sınavda hangi soruların çıkacağına dair bir garanti ya da taahhüt değildir.</li>
+        <li>Site “olduğu gibi” sunulur. İçeriğin kullanılmasından doğabilecek düşük not, puan kaybı ya da başka herhangi bir doğrudan veya dolaylı zarardan site sahibi sorumlu tutulamaz.</li>
+        <li>Ders kitaplarından yapılan alıntıların hakları sahiplerine aittir ve yalnızca eğitim amacıyla kullanılır.</li>
+        <li>İlerlemen yalnızca bu cihazdaki tarayıcı belleğinde tutulur; site kişisel veri toplamaz. Yazı tipleri Google Fonts üzerinden yüklenir.</li>
+      </ol>
+      <p class="last">Devam ederek bu uyarıyı okuduğunu ve kabul ettiğini beyan etmiş olursun.</p>
+    </div>
+    <button class="btn solid" type="button" id="warn-ok">Okudum, anladım</button>
+  </div>
+</dialog>
 <main id="app"></main>
 <footer id="foot" hidden><div class="shell" id="footinner"></div></footer>
 
@@ -2382,6 +2467,25 @@ function renderResult() {
   app.appendChild(el("p", { class: "sign", text: "ahmojunior" }));
 }
 
+/* ---------- giriş uyarısı ---------- */
+
+// siteye her girişte (her yeni sekmede) bir kez çıkar; aynı sekmede yenileyince tekrar sormaz
+const WARN_KEY = "capi-uyari-v1";
+function showWarning() {
+  const dlg = document.getElementById("warn");
+  try { if (sessionStorage.getItem(WARN_KEY)) { dlg.remove(); return; } } catch (e) {}
+  if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
+  const done = () => {
+    try { sessionStorage.setItem(WARN_KEY, "1"); } catch (e) {}
+    if (dlg.open) dlg.close();
+  };
+  document.getElementById("warn-ok").addEventListener("click", done);
+  // Esc de "okudum" sayılır
+  dlg.addEventListener("close", done);
+  dlg.showModal();
+  dlg.scrollTop = 0;
+}
+
 /* ---------- başlat ---------- */
 
 loadStore();
@@ -2392,7 +2496,7 @@ loadBanks().then(() => {
   setTimeout(() => {
     const intro = document.getElementById("intro");
     intro.classList.add("gone");
-    setTimeout(() => intro.remove(), 450);
+    setTimeout(() => { intro.remove(); showWarning(); }, 450);
   }, Math.max(0, 1200 - (Date.now() - introAt)));
 });
 </script>
