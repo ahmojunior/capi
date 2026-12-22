@@ -69,6 +69,12 @@ The chemistry section of the second written exam covers the 10th grade topics fr
 - **Yazılı Provası:** a topic at the top of the list with original open-ended questions in the style of the written exam (explaining a misconception, a table for the limiting reactant, finding the error in a solution, interpreting an experiment or a graph), each with a model answer and a scoring checklist.
 - **Figures:** pistons, rigid containers, *P–V* and *V–T* graphs, a barometer, and particle models are drawn for the app.
 
+### Math Practice (Second Exam)
+The math section of the second written exam covers the 10th grade topics from trigonometry to functions: right-triangle trigonometry and the unit circle, the sine and cosine theorems, angle bisectors, medians and area, two-way tables and relative frequency, reading charts and critiquing research claims, primes and prime factorization, number of divisors and perfect squares, GCD and LCM with word problems, divisibility, division and remainders, and functions (domain and range, zeros and sign, increasing and decreasing intervals, one-to-one, onto, odd and even).
+
+- **Yazılı Provası:** a topic at the top of the list with original multi-part questions in the style of the written exam (bisector and median areas, two triangles sharing an angle, conditional relative frequency, cutting strips with a length limit, reading a function graph), each with a model answer and a scoring checklist.
+- **Figures:** triangles, the unit circle, bar charts, prime factor tables, mapping diagrams, and function graphs are drawn for the app from the numbers in each question.
+
 ### Skipping Questions
 Not sure about an answer? Leave the question blank with **Boş bırak**. The correct answer and explanation are shown right away, skipped questions do not lower your accuracy, and they come back more often in later rounds. Wrong and skipped questions can be repeated together at the end of a round.
 
@@ -92,7 +98,7 @@ See your topic accuracy and daily study streak. Progress is saved in your browse
 
 ## <div align="center">Question Banks</div>
 
-Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam only chemistry has content so far; the other subjects' files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam only chemistry and math have content so far; the other subjects' files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
 
 First exam (*1. Dönem 1. Yazılı*):
 
@@ -106,6 +112,7 @@ First exam (*1. Dönem 1. Yazılı*):
 Second exam (*1. Dönem 2. Yazılı*):
 
 - **Chemistry:** 223 questions across 12 topics
+- **Math:** 321 questions across 16 topics
 
 Computer Olympiad (*TÜBİTAK Bilim Olimpiyatları · 1. Aşama*), in `docs/olimpiyat/`:
 
