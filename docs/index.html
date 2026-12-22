@@ -140,6 +140,21 @@
     #warn[open] { animation: warnin .42s cubic-bezier(.2,1.4,.4,1) both; }
     #warn[open]::backdrop { animation: warnfade .3s ease both; }
   }
+
+  /* ---- giriş penceresi: misafir ya da Mikey's Lounge ---- */
+  #login {
+    width: min(400px, calc(100vw - 28px)); max-height: calc(100dvh - 28px);
+    padding: 20px 18px 14px; border: 3px solid var(--ink); border-radius: 18px;
+    background: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--ink);
+    overflow: auto; overscroll-behavior: contain;
+  }
+  #login::backdrop { background: rgba(17, 22, 30, .72); }
+  #login h1 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -.03em; margin: 0; }
+  #login .hero-note { margin: 10px 0 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #login[open] { animation: warnin .42s cubic-bezier(.2,1.4,.4,1) both; }
+    #login[open]::backdrop { animation: warnfade .3s ease both; }
+  }
   @keyframes warnin { from { transform: scale(.85) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes warnfade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -188,7 +203,14 @@
   .subject.exam:disabled:active { transform: none; }
   .examtag { font-size: 14px; color: var(--ink-soft); margin: -6px 0 14px; }
 
-  .scribble { font-size: 14px; color: var(--ink-soft); padding-top: 12px; margin: 0; }
+  /* kimle çalışıldığı: misafir ya da Mikey's Lounge hesabı */
+  .who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; font-size: 14px; color: var(--ink-soft); padding-top: 4px; }
+  .who span { overflow-wrap: anywhere; }
+  .linkbtn {
+    background: none; border: 0; padding: 12px 0; cursor: pointer; color: var(--ink);
+    font-family: var(--body); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .loginmsg { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
 
   /* ---- konu listesi ---- */
   .unit {
@@ -741,13 +763,14 @@
         <li>Sorular, konu anlatımları ve çözümler hata, eksik ya da güncelliğini yitirmiş bilgi içerebilir. Yazılıya hazırlıkta birincil kaynak ders kitabın, defterin ve öğretmeninin anlattıklarıdır; buradaki içeriği her zaman onlarla karşılaştır.</li>
         <li>“Altın soru”, “Yazılı provası” gibi işaretler yalnızca tahmindir; sınavda hangi soruların çıkacağına dair bir garanti ya da taahhüt değildir.</li>
         <li>Site “olduğu gibi” sunulur. İçeriğin kullanılmasından doğabilecek düşük not, puan kaybı ya da başka herhangi bir doğrudan veya dolaylı zarardan site sahibi sorumlu tutulamaz.</li>
-        <li>İlerlemen yalnızca bu cihazdaki tarayıcı belleğinde tutulur; site kişisel veri toplamaz.</li>
+        <li>İlerlemen yalnızca bu cihazdaki tarayıcı belleğinde tutulur; site kişisel veri toplamaz. Mikey's Lounge ile giriş yaparsan numaran ve görünen adın da yalnızca bu tarayıcıda saklanır.</li>
       </ol>
       <p class="last">Devam ederek bu uyarıyı okuduğunu ve kabul ettiğini beyan etmiş olursun.</p>
     </div>
     <button class="btn solid" type="button" id="warn-ok">Okudum, anladım</button>
   </div>
 </dialog>
+<dialog id="login" aria-labelledby="login-title"></dialog>
 <main id="app"></main>
 <footer id="foot" hidden><div class="shell" id="footinner"></div></footer>
 
@@ -820,24 +843,17 @@ let state = null;
 /* ---------- kalıcı ilerleme ---------- */
 
 const STORE_KEY = "yazili-antrenman-v1";
-let store = { q: {}, day: null, rounds: 0 };
+let store = { q: {} };
 
 function loadStore() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) store = Object.assign(store, JSON.parse(raw));
+    delete store.day; delete store.rounds; // eski sürümün günlük tur sayacı
   } catch (e) { /* depolama kapalı: ilerleme tutulmaz */ }
 }
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
-}
-function today() { return new Date().toISOString().slice(0, 10); }
-function touchDay() {
-  const d = today();
-  if (store.day === d) return;
-  store.day = d;
-  store.rounds = 0;
-  saveStore();
 }
 function stat(id) { return store.q[id] || { c: 0, w: 0 }; }
 function record(id, correct) {
@@ -1189,6 +1205,107 @@ function codeBlock(src) {
   return pre;
 }
 
+/* ---------- giriş: misafir ya da Mikey's Lounge ---------- */
+
+// Numara ve PIN bu sitede hiç yazılmaz: düğme Lounge'ın kendi giriş sayfasını açar, oradan yalnızca numara ve görünen ad döner.
+// Giriş yalnızca Mikey'in kostümünü belirler; ilerleme (STORE_KEY) girişten bağımsızdır, misafirle ortaktır.
+// Yerelde denerken Lounge, kendi README'sindeki gibi 5050 portunda çalışır
+const LOUNGE = ["localhost", "127.0.0.1"].includes(location.hostname) ? "http://localhost:5050" : "https://mikeys-lounge.web.app";
+const LOGIN_KEY = "capi-giris-v1";      // { mode: "guest" } ya da { mode: "lounge", id, alias }
+const CODE_KEY = "capi-giris-kodu";     // başlattığımız girişin kodu: başka bir yerden gelen sonuç kabul edilmez
+let login = null;
+let loginCode = null;
+
+function readLogin(x) {
+  if (x && x.mode === "guest") return { mode: "guest" };
+  if (!x || typeof x.id !== "string" || !/^[a-z0-9]{1,40}$/.test(x.id)) return null;
+  const alias = typeof x.alias === "string" ? x.alias.trim().slice(0, 40) : "";
+  return { mode: "lounge", id: x.id, alias: alias || x.id };
+}
+function loadLogin() {
+  try { login = readLogin(JSON.parse(localStorage.getItem(LOGIN_KEY))); } catch (e) { /* depolama kapalı: her açılışta sorulur */ }
+}
+function setLogin(l) {
+  login = l;
+  try {
+    if (l) localStorage.setItem(LOGIN_KEY, JSON.stringify(l)); else localStorage.removeItem(LOGIN_KEY);
+  } catch (e) {}
+  applySkin();
+}
+function logout() { setLogin(null); renderHome(); showLogin(); }
+
+function startLogin() {
+  loginCode = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+  // sonuç bu sekmeye değil adresle dönerse kod buradan okunur
+  try { localStorage.setItem(CODE_KEY, loginCode); } catch (e) {}
+  const url = LOUNGE + "/?capi=" + loginCode;
+  const w = window.open(url, "lounge-giris", "popup,width=460,height=780");
+  if (!w) { location.href = url; return; } // pencere engellendi: aynı sekmede aç
+  const msg = document.getElementById("loginmsg");
+  if (msg) msg.textContent = "Açılan Mikey's Lounge penceresinde numaranı ve PIN'ini yaz.";
+}
+function finishLogin(code, id, alias) {
+  if (!loginCode || code !== loginCode) return false;
+  const l = readLogin({ id, alias });
+  if (!l) return false;
+  loginCode = null;
+  try { localStorage.removeItem(CODE_KEY); } catch (e) {}
+  setLogin(l);
+  return true;
+}
+window.addEventListener("message", (e) => {
+  const d = e.data;
+  if (e.origin !== LOUNGE || !d || d.type !== "lounge-giris") return;
+  if (!finishLogin(d.code, d.id, d.alias)) return;
+  if (loginDlg.open) loginDlg.close();
+  if (app.querySelector(".who")) renderHome(); // bu arada soruya geçildiyse ekran bozulmaz, yalnızca Mikey değişir
+});
+// pencere yerine aynı sekmede açıldıysa Lounge buraya #lounge=kod&id=…&alias=… ile döner
+function loginFromUrl() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.has("lounge")) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  try { loginCode = localStorage.getItem(CODE_KEY); } catch (e) {}
+  finishLogin(p.get("lounge"), p.get("id"), p.get("alias"));
+}
+
+// Özel Mikey'ler bu repoda durmaz: çizimler ve hangi numaranın hangisine sahip olduğu Lounge'daki mikey.js + mikey.css'ten gelir.
+// Yalnızca Lounge ile giriş yapanlarda yüklenir; ulaşılamazsa normal Mikey kalır
+let skinFiles = null;
+let skinSvg = null; // giriş yapanın özel Mikey'i (şablon); yoksa null
+function loadSkinFiles() {
+  const load = (tag, props) => new Promise((ok, fail) => {
+    const n = Object.assign(document.createElement(tag), props, { onload: ok, onerror: () => { n.remove(); fail(new Error(tag)); } });
+    document.head.appendChild(n);
+  });
+  skinFiles = skinFiles || Promise.all([
+    load("link", { rel: "stylesheet", href: LOUNGE + "/mikey.css" }),
+    load("script", { src: LOUNGE + "/mikey.js" })
+  ]).catch((e) => { skinFiles = null; throw e; });
+  return skinFiles;
+}
+async function applySkin() {
+  const who = login;
+  let name = null, svg = null;
+  if (who && who.mode === "lounge") {
+    try {
+      await loadSkinFiles();
+      const { svg: src, skins } = window.MIKEY;
+      if (Object.hasOwn(skins, who.id)) {
+        name = skins[who.id].name;
+        svg = svgFrom(src);
+        // başkalarının kostümleri ve burada kullanılmayan "kitap okuyor" hâli atılır
+        svg.querySelectorAll(".sk:not(.sk-" + name + "), .v-study").forEach(n => n.remove());
+      }
+    } catch (e) { console.warn("Özel Mikey yüklenemedi, normal Mikey gösteriliyor."); }
+    if (login !== who) return; // bu arada çıkış yapıldı
+  }
+  skinSvg = svg;
+  if (name) document.documentElement.dataset.skin = name; else delete document.documentElement.dataset.skin;
+  // ekranda duran Mikey de hemen değişir
+  document.querySelectorAll(".mikey").forEach(m => m.replaceWith(mikey(m.dataset.mood)));
+}
+
 /* ---------- maskot: Mikey ---------- */
 
 // dört ruh hâli tek çizimde: idle (bekler), think (cevap seçildi), happy (doğru), sad (yanlış)
@@ -1286,23 +1403,26 @@ function mikeyLine(kind) {
   if (extra && extra[kind]) a = a.concat(extra[kind]);
   return a[Math.floor(Math.random() * a.length)];
 }
-function mikey(mood) {
+function svgFrom(src) {
   const t = document.createElement("template");
-  t.innerHTML = MIKEY_SVG;
-  const svg = t.content.firstElementChild;
+  t.innerHTML = src;
+  return t.content.firstElementChild;
+}
+function mikey(mood) {
+  const svg = skinSvg ? skinSvg.cloneNode(true) : svgFrom(MIKEY_SVG);
   svg.dataset.mood = mood || "idle";
   return svg;
 }
 // maskot + konuşma balonu; say() ruh hâlini ve sözü birlikte değiştirir
 function buddy(mood, text, cls) {
-  const svg = mikey(mood);
   const bubble = el("div", { class: "bubble", role: "status", text });
-  const row = el("div", { class: "buddy" + (cls ? " " + cls : "") }, [svg, bubble]);
+  const row = el("div", { class: "buddy" + (cls ? " " + cls : "") }, [mikey(mood), bubble]);
+  const svg = () => row.querySelector(".mikey"); // özel Mikey sonradan yüklenince çizim değişir
   return {
     row,
-    mood: () => svg.dataset.mood,
+    mood: () => svg().dataset.mood,
     say(m, t) {
-      svg.dataset.mood = m;
+      svg().dataset.mood = m;
       bubble.textContent = t;
       bubble.classList.remove("pop");
       void bubble.offsetWidth;
@@ -1326,6 +1446,7 @@ function renderHome() {
   foot.hidden = true;
   app.innerHTML = "";
 
+  if (login && login.mode === "lounge") app.appendChild(buddy("happy", "Merhaba, " + login.alias + "!").row);
   app.appendChild(el("h1", { class: "hero" }, ["Bugün ne ", highlight("çalışıyoruz"), "?"]));
   app.appendChild(el("p", { class: "credit" }, [
     el("span", { class: "hand", text: "ahmojunior.  " }), "ㅤtarafından yapıldı"
@@ -1343,15 +1464,36 @@ function renderHome() {
     app.appendChild(b);
   }
 
-  const done = store.rounds || 0;
   app.appendChild(el("div", { class: "peekrow" }, [
     el("img", { src: "img/capy-peek.png", alt: "", "aria-hidden": "true" }, [])
   ]));
-  app.appendChild(el("p", {
-    class: "scribble",
-    text: done ? "Bugün " + done + " tur bitirdin." : "Bugün henüz tur yapmadın."
-  }));
+  const lounge = login && login.mode === "lounge";
+  app.appendChild(el("div", { class: "who" }, [
+    el("span", { text: lounge ? login.alias + " olarak giriş yaptın." : "Misafir olarak çalışıyorsun." }),
+    el("button", { class: "linkbtn", type: "button", onclick: lounge ? logout : showLogin }, [lounge ? "Çıkış yap" : "Giriş yap"])
+  ]));
 }
+
+// Mikey's Lounge hesabıyla mı, misafir olarak mı devam edilecek: ana sayfanın üstünde açılan pencere
+const loginDlg = document.getElementById("login");
+function showLogin() {
+  if (typeof loginDlg.showModal !== "function" || loginDlg.open) return;
+  loginDlg.replaceChildren(
+    el("h1", { id: "login-title" }, ["Nasıl ", highlight("devam edelim"), "?"]),
+    buddy("happy", "Selam, ben Mikey!").row,
+    el("p", { class: "hero-note", text: "Mikey's Lounge hesabın varsa aynı numara ve PIN ile gir: sana özel bir Mikey varsa burada da seninle olur." }),
+    el("button", { class: "btn solid", type: "button", onclick: startLogin }, ["Mikey's Lounge ile giriş yap"]),
+    el("button", { class: "btn", type: "button", onclick: () => loginDlg.close() }, ["Misafir olarak devam et"]),
+    el("p", { class: "loginmsg", id: "loginmsg", role: "status" })
+  );
+  loginDlg.showModal();
+  loginDlg.scrollTop = 0;
+}
+// giriş yapmadan kapatmak (Esc dahil) misafir olarak devam etmektir
+loginDlg.addEventListener("close", () => {
+  loginDlg.replaceChildren();
+  if (!login) setLogin({ mode: "guest" });
+});
 
 // derse tıklanınca: hangi yazılıya çalışılacağı seçilir
 function renderExams(key) {
@@ -1746,7 +1888,6 @@ function renderLessonDone(key, unit) {
   const k = lessonKey(key, unit);
   const prev = store.les[k] || { n: 0, best: 0 };
   store.les[k] = { n: prev.n + 1, best: Math.max(prev.best, run.xp) };
-  touchDay();
   saveStore();
 
   setSubject(key);
@@ -1807,7 +1948,6 @@ function pickQuestions(key, unit) {
 function startRound(key, unit, fixedList) {
   const list = fixedList && fixedList.length ? shuffle(fixedList) : pickQuestions(key, unit);
   if (!list.length) { renderSubject(key); return; }
-  touchDay();
   state = { key, unit, list, i: 0, correct: 0, wrong: [], skipped: [], answered: false, sel: null, streak: 0, buddy: null };
   renderQuestion();
 }
@@ -2366,8 +2506,6 @@ function nextQuestion() {
 /* ---------- tur sonu ---------- */
 
 function renderResult() {
-  store.rounds = (store.rounds || 0) + 1;
-  saveStore();
   foot.hidden = true;
   app.innerHTML = "";
   app.appendChild(topbar(() => renderSubject(state.key)));
@@ -2444,9 +2582,9 @@ function renderResult() {
 
 // siteye her girişte (her yeni sekmede) bir kez çıkar; aynı sekmede yenileyince tekrar sormaz
 const WARN_KEY = "capi-uyari-v1";
-function showWarning() {
+function showWarning(next) {
   const dlg = document.getElementById("warn");
-  try { if (sessionStorage.getItem(WARN_KEY)) { dlg.remove(); return; } } catch (e) {}
+  try { if (sessionStorage.getItem(WARN_KEY)) { dlg.remove(); next(); return; } } catch (e) {}
   if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
   const done = () => {
     try { sessionStorage.setItem(WARN_KEY, "1"); } catch (e) {}
@@ -2454,7 +2592,7 @@ function showWarning() {
   };
   document.getElementById("warn-ok").addEventListener("click", done);
   // Esc de "okudum" sayılır
-  dlg.addEventListener("close", done);
+  dlg.addEventListener("close", () => { done(); next(); }, { once: true });
   dlg.showModal();
   dlg.scrollTop = 0;
 }
@@ -2462,6 +2600,9 @@ function showWarning() {
 /* ---------- başlat ---------- */
 
 loadStore();
+loadLogin();
+loginFromUrl();
+applySkin();
 const introAt = Date.now();
 loadBanks().then(() => {
   renderHome();
@@ -2469,7 +2610,7 @@ loadBanks().then(() => {
   setTimeout(() => {
     const intro = document.getElementById("intro");
     intro.classList.add("gone");
-    setTimeout(() => { intro.remove(); showWarning(); }, 450);
+    setTimeout(() => { intro.remove(); showWarning(() => { if (!login) showLogin(); }); }, 450);
   }, Math.max(0, 1200 - (Date.now() - introAt)));
 });
 </script>
