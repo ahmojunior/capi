@@ -63,6 +63,12 @@ The **Bilgisayar Olimpiyatı** subject prepares students for the first-stage exa
 
 At the end of each round the app also shows the net score (*Net = doğru − yanlış / 4*). All questions are written for the app; none are copied from past exams. Every C answer was checked by compiling and running the code with gcc, and every counting answer by brute force.
 
+### Chemistry Practice (Second Exam)
+The chemistry section of the second written exam covers the 10th grade topics from reaction types to the ideal gas equation: net ionic equations, the mole, balancing, stoichiometry, limiting reactants, yield and purity, properties of gases, units, gas laws, graphs and containers, and *PV = nRT*.
+
+- **Yazılı Provası:** a topic at the top of the list with original open-ended questions in the style of the written exam (explaining a misconception, a table for the limiting reactant, finding the error in a solution, interpreting an experiment or a graph), each with a model answer and a scoring checklist.
+- **Figures:** pistons, rigid containers, *P–V* and *V–T* graphs, a barometer, and particle models are drawn for the app.
+
 ### Skipping Questions
 Not sure about an answer? Leave the question blank with **Boş bırak**. The correct answer and explanation are shown right away, skipped questions do not lower your accuracy, and they come back more often in later rounds. Wrong and skipped questions can be repeated together at the end of a round.
 
@@ -86,7 +92,7 @@ See your topic accuracy and daily study streak. Progress is saved in your browse
 
 ## <div align="center">Question Banks</div>
 
-Each school subject has separate content for each written exam. The current questions and lessons belong to the first exam and live in `docs/yazili-1/`; the second exam's files are in `docs/yazili-2/` and are still empty, so that exam shows *Yakında eklenecek* until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam only chemistry has content so far; the other subjects' files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
 
 First exam (*1. Dönem 1. Yazılı*):
 
@@ -96,6 +102,10 @@ First exam (*1. Dönem 1. Yazılı*):
 - **German:** 212 questions across 8 topics
 - **Literature:** 244 questions across 12 topics
 - **English:** 234 questions across 12 topics
+
+Second exam (*1. Dönem 2. Yazılı*):
+
+- **Chemistry:** 223 questions across 12 topics
 
 Computer Olympiad (*TÜBİTAK Bilim Olimpiyatları · 1. Aşama*), in `docs/olimpiyat/`:
 
