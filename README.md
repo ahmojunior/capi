@@ -90,11 +90,16 @@ Every topic has a short, step-by-step lesson narrated by Mikey. Open it with the
 ### Study Buddy
 Mikey, a cheerful little mascot with a round golden head, joins every question and lesson across all subjects. It cheers when you get an answer right, gets sad when you miss one, stays calm when you skip, and celebrates answer streaks and finished rounds.
 
+### Guest or Mikey's Lounge
+On the first visit the app asks how to continue: as a guest, or with a **Mikey's Lounge** account. The sign-in button opens the Lounge's own sign-in page, where the student types the same number and PIN; the PIN never reaches this site, and only the number and display name come back. Numbers that own a special Mikey in the Lounge see the same Mikey here. The choice is remembered in the browser until the student signs out, and progress is the same either way.
+
+The special drawings and the list of who owns which one are not in this repository: they are loaded from the Lounge (`mikey.js` and `mikey.css`) only for signed-in students. If the Lounge cannot be reached, the regular Mikey appears.
+
 ### Disclaimer
 When the site is opened in a new tab, a pop-up styled like a workplace safety sign appears: the capybara logo with a hand showing a red card, and the notice *Bu site yazılıya hazırlıkta birincil kaynak değildir!* Below it is a short legal disclaimer: the site is unofficial and not affiliated with any school, MEB, or TÜBİTAK, its content may contain errors, golden-question tags are only guesses, and it is provided as is. It closes with *Okudum, anladım* (or Esc) and does not appear again until the next visit.
 
 ### Progress Tracking
-See your topic accuracy and daily study streak. Progress is saved in your browser, so it stays available on the same browser and device.
+See your accuracy for each topic. Progress is saved in your browser, so it stays available on the same browser and device.
 
 ## <div align="center">Question Banks</div>
 
@@ -149,6 +154,8 @@ python -m http.server 8000 --directory docs
 ```
 
 Then open [http://localhost:8000](http://localhost:8000) in your browser. On Windows, use `py -m http.server 8000 --directory docs` if the `python` command is unavailable.
+
+To try the sign-in locally, also run the Lounge with its emulators on port 5050 (see its README); on `localhost` the app always talks to that copy.
 
 The app uses `fetch` to load the question banks, so it must be served over HTTP rather than opened directly as a local file.
 
