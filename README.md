@@ -91,7 +91,7 @@ Every topic has a short, step-by-step lesson narrated by Mikey. Open it with the
 Mikey, a cheerful little mascot with a round golden head, joins every question and lesson across all subjects. It cheers when you get an answer right, gets sad when you miss one, stays calm when you skip, and celebrates answer streaks and finished rounds.
 
 ### Guest or Mikey's Lounge
-On the first visit the app asks how to continue: as a guest, or with a **Mikey's Lounge** account. The sign-in button opens the Lounge's own sign-in page, where the student types the same number and PIN; the PIN never reaches this site, and only the number and display name come back. Numbers that own a special Mikey in the Lounge see the same Mikey here. The choice is remembered in the browser until the student signs out, and progress is the same either way.
+On the first visit a pop-up asks how to continue (closing it means guest): as a guest, or with a **Mikey's Lounge** account. The sign-in button opens the Lounge's own sign-in page, where the student types the same number and PIN; the PIN never reaches this site, and only the number and display name come back. Numbers that own a special Mikey in the Lounge see the same Mikey here. The choice is remembered in the browser until the student signs out, and progress is the same either way.
 
 The special drawings and the list of who owns which one are not in this repository: they are loaded from the Lounge (`mikey.js` and `mikey.css`) only for signed-in students. If the Lounge cannot be reached, the regular Mikey appears.
 
