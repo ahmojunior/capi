@@ -39,7 +39,23 @@
      ]
     ]
    },
-   "tip": "Algoritma sorularında ön bilgi gerekmez: soru metni yöntemi anlatır, sen dikkatle uygularsın."
+   "tip": "Algoritma sorularında ön bilgi gerekmez: soru metni yöntemi anlatır, sen dikkatle uygularsın.",
+   "eli5": {
+    "text": [
+     "Bu sınav bir hız koşusu değil, bir bulmaca maratonu. 50 kısa bulmaca, 150 dakika. Hiçbirinde klavye yok: kod sorularında bile bilgisayar sensin, programı kafanda ve kâğıtta sen çalıştırıyorsun.",
+     "Hiçbir konuyu bilmiyorsan sorun değil. Dersler sıfırdan başlıyor. Bilmediğin bir kelime görürsen derslerdeki ve açıklamalardaki \"Sıfırdan\" kartlarına dokun."
+    ],
+    "qa": [
+     [
+      "Nereden başlamalıyım?",
+      "Matematik için \"Sayma\", kod için \"C: Değişkenler ve İşleçler\" iyi bir başlangıçtır. İkisini dönüşümlü çalışırsan sıkılmazsın."
+     ],
+     [
+      "Bir soru 3 dakikada bitmezse?",
+      "İşaretle ve geç. Her soru aynı puandadır, zor bir soruya 10 dakika vermek üç kolay soruyu kaybettirebilir."
+     ]
+    ]
+   }
   },
   {
    "say": "Puanlamada küçük bir tuzak var, dikkat!",
@@ -64,7 +80,24 @@
      "30"
     ],
     "answer": 0,
-    "why": "8 yanlış 2 doğruyu götürür: 36 − 8/4 = 34. Boşlar hesaba girmez."
+    "why": "8 yanlışı dörderli gruplara ayır: 2 grup, yani 2 doğru gider. 36 − 2 = 34. 6 boş soru hiçbir şeyi değiştirmez. 36 dediysen yanlışların bedelini, 28 dediysen \"her yanlış 1 doğruyu götürür\" sandın."
+   },
+   "eli5": {
+    "text": [
+     "Bir oyunda doğru cevap 4 jeton kazandırıyor, yanlış cevap 1 jeton götürüyor, pas geçmek bedava. Net, bu jetonların 4'e bölünmüş hâlidir."
+    ],
+    "ex": "Tahmin etmeye değer mi? 100 soruda hesaplayalım",
+    "steps": [
+     "Hiç bilmeden 5 şıktan atarsan 100 sorunun yaklaşık 20'si doğru, 80'i yanlış olur: 20 − 80/4 = 0. Ne kazanır ne kaybedersin.",
+     "İki şıkkı kesin eledin, 3 şık kaldı. 99 soruda 33 doğru, 66 yanlış: 33 − 66/4 = 16,5. Kazanıyorsun.",
+     "Demek ki bir şıkkı bile kesin eleyebiliyorsan tahmin ortalamada işine yarar."
+    ],
+    "qa": [
+     [
+      "Boş bırakmak kötü mü?",
+      "Hayır, 0 puandır. Yanlış ise eksi çeyrek puandır."
+     ]
+    ]
    }
   },
   {
@@ -98,7 +131,30 @@
      ]
     ]
    },
-   "tip": "Döngü bittikten sonra i'nin değeri 5'tir; çıktıyı sorarlarsa unutma!"
+   "tip": "Döngü bittikten sonra i'nin değeri 5'tir; çıktıyı sorarlarsa unutma!",
+   "eli5": {
+    "text": [
+     "Bilgisayar çok hızlı ama hiç akıllı değildir: satırları sırayla, harfi harfine yapar. Sen de onun gibi davran. \"Herhalde şunu yapıyordur\" deme, her satırdan sonra değişkenlerin yeni değerini yaz."
+    ],
+    "base": [
+     "program",
+     "dongu"
+    ],
+    "ex": "Yukarıdaki kodu elle çalıştıralım",
+    "steps": [
+     "Başta s = 0, i = 1. \"1 ≤ 4 mü?\" Evet. s = 0 + 1·1 = 1. i = 2.",
+     "\"2 ≤ 4 mü?\" Evet. s = 1 + 2·2 = 5. i = 3.",
+     "\"3 ≤ 4 mü?\" Evet. s = 5 + 3·3 = 14. i = 4.",
+     "\"4 ≤ 4 mü?\" Evet. s = 14 + 4·4 = 30. i = 5.",
+     "\"5 ≤ 4 mü?\" Hayır. Döngü bitti, 30 yazılır."
+    ],
+    "qa": [
+     [
+      "Döngü neden i = 4'te değil 5'te bitiyor?",
+      "4 koşula uyuyor. Döngüyü bitiren, koşula uymayan ilk değerdir."
+     ]
+    ]
+   }
   }
  ],
  "Sayma: Permütasyon ve Kombinasyon": [
@@ -122,7 +178,30 @@
      "120"
     ],
     "answer": 0,
-    "why": "Sıra önemli: başkan için 5, yardımcı için 4 seçenek → 5·4 = 20."
+    "why": "Önce başkanı seç: 5 kişi var. Başkan seçilen artık yardımcı olamaz, 4 kişi kaldı: 5·4 = 20. 10 dediysen sırayı yok saydın (Ali başkan ile Ece başkan aynı değil). 25 dediysen aynı kişiyi iki göreve birden koydun."
+   },
+   "eli5": {
+    "text": [
+     "Dolabında 3 tişört ve 2 pantolon var. Her tişörtün yanına iki pantolon da olur, 3·2 = 6 kıyafet. Bu çarpma kuralıdır: \"bunu VE şunu seç.\"",
+     "Akşam ya 3 filmden birini ya da 2 oyundan birini seçeceksen 3 + 2 = 5 seçeneğin var. Bu toplama kuralıdır: \"bunu YA DA şunu seç.\""
+    ],
+    "base": [
+     "carpma",
+     "fakt",
+     "komb"
+    ],
+    "ex": "Sıra önemli mi? Aynı 5 kişiyle iki soru",
+    "steps": [
+     "Başkan ve yardımcı seç: Ali başkan–Ece yardımcı ile Ece başkan–Ali yardımcı farklıdır. Sıra önemli: 5·4 = 20.",
+     "Temizlik için iki kişi seç: Ali–Ece ile Ece–Ali aynı ekiptir. Her ekip iki kez sayılmış: 20 / 2 = 10.",
+     "İlki P(5, 2) = 20, ikincisi C(5, 2) = 10."
+    ],
+    "qa": [
+     [
+      "P mi C mi, nasıl karar vereceğim?",
+      "Seçtiğin iki kişinin yerini değiştir. Sonuç değişiyorsa P (sıralı), değişmiyorsa C (sırasız)."
+     ]
+    ]
    }
   },
   {
@@ -146,7 +225,30 @@
      "12"
     ],
     "answer": 0,
-    "why": "(5 − 1)! = 24."
+    "why": "Bir kişiyi sabitle, geriye 4 kişi kalır: 4·3·2·1 = 24. 120 dediysen düz sıraya dizdin. Yuvarlak masada her oturuş 5 farklı döndürülmüş hâliyle sayıldığı için 120 / 5 = 24."
+   },
+   "eli5": {
+    "text": [
+     "İki ikizin yer değiştirdiğini fotoğrafta fark edemezsin. Aynı harfler de böyledir: ANANAS'taki iki N yer değişse kelime aynı kalır. Fazla saydığını bölerek düzeltirsin.",
+     "Yuvarlak masada ise \"baş köşe\" yoktur. Herkes birer sandalye sağa kayarsa kim kimin yanında oturuyor, değişmez. Bir kişiyi yerine çivile, gerisini diz."
+    ],
+    "base": [
+     "fakt",
+     "tekrarli",
+     "tumleyen"
+    ],
+    "ex": "4 kişi yuvarlak masada, Ali ile Ece yan yana olmasın",
+    "steps": [
+     "Ali'yi çivile, kalan 3 kişi 3! = 6 yolla oturur.",
+     "Yan yana olanlar: Ali–Ece tek kişi olsun, masada 3 \"kişi\" var: 2! = 2 yol. Kendi aralarında yer değişebilirler: 2·2 = 4.",
+     "6 − 4 = 2."
+    ],
+    "qa": [
+     [
+      "Neden \"yan yana olmayanları\" doğrudan saymıyoruz?",
+      "Sayılabilir ama durum çoktur. İstenmeyeni sayıp çıkarmak neredeyse hep daha kısadır."
+     ]
+    ]
    }
   },
   {
@@ -172,7 +274,32 @@
      "20"
     ],
     "answer": 0,
-    "why": "Her zardan 1 çıkar: x + y + z = 3 → C(5, 2) = 10."
+    "why": "Her zara 1 ver, 6 − 3 = 3 puan kaldı. 3 yıldız ve 2 çubuk 5 yer eder, C(5, 2) = 10. 20 dediysen C(6, 3), 15 dediysen C(6, 2) aldın; ikisinde de bir yer fazla."
+   },
+   "eli5": {
+    "text": [
+     "5 şekeri 3 çocuğa dağıtacaksın. Şekerleri yan yana diz ve araya 2 kalem koy. İlk kaleme kadar olanlar birincinin, iki kalem arası ikincinin, sonrası üçüncünün. Kalemleri nereye koyduğun dağıtımı belirler."
+    ],
+    "base": [
+     "yildiz",
+     "komb"
+    ],
+    "ex": "3 zarın toplamı 7 kaç yolla olur?",
+    "steps": [
+     "Her zar en az 1 gösterir. 3 puanı baştan ver: 7 − 3 = 4 puan kaldı.",
+     "4 yıldız + 2 çubuk = 6 yer. Çubuklara 2 yer seç: C(6, 2) = 15.",
+     "Hiçbir zar 6'yı aşamaz, çünkü en fazla 1 + 4 = 5 olur. Cevap 15."
+    ],
+    "qa": [
+     [
+      "\"k − 1\" neden?",
+      "3 parça için 2 kesik gerekir. Parça sayısından hep bir eksik."
+     ],
+     [
+      "Şekerler farklı renkte olsaydı?",
+      "O zaman her şeker kendi başına çocuğunu seçer: 3⁵. Çubuk–yıldız yalnızca birbirinin aynısı olan şeyler içindir."
+     ]
+    ]
    }
   },
   {
@@ -205,7 +332,30 @@
    "f": [
     "S(n, k) = S(n−1, k−1) + k · S(n−1, k)"
    ],
-   "tip": "Etiketli k gruba dağıtım (her grup dolu) sayısı k!·S(n, k)'dir. Grup adları önemsizse k!'e bölmeyi unutma."
+   "tip": "Etiketli k gruba dağıtım (her grup dolu) sayısı k!·S(n, k)'dir. Grup adları önemsizse k!'e bölmeyi unutma.",
+   "eli5": {
+    "text": [
+     "Çocukları gruplara ayırırken grupların adı yoksa \"Ali ile Ece bir grup, Can tek\" demekle \"Can tek, Ali ile Ece bir grup\" demek aynıdır. Stirling sayısı bu adsız ayırmaları sayar.",
+     "Dengesizlik ise \"herkes yanlış montu giymiş\" durumudur: hiç kimse kendi yerinde değil."
+    ],
+    "base": [
+     "stirling",
+     "denge"
+    ],
+    "ex": "4 kişiyi 2 adsız gruba ayıralım",
+    "steps": [
+     "Tabloda S(4, 2) = 2³ − 1 = 7 olmalı. Sayalım.",
+     "1 kişi ayrı, 3 kişi birlikte: 4 yol (kim yalnız kalacak?).",
+     "2'ye 2: Ali'nin yanına kimi vereceksin? 3 yol.",
+     "4 + 3 = 7. Tuttu."
+    ],
+    "qa": [
+     [
+      "S(n, 2) neden 2ⁿ⁻¹ − 1?",
+      "Her kişi A ya da B grubuna gider: 2ⁿ. Bir grubun boş kaldığı 2 durumu at. Grupların adı olmadığı için 2'ye böl: (2ⁿ − 2)/2 = 2ⁿ⁻¹ − 1."
+     ]
+    ]
+   }
   }
  ],
  "Olasılık": [
@@ -228,7 +378,28 @@
      "2/36"
     ],
     "answer": 0,
-    "why": "Yalnızca (1, 1): 1/36."
+    "why": "Toplam 2 için iki zar da 1 gelmeli, 36 sonuçtan yalnızca biri. 1/11 dediysen \"2'den 12'ye 11 toplam var\" diye düşündün, ama o toplamlar eşit şanslı değil. 2/36 dediysen (1, 1)'i iki kez saydın; ikisi de 1 olduğu için ters çevirince yeni sonuç çıkmaz."
+   },
+   "eli5": {
+    "text": [
+     "Bir torbada 10 bilye var, 3'ü kırmızı. Gözün kapalı çekersen kırmızı gelme şansı 3/10. Üstte istediklerin, altta hepsi.",
+     "\"A′\" A'nın olmaması demektir. Yağmur yağma şansı %30 ise yağmama şansı %70. İkisinin toplamı hep 1'dir."
+    ],
+    "base": [
+     "olasilik"
+    ],
+    "ex": "İki paranın en az birinin yazı gelmesi",
+    "steps": [
+     "Durumlar: YY, YT, TY, TT. Dördü de eşit şanslı.",
+     "En az bir yazı: YY, YT, TY → 3/4.",
+     "Ya da tersinden: hiç yazı yok (TT) 1/4, 1 − 1/4 = 3/4."
+    ],
+    "qa": [
+     [
+      "YT ile TY aynı değil mi?",
+      "Birinci para ile ikinci para farklı paralardır. Aynı sayarsan durumlar eşit şanslı olmaktan çıkar ve hesap bozulur."
+     ]
+    ]
    }
   },
   {
@@ -242,7 +413,33 @@
     "Bayes sorularında bir tablo kur: grupları (hasta / sağlam, spam / normal) ve olayı (test pozitif, kelime geçiyor) yaz, her hücrenin olasılığını çarparak bul.",
     "Bağımsız olaylarda P(A ∩ B) = P(A)·P(B) olur."
    ],
-   "tip": "\"En az bir\" gördüğünde tümleyene bak: P(en az bir) = 1 − P(hiç)."
+   "tip": "\"En az bir\" gördüğünde tümleyene bak: P(en az bir) = 1 − P(hiç).",
+   "eli5": {
+    "text": [
+     "Sana \"kapının arkasında bir hayvan var\" dersem kedi olma şansı az olabilir. \"Miyavlıyor\" dersem şans fırlar. Yeni bilgi, imkânsızları listeden siler. Koşullu olasılık tam olarak bu silme işidir."
+    ],
+    "base": [
+     "kosullu",
+     "tumleyen"
+    ],
+    "ex": "Spam örneğini 100 e-posta ile çözelim",
+    "steps": [
+     "100 e-postanın 20'si spam. Spamların yarısında \"bedava\" yazıyor: 10 e-posta.",
+     "Normal 80 e-postanın 8'inde \"bedava\" yazıyor.",
+     "İçinde \"bedava\" olan bir e-posta geldi. Bunlardan 10 + 8 = 18 tane var, 10'u spam.",
+     "Spam olma olasılığı 10/18 = 5/9, yani %56 civarı."
+    ],
+    "qa": [
+     [
+      "P(A | B) ile P(B | A) farklı mı?",
+      "Çok farklı. \"Spam ise bedava yazar\" %50, \"bedava yazıyorsa spamdır\" %56. Birinde spamların, diğerinde \"bedava\" yazanların içinden bakıyorsun."
+     ],
+     [
+      "Formülü ezberlemeli miyim?",
+      "Gerekmez. 100 ya da 1000 kişilik bir tablo çizmek aynı işi görür ve hata yaptırmaz."
+     ]
+    ]
+   }
   },
   {
    "say": "Ortalama ne beklemeliyiz?",
@@ -263,7 +460,27 @@
      "4"
     ],
     "answer": 0,
-    "why": "p = 1/2 olduğu için 1/p = 2."
+    "why": "Yazı gelme olasılığı 1/2, yani her 2 atışta ortalama bir yazı görürsün: 1 / (1/2) = 2. 1 dediysen her seferinde ilk atışta geleceğini varsaydın. Oysa yarısında ilk atış tura gelir ve en az bir atış daha gerekir."
+   },
+   "eli5": {
+    "text": [
+     "Beklenen değer \"çok oynasam ortalama ne çıkar?\" demektir. Tek bir oyunda ne olacağını söylemez, uzun vadeyi söyler."
+    ],
+    "base": [
+     "beklenen"
+    ],
+    "ex": "Bir oyun: zar at, 6 gelirse 12 TL kazan, yoksa hiç",
+    "steps": [
+     "6 gelme olasılığı 1/6, kazanç 12: (1/6)·12 = 2.",
+     "6 gelmeme olasılığı 5/6, kazanç 0: 0.",
+     "Beklenen kazanç 2 TL. Oyuna girmek 3 TL ise uzun vadede zarar edersin."
+    ],
+    "qa": [
+     [
+      "1/p kuralı nereden geliyor?",
+      "Her 6 atışta ortalama bir 6 geliyorsa, bir tane 6 görmek için ortalama 6 atış yaparsın. Olasılık 1/6, cevap 6."
+     ]
+    ]
    }
   }
  ],
@@ -287,7 +504,30 @@
      "18"
     ],
     "answer": 0,
-    "why": "(3 + 1)(2 + 1) = 12."
+    "why": "2'den 0, 1, 2 ya da 3 tane alabilirsin (4 seçenek), 3'ten 0, 1 ya da 2 tane (3 seçenek). 4·3 = 12. 6 dediysen üsleri doğrudan çarptın (3·2) ve \"hiç almama\" seçeneklerini unuttun."
+   },
+   "eli5": {
+    "text": [
+     "Asal sayılar LEGO parçalarıdır. 72 = 2·2·2·3·3, yani üç tane 2 parçası ve iki tane 3 parçası. 72'nin her böleni bu kutudan birkaç parça alarak yapılır."
+    ],
+    "base": [
+     "asal",
+     "carpma",
+     "ebob"
+    ],
+    "ex": "72 ile 60'ın EBOB ve EKOK'u",
+    "steps": [
+     "72 = 2³·3² ve 60 = 2²·3·5.",
+     "EBOB (ortak parçalar): iki tane 2 ve bir tane 3 → 4·3 = 12.",
+     "EKOK (ikisine de yeten kutu): üç tane 2, iki tane 3, bir tane 5 → 8·9·5 = 360.",
+     "Kontrol: 12·360 = 4320 = 72·60."
+    ],
+    "qa": [
+     [
+      "Öklid ne zaman daha iyi?",
+      "Sayıları çarpanlara ayırmak zorsa. EBOB(72, 60): 72 mod 60 = 12, 60 mod 12 = 0 → 12. İki adımda bitti."
+     ]
+    ]
    }
   },
   {
@@ -310,7 +550,27 @@
      "1"
     ],
     "answer": 0,
-    "why": "Döngü uzunluğu 4; 101 = 4·25 + 1 → döngünün 1. elemanı: 3."
+    "why": "Son basamaklar 3, 9, 7, 1 diye dörtte bir tekrar eder. 101 = 4·25 + 1, yani 25 tam tur attın ve bir adım daha: döngünün ilk elemanı 3. 1 dediysen artan 1 adımı unuttun."
+   },
+   "eli5": {
+    "text": [
+     "Mod, saat hesabıdır. Saat 9'dan 5 saat sonra 14 değil 2 dersin. 12'yi geçince baştan başlarsın. 14 ≡ 2 (mod 12) budur.",
+     "Bilgisayarcılar bunu sever, çünkü dev sayıların yerine küçücük kalanlarla çalışabilirsin."
+    ],
+    "base": [
+     "mod"
+    ],
+    "ex": "2⁵⁰'nin 5'e bölümünden kalan",
+    "steps": [
+     "Kuvvetlerin kalanları: 2, 4, 8 → 3, 6 → 1. Döngü 2, 4, 3, 1, uzunluğu 4.",
+     "50 = 4·12 + 2. Kalan 2, döngünün 2. elemanı: 4."
+    ],
+    "qa": [
+     [
+      "Döngü her zaman olur mu?",
+      "Evet. Kalan sayısı sınırlı (5'e bölünce en çok 5 farklı kalan), er geç bir tanesi tekrar eder ve sonrası aynen döner."
+     ]
+    ]
    }
   },
   {
@@ -356,7 +616,33 @@
      ]
     ]
    },
-   "tip": "Bir onaltılık basamak tam 4 ikilik basamağa karşılık gelir: 0x5A = 0101 1010."
+   "tip": "Bir onaltılık basamak tam 4 ikilik basamağa karşılık gelir: 0x5A = 0101 1010.",
+   "eli5": {
+    "text": [
+     "Biz 10 parmağımız olduğu için onluk sayarız. Bilgisayarın iki parmağı var: elektrik var (1), yok (0). Bu yüzden ikilik sayar. Onaltılık ise uzun ikilik sayıları kısaltmak içindir."
+    ],
+    "base": [
+     "taban",
+     "hex",
+     "asal"
+    ],
+    "ex": "25!'in sonunda kaç sıfır var?",
+    "steps": [
+     "Her sıfır bir 2 ve bir 5 ister. 2'ler bol, 5'leri say.",
+     "5, 10, 15, 20, 25 → 5 sayı, her biri bir 5 getirir.",
+     "25 = 5·5 bir tane daha getirir. Toplam 5 + 1 = 6 sıfır."
+    ],
+    "qa": [
+     [
+      "⌊ ⌋ işareti ne?",
+      "\"Aşağı yuvarla\", yani virgülden sonrasını at: ⌊12,5⌋ = 12."
+     ],
+     [
+      "0x ne demek?",
+      "C'de \"bu sayı onaltılıktır\" işareti. 0x10 on değil, 16'dır."
+     ]
+    ]
+   }
   }
  ],
  "Mantık, Bağıntı ve Fonksiyon": [
@@ -405,7 +691,31 @@
    "text": [
     "p → q yalnızca p doğru, q yanlış olduğunda yanlıştır. p → q ≡ p′ ∨ q ≡ q′ → p′ (karşıt ters)."
    ],
-   "tip": "C'de && \"ve\", || \"veya\", ! \"değil\" demektir; sıfır olmayan her değer doğru sayılır."
+   "tip": "C'de && \"ve\", || \"veya\", ! \"değil\" demektir; sıfır olmayan her değer doğru sayılır.",
+   "eli5": {
+    "text": [
+     "p → q'yu bir söz gibi düşün: \"Ödevini bitirirsen dondurma alırım.\" Sözüm ne zaman bozulur? Yalnızca ödevi bitirdin ve ben dondurma almadıysam. Ödevi bitirmediysen dondurma alsam da almasam da yalan söylemiş olmam."
+    ],
+    "base": [
+     "onerme"
+    ],
+    "ex": "\"Yağmur yağarsa yer ıslanır\" cümlesini çevirelim",
+    "steps": [
+     "Aynı anlam: \"Yer ıslak değilse yağmur yağmamıştır.\" (q′ → p′)",
+     "Farklı anlam: \"Yer ıslaksa yağmur yağmıştır.\" Belki hortumla suladılar. (q → p)",
+     "Farklı anlam: \"Yağmur yağmadıysa yer ıslak değildir.\" Yine hortum. (p′ → q′)"
+    ],
+    "qa": [
+     [
+      "p yanlışken p → q'nun doğru olması tuhaf değil mi?",
+      "Tuhaf görünür ama söz bozulmadıysa doğru sayılır. Bozulduğu tek satır p = 1, q = 0'dır."
+     ],
+     [
+      "p′ ∨ q nereden çıktı?",
+      "Söz ancak \"ödev bitmedi\" ya da \"dondurma alındı\" ise tutulmuştur. Bu tam olarak p′ ∨ q'dur."
+     ]
+    ]
+   }
   },
   {
    "say": "Bağıntılar küme elemanları arasındaki ilişkilerdir.",
@@ -428,7 +738,27 @@
      "2"
     ],
     "answer": 0,
-    "why": "A × A'nın 4 elemanı var: 2⁴ = 16."
+    "why": "Olası ikililer (1,1), (1,2), (2,1), (2,2): 4 tane. Her biri listede ya var ya yok: 2·2·2·2 = 16. 4 dediysen yalnızca ikilileri saydın, onlardan kaç farklı liste yapılacağını değil."
+   },
+   "eli5": {
+    "text": [
+     "Bir sosyal ağ düşün. Bağıntı, kimin kimi takip ettiğinin listesi. (Ali, Ece) varsa Ali, Ece'yi takip ediyor. Ece'nin Ali'yi takip edip etmediği ayrı bir satırdır."
+    ],
+    "base": [
+     "baginti"
+    ],
+    "ex": "R = {(1,1), (2,2), (3,3), (1,2), (2,3)} geçişken mi?",
+    "steps": [
+     "Ucu ucuna eklenenleri ara: (1,2) ve (2,3) → (1,3) olmalı.",
+     "Listede (1,3) yok. Geçişken değil.",
+     "Yansıyan mı? (1,1), (2,2), (3,3) var, evet. Simetrik mi? (1,2)'nin tersi (2,1) yok, hayır."
+    ],
+    "qa": [
+     [
+      "Bağıntı sayısı neden 2'nin kuvveti?",
+      "Her olası takip için \"var\" ya da \"yok\" dersin. n·n olası takip varsa 2·2·...·2, n² kez."
+     ]
+    ]
    }
   },
   {
@@ -453,7 +783,32 @@
      "10"
     ],
     "answer": 0,
-    "why": "Önce g: g(3) = 9, sonra f: 2·9 + 1 = 19."
+    "why": "Sağdaki g önce çalışır: g(3) = 9. Sonra f(9) = 2·9 + 1 = 19. 49 dediysen önce f'yi çalıştırdın: f(3) = 7, 7² = 49. O, (g ∘ f)(3) olurdu."
+   },
+   "eli5": {
+    "text": [
+     "Fonksiyon bir makinedir. 3 atarsın, içinde bir şeyler olur, 7 çıkar. Bileşke, birinci makineden çıkanı ikinciye atmaktır. (f ∘ g)(x)'te x'e yakın olan g önce çalışır.",
+     "Logaritma ise \"kaç kez katladım?\" sorusudur. 1'den başlayıp 2'ye 2'ye katlayarak 64'e 6 adımda varırsın: log₂ 64 = 6."
+    ],
+    "base": [
+     "fonk",
+     "log"
+    ],
+    "ex": "P(x) = x² + 3x + 1 polinomunun (x − 1) ile bölümünden kalan",
+    "steps": [
+     "x − 1'i sıfır yapan sayı 1.",
+     "P(1) = 1 + 3 + 1 = 5. Kalan 5. Aynı zamanda katsayılar toplamı."
+    ],
+    "qa": [
+     [
+      "Fonksiyon sayısı neden nᵐ, mⁿ değil?",
+      "A'daki her eleman bir yer seçer. m eleman var, her birinin n seçeneği: n·n·...·n, m kez."
+     ],
+     [
+      "⌈ ⌉ işareti ne?",
+      "\"Yukarı yuvarla\": ⌈3,2⌉ = 4."
+     ]
+    ]
    }
   }
  ],
@@ -470,7 +825,28 @@
     "\"Kesinlikle doğru\" sorusunda her olasılıkta doğru olanı, \"olabilir\" sorusunda en az bir örneği ara.",
     "Şıkları tek tek dene: kuralı bozan şıkkı ele."
    ],
-   "tip": "\"Eğer X ise\" diye başlayan sorularda yeni bilgiyi yalnızca o soru için kullan, sonraki soruya taşıma."
+   "tip": "\"Eğer X ise\" diye başlayan sorularda yeni bilgiyi yalnızca o soru için kullan, sonraki soruya taşıma.",
+   "eli5": {
+    "text": [
+     "Düğünde masa planı yapıyorsun: \"Teyze ile hala yan yana olmasın, dede başta otursun...\" En inatçı kuralla başlarsın, çünkü geriye az seçenek bırakır. Sonra herkes kendiliğinden yerine düşer."
+    ],
+    "base": [
+     "kurallar"
+    ],
+    "ex": "A, B, C, D dört sandalyede. AB bitişik (A solda), C uçta değil",
+    "steps": [
+     "AB 1–2'de: C 3 ya da 4 olabilir, 4 uç. C = 3, D = 4 → A B C D.",
+     "AB 2–3'te: kalan yerler 1 ve 4, ikisi de uç. C'ye yer yok, bu dal kapanır.",
+     "AB 3–4'te: C 1 ya da 2, 1 uç. C = 2, D = 1 → D C A B.",
+     "Toplam 2 diziliş."
+    ],
+    "qa": [
+     [
+      "\"Kesinlikle doğru\" ile \"olabilir\" farkı?",
+      "A B C D ve D C A B'ye bak. \"C, A'nın yanındadır\" ikincisinde doğru, birincisinde yanlış: olabilir. \"D uçtadır\" ikisinde de doğru: kesin."
+     ]
+    ]
+   }
   },
   {
    "say": "Yalancılar ve dürüstler adası!",
@@ -488,7 +864,28 @@
      "Hiçbiri"
     ],
     "answer": 0,
-    "why": "A dürüst olsaydı B de dürüst olurdu, ama B \"A yalancı\" diyor: çelişki. A yalancıysa A ile B farklı türdendir, B dürüsttür ve sözü doğrudur."
+    "why": "\"Aynı türdeniz\" sözünü dürüst biri söylüyorsa B de dürüst olur, ama B, A'ya yalancı diyor. Çelişki olduğu için A yalancı. A'nın sözü yanlış, yani türleri farklı: B dürüst. B'nin \"A yalancı\" sözü de doğru çıkıyor."
+   },
+   "eli5": {
+    "text": [
+     "Dedektif gibi çalış. \"Diyelim ki bu kişi doğru söylüyor\" de ve ipin ucunu takip et. İki şey birbiriyle çelişirse baştaki varsayımın yanlıştı, o kişi yalancı."
+    ],
+    "base": [
+     "kurallar",
+     "onerme"
+    ],
+    "ex": "Can: \"Deniz yalancı.\" Deniz: \"İkimiz de dürüstüz.\"",
+    "steps": [
+     "Diyelim Deniz dürüst. O zaman sözü doğru, Can da dürüst.",
+     "Ama Can \"Deniz yalancı\" diyor. Dürüst Can yalan söyleyemez: çelişki.",
+     "Demek ki Deniz yalancı. Can'ın sözü doğru, Can dürüst. Deniz'in sözü yanlış, tutarlı."
+    ],
+    "qa": [
+     [
+      "Neden kimse \"ben yalancıyım\" diyemez?",
+      "Dürüst söylese yalan olur, yalancı söylese doğru olur. İkisi de kendi kuralını bozar."
+     ]
+    ]
    }
   },
   {
@@ -509,7 +906,24 @@
      "20"
     ],
     "answer": 0,
-    "why": "Farklar 1, 2, 3, 4, 5; sıradaki fark 6: 16 + 6 = 22."
+    "why": "Basamaklar 1, 2, 3, 4, 5 diye birer uzuyor. Sıradaki basamak 6: 16 + 6 = 22. 21 dediysen son farkı (5) tekrar kullandın."
+   },
+   "eli5": {
+    "text": [
+     "Diziyi merdiven gibi düşün: sayılar katlar, farklar basamakların yüksekliği. Merdivenin kuralı çoğu zaman basamaklarda gizlidir."
+    ],
+    "ex": "2, 6, 12, 20, 30, ?",
+    "steps": [
+     "Farklar: 4, 6, 8, 10. İkişer artıyor, sıradaki 12.",
+     "30 + 12 = 42.",
+     "Başka bakış: 1·2, 2·3, 3·4, 4·5, 5·6, sıradaki 6·7 = 42. İki yol da aynı cevabı veriyor."
+    ],
+    "qa": [
+     [
+      "Farklarda bir düzen göremezsem?",
+      "Farkların farkına bak, oranlara bak, tek ve çift sıradaki terimleri ayrı iki dizi gibi dene."
+     ]
+    ]
    }
   }
  ],
@@ -524,7 +938,24 @@
     "Her adımda durumu (liste, yığın, değişkenler) yeniden yaz.",
     "Eşitlik durumlarında metnin ne dediğine dikkat et (en küçük numaralı, en soldaki...).",
     "Bir döngü sayısı soruluyorsa küçük örneklerle başlayıp örüntüyü bul."
-   ]
+   ],
+   "eli5": {
+    "text": [
+     "Algoritma yemek tarifidir. Aşçı olman gerekmez, tarifi satır satır uygulaman gerekir. \"Tuzu ekle, 5 dakika bekle\" yazıyorsa 4 dakika beklemezsin."
+    ],
+    "ex": "Tarif: \"En büyük sayıyı 1 azalt, hepsi eşit olana kadar sürdür.\" [3, 1, 2]",
+    "steps": [
+     "[3, 1, 2] → en büyük 3 → [2, 1, 2]",
+     "[2, 1, 2] → en büyük 2 (iki tane, soldakini al) → [1, 1, 2]",
+     "[1, 1, 2] → en büyük 2 → [1, 1, 1]. Bitti, 3 adım."
+    ],
+    "qa": [
+     [
+      "Eşitlikte hangisini almalıyım?",
+      "Soru metni söyler (\"en soldaki\", \"en küçük numaralı\"). Bu cümleyi okur okumaz altını çiz."
+     ]
+    ]
+   }
   },
   {
    "say": "İki temel veri yapısı: yığın ve kuyruk.",
@@ -562,7 +993,27 @@
      "Hiçbiri"
     ],
     "answer": 0,
-    "why": "Yığında son giren (3) ilk çıkar."
+    "why": "Tabakları üst üste koydun: en altta 1, üstte 3. Üstten alırsın, 3 gelir. 1 dediysen kuyruk kuralını (ilk giren ilk çıkar) uyguladın."
+   },
+   "eli5": {
+    "text": [
+     "Yığın: mutfaktaki tabaklar. Son koyduğun en üstte, ilk onu alırsın. Kuyruk: fırın sırası. İlk gelen ilk ekmeği alır.",
+     "Bilgisayar ikisini de her gün kullanır. \"Geri al\" (Ctrl+Z) yığındır: en son yaptığın ilk geri alınır. Yazıcıya gönderilen belgeler kuyruktur."
+    ],
+    "base": [
+     "yigin"
+    ],
+    "ex": "Aynı işlemler, iki yapı: ekle A, ekle B, çıkar, ekle C, çıkar",
+    "steps": [
+     "Yığın: [A], [A B], B çıkar, [A C], C çıkar. Kalan: A.",
+     "Kuyruk: [A], [A B], A çıkar, [B C], B çıkar. Kalan: C."
+    ],
+    "qa": [
+     [
+      "Yığında alttakini almak istersem?",
+      "Önce üsttekilerin hepsini çıkarman gerekir. Aradan çekemezsin."
+     ]
+    ]
    }
   },
   {
@@ -585,7 +1036,32 @@
      "6"
     ],
     "answer": 0,
-    "why": "1, 2, 3, 5 → y(4) = 5: 1111, 112, 121, 211, 22."
+    "why": "4. basamağa 3'ten (1 adım) ya da 2'den (2 adım) gelirsin: y(4) = y(3) + y(2) = 3 + 2 = 5. 4 dediysen yollardan birini kaçırdın; listeyi 2'lik adım sayısına göre yaz: hiç 2 yok (1 yol), bir tane 2 (3 yol), iki tane 2 (1 yol)."
+   },
+   "eli5": {
+    "text": [
+     "Açgözlü kişi pastadan hep en büyük dilimi hemen kapar, sonrasını düşünmez. Bazen bu en iyi sonuçtur, bazen sonunda aç kalır. Hangisi olduğunu küçük bir örnekle sına."
+    ],
+    "base": [
+     "greedy",
+     "oncekiler",
+     "ozy"
+    ],
+    "ex": "Paralar 1, 3, 4. Hedef 6",
+    "steps": [
+     "Açgözlü: 4, sonra 1, sonra 1 → 3 para.",
+     "Daha iyisi: 3 + 3 → 2 para. Açgözlü burada kaybetti."
+    ],
+    "qa": [
+     [
+      "Merdiven sorusunda neden son adıma bakıyoruz?",
+      "Son adım ya 1'lik ya 2'liktir, başka ihtimal yok. Böylece büyük soru, cevabını zaten bulduğun iki küçük soruya bölünür."
+     ],
+     [
+      "Hanoi'de 2 neden var?",
+      "Küçük kuleyi önce kenara, sonra büyük diskin üstüne taşırsın. Aynı iş iki kez yapılır."
+     ]
+    ]
    }
   }
  ],
@@ -735,7 +1211,27 @@
      "5"
     ],
     "answer": 0,
-    "why": "B; A, C, D ve E'ye bağlıdır: 4."
+    "why": "B'nin dairesine değen çizgileri parmağınla say: A'ya, C'ye, D'ye ve E'ye giden dört çizgi. Komşularını yan yana yazmak (B: A, C, D, E) saymayı kolaylaştırır."
+   },
+   "eli5": {
+    "text": [
+     "Arkadaşlık haritası çiz: her kişi bir nokta, arkadaş olanların arasında bir çizgi. İşte çizge bu. Metro hattı, internet, aile ağacı hep birer çizgedir."
+    ],
+    "base": [
+     "cizge"
+    ],
+    "ex": "Dereceleri kullanarak kenar say",
+    "steps": [
+     "5 kişilik grupta herkesin 2 arkadaşı var. Dereceler toplamı 5·2 = 10.",
+     "Her arkadaşlık iki kişinin sayısına giriyor: 10 / 2 = 5 kenar.",
+     "Çizersen bir halka çıkar: 5 nokta, 5 çizgi."
+    ],
+    "qa": [
+     [
+      "5 kişinin her birinin tam 3 arkadaşı olabilir mi?",
+      "Olamaz. 5·3 = 15 tek sayı, 2'ye bölünmez. Yarım arkadaşlık yoktur."
+     ]
+    ]
    }
   },
   {
@@ -774,7 +1270,28 @@
      ]
     ]
    },
-   "tip": "Yönlü çizgede satırdaki 1'ler çıkış derecesini, sütundaki 1'ler giriş derecesini verir."
+   "tip": "Yönlü çizgede satırdaki 1'ler çıkış derecesini, sütundaki 1'ler giriş derecesini verir.",
+   "eli5": {
+    "text": [
+     "Sınıftaki arkadaşlıkları iki yolla kaydedebilirsin. Birincisi yoklama çizelgesi: satırlar ve sütunlar kişiler, arkadaşlarsa 1. İkincisi rehber: her kişinin yanında arkadaşlarının adı."
+    ],
+    "base": [
+     "komsu",
+     "bigo"
+    ],
+    "ex": "3 kişi, A–B ve B–C arkadaş",
+    "steps": [
+     "Matris: A satırı 0 1 0, B satırı 1 0 1, C satırı 0 1 0.",
+     "Liste: A: [B], B: [A, C], C: [B].",
+     "İkisi de aynı bilgiyi taşır. Matriste 9 kutu, listede 4 kayıt var."
+    ],
+    "qa": [
+     [
+      "Hangisini seçmeliyim?",
+      "Az arkadaşlık varsa liste yer kazandırır. \"A ile C arkadaş mı?\" sorusunu çok soracaksan matris tek bakışta söyler."
+     ]
+    ]
+   }
   },
   {
    "say": "Birkaç önemli çizge türünü tanıyalım.",
@@ -796,7 +1313,26 @@
      "8"
     ],
     "answer": 0,
-    "why": "n − 1 = 6."
+    "why": "İlk düğüm için kenar gerekmez, sonraki 6 düğümün her biri bir kenarla bağlanır: 6. 7 dediysen halka çizdin, 21 dediysen herkesi herkese bağladın (tam çizge)."
+   },
+   "eli5": {
+    "text": [
+     "Ağacı köprülerle bağlanmış adalar gibi düşün: her adaya gidilir, ama tek bir gereksiz köprü yoktur. Bir köprü yıkılırsa bir yer kopar, bir köprü eklenirse tur atılabilen bir halka oluşur."
+    ],
+    "base": [
+     "cizge"
+    ],
+    "ex": "6 düğüm ve 6 kenarlı, bağlantılı bir çizge ağaç mı?",
+    "steps": [
+     "6 düğümlü ağacın 6 − 1 = 5 kenarı olmalı.",
+     "Burada bir kenar fazla. Bağlantılı olduğu için içinde tam bir döngü vardır. Ağaç değil."
+    ],
+    "qa": [
+     [
+      "n − 1 kenarı olan her çizge ağaç mı?",
+      "Hayır, bağlantılı da olmalı. Bir üçgen ve yanında yalnız bir nokta: 4 düğüm, 3 kenar ama ağaç değil."
+     ]
+    ]
    }
   }
  ],
@@ -966,7 +1502,34 @@
      "S B A D C E"
     ],
     "answer": 0,
-    "why": "Katmanlar: S; A, B; C, D; E."
+    "why": "Halkaları yaz: 0. halka S, 1. halka A ve B, 2. halka C ve D, 3. halka E. Yan yana okuyunca S A B C D E. \"S A C E D B\" dediysen derine daldın, o DFS sırası."
+   },
+   "eli5": {
+    "text": [
+     "Göle taş at: halkalar sırayla büyür. BFS'de 1. halka komşular, 2. halka komşuların komşuları. Yakındakiler bitmeden uzağa geçilmez, bu yüzden bir yere ilk vardığında en kısa yoldan varmışsındır."
+    ],
+    "base": [
+     "bfs",
+     "yigin"
+    ],
+    "ex": "Şekildeki çizgede kuyruğu izleyelim",
+    "steps": [
+     "Kuyruk [S]. S çıkar, A ve B girer → [A B].",
+     "A çıkar. Komşularından yeni olan C ve D girer → [B C D].",
+     "B çıkar. Komşuları S ve D zaten işaretli, kimse girmez → [C D].",
+     "C çıkar. Komşularından yeni olan E girer → [D E]. D ve E çıkar, yeni kimse yok.",
+     "Sıra: S A B C D E."
+    ],
+    "qa": [
+     [
+      "\"İşaretlemek\" neden önemli?",
+      "İşaretlemezsen aynı düğüm kuyruğa tekrar tekrar girer, döngülü çizgede program hiç bitmez."
+     ],
+     [
+      "İşareti çıkarken mi, girerken mi koymalıyım?",
+      "Girerken. Çıkarken koyarsan bir düğüm kuyruğa iki kez girebilir."
+     ]
+    ]
    }
   },
   {
@@ -985,7 +1548,30 @@
      "S A D B E C"
     ],
     "answer": 0,
-    "why": "S → A → C → E → D → B. D'den B'ye geçilir; S'nin komşusu B zaten gezilmiş olur."
+    "why": "S'den A'ya, A'dan C'ye, C'den E'ye, E'den D'ye, D'den B'ye gidilir. B'nin sona kalması şaşırtıcı gelebilir: S'nin komşusu olsa da, S'ye geri dönmeden önce D üzerinden ona çoktan varıldı."
+   },
+   "eli5": {
+    "text": [
+     "Labirentte bir elin duvarda yürüyorsun. Gidebildiğin kadar git, çıkmaza gelince son yol ayrımına dön ve öteki yolu dene.",
+     "Kodda geri dönüşü biz yazmayız. `dfs(v)` bitince program kaldığı yere, yani bir önceki düğüme kendiliğinden döner."
+    ],
+    "base": [
+     "dfs",
+     "ozy"
+    ],
+    "ex": "Aynı çizgede adım adım",
+    "steps": [
+     "S → A (S'nin alfabetik ilk komşusu) → C → E.",
+     "E'den gidilmemiş komşu D → sonra D'den B.",
+     "B'den gidecek yer yok, geri dön: D, E, C, A, S. Hiçbirinde yeni komşu yok, bitti.",
+     "Sıra: S A C E D B."
+    ],
+    "qa": [
+     [
+      "Aynı düğüme iki kez gelmez miyim?",
+      "Geri dönerken üstünden geçersin ama listeye bir kez yazarsın. `gezildi` dizisi bunu sağlar."
+     ]
+    ]
    }
   },
   {
@@ -1025,7 +1611,30 @@
      ]
     ]
    },
-   "tip": "\"Kaç farklı BFS/DFS sırası olabilir?\" sorularında her adımda hangi seçimin serbest olduğunu ağaç gibi dallandırarak say."
+   "tip": "\"Kaç farklı BFS/DFS sırası olabilir?\" sorularında her adımda hangi seçimin serbest olduğunu ağaç gibi dallandırarak say.",
+   "eli5": {
+    "text": [
+     "Kayıp anahtarını arıyorsun. BFS: önce bulunduğun odanın her yerine, sonra yan odalara bak. DFS: bir koridora gir, sonuna kadar git, yoksa geri dön. Yakında olduğunu düşünüyorsan BFS, her yeri dolaşman gerekiyorsa ikisi de olur."
+    ],
+    "base": [
+     "bfs",
+     "dfs",
+     "bigo"
+    ],
+    "ex": "Hangisini seçerim?",
+    "steps": [
+     "\"En az kaç adımda çıkarım?\" → BFS.",
+     "\"Buradan oraya hiç yol var mı?\" → ikisi de olur.",
+     "\"Çizgede döngü var mı?\" → DFS rahat.",
+     "\"Bir bilmece en az kaç hamlede çözülür?\" → BFS, her durum bir düğümdür."
+    ],
+    "qa": [
+     [
+      "İkisi de her düğüme uğruyorsa süreleri neden aynı?",
+      "Her düğüme bir kez, her kenara en çok iki kez bakarlar. Fark, uğrama sırasındadır."
+     ]
+    ]
+   }
   }
  ],
  "Topolojik Sıralama ve Güçlü Bağlı Bileşenler": [
@@ -1050,7 +1659,31 @@
      "6"
     ],
     "answer": 0,
-    "why": "A başta; B ve C istenen sırada: A B C ve A C B."
+    "why": "A'ya ok gelmiyor, B ve C onu bekliyor: A başta. B ile C'nin arasında kural yok, ikisi de önce gelebilir: A B C ve A C B. 6 dediysen A'nın önce olma kuralını saymadın."
+   },
+   "eli5": {
+    "text": [
+     "Sabah giyiniyorsun. Çorap ayakkabıdan, gömlek ceketten önce. Çorap mı gömlek mi önce, fark etmez. Topolojik sıralama, bütün \"önce\" kurallarına uyan bir giyinme sırasıdır ve genelde birden çok vardır."
+    ],
+    "base": [
+     "topo"
+    ],
+    "ex": "Oklar: çorap → ayakkabı, gömlek → ceket. Kaç sıra var?",
+    "steps": [
+     "4 parça, kuralsız 4! = 24 sıra.",
+     "Çorap–ayakkabı için sıraların yarısı uygun: 12. Gömlek–ceket için de yarısı: 6.",
+     "6 geçerli sıra var."
+    ],
+    "qa": [
+     [
+      "Her zaman böyle yarıya bölebilir miyim?",
+      "Yalnızca kurallar birbirine karışmıyorsa (ortak parça yoksa). Karışıyorsa seçenekleri dallandırarak say."
+     ],
+     [
+      "Döngü olunca neden olmaz?",
+      "A, B'den önce; B de A'dan önce olamaz. Kimse başlayamaz."
+     ]
+    ]
    }
   },
   {
@@ -1255,7 +1888,27 @@
      "6"
     ],
     "answer": 0,
-    "why": "{A, B, C} bir döngüdür; {D, E} karşılıklı kenarlarla bağlıdır; F'den hiçbir yere gidilmez, tek başına bir bileşendir. B → E kenarı tek yönlü olduğu için iki grubu birleştirmez."
+    "why": "Önce turları bul: A → B → C → A bir tur, D ⇄ E bir tur, F tek başına. B → E okuyla ikinci gruba geçilir ama geri dönülemez, birleşmezler. 2 dediysen F'yi unutmuş ya da iki turu birleştirmiş olabilirsin."
+   },
+   "eli5": {
+    "text": [
+     "Tek yönlü sokaklı bir şehirde pazara gidip eve dönebiliyorsan ev ile pazar aynı mahallededir. Gidip de dönemiyorsan farklı mahalledesin."
+    ],
+    "base": [
+     "scc"
+    ],
+    "ex": "Oklar: 1 → 2, 2 → 3, 3 → 1, 3 → 4",
+    "steps": [
+     "1, 2, 3 bir tur: hepsi birbirine gidip gelebilir. {1, 2, 3}.",
+     "4'e gidilir ama 4'ten hiç ok çıkmıyor. {4} tek başına.",
+     "2 bileşen."
+    ],
+    "qa": [
+     [
+      "İki tur ortak bir düğümde buluşursa?",
+      "Birleşip tek bileşen olurlar, ortak düğümden aktarma yapılır."
+     ]
+    ]
    }
   },
   {
@@ -1265,7 +1918,28 @@
     "Her bileşeni tek bir düğüm yapınca ortaya çıkan çizge her zaman döngüsüzdür (DAG). Bu yüzden bileşenler de topolojik sıralanabilir.",
     "Bütün çizgenin tek bileşen olması için her düğümden her düğüme yol olmalıdır; bunu kontrol etmek için bir düğümden DFS yapıp tüm düğümlere ulaşılıyor mu, sonra kenarlar ters çevrilince yine ulaşılıyor mu diye bakılır."
    ],
-   "tip": "Döngü içermeyen bir çizgede her düğüm tek başına bir bileşendir; n düğüm → n bileşen."
+   "tip": "Döngü içermeyen bir çizgede her düğüm tek başına bir bileşendir; n düğüm → n bileşen.",
+   "eli5": {
+    "text": [
+     "Haritaya çok uzaktan bak: her mahalle tek bir nokta gibi görünür. Mahalleler arasındaki tek yönlü yollar kalır. Bu uzak haritada asla tur atılamaz, çünkü atılabilseydi o mahalleler zaten tek mahalle olurdu."
+    ],
+    "base": [
+     "scc",
+     "topo"
+    ],
+    "ex": "\"Bütün çizge tek bileşen mi?\" kontrolü",
+    "steps": [
+     "1. soru: A'dan herkese gidebiliyor muyum? A'dan DFS yap.",
+     "2. soru: herkesten A'ya dönülebiliyor mu? Bütün okları ters çevir, A'dan bir DFS daha yap.",
+     "İkisi de evetse herhangi iki kişi A üzerinden buluşur: X → A → Y. Tek bileşen."
+    ],
+    "qa": [
+     [
+      "Neden okları ters çeviriyoruz?",
+      "\"Herkes A'ya gelebilir mi?\" diye herkesten ayrı ayrı bakmak uzun. Okları çevirince soru \"A'dan herkese gidilir mi?\" olur, tek DFS yeter."
+     ]
+    ]
+   }
   }
  ],
  "C: Değişkenler ve İşleçler": [
@@ -1307,6 +1981,34 @@
       "başı 0 dolgulu"
      ]
     ]
+   },
+   "eli5": {
+    "text": [
+     "Değişken, üstünde etiket olan bir kutudur. `int yas = 15;` \"yas etiketli, içine tamsayı konan bir kutu aç ve 15 koy\" demektir. Tür, kutuya ne konabileceğini söyler.",
+     "printf ise ekrana yazan bir form doldurucudur. `\"%d yaş\"` yazısındaki %d bir boşluktur, virgülden sonraki değer oraya girer."
+    ],
+    "base": [
+     "program"
+    ],
+    "ex": "printf(\"%d + %d = %d\", 2, 3, 2 + 3); ne yazar?",
+    "steps": [
+     "İlk %d'ye 2, ikincisine 3, üçüncüsüne 2 + 3 = 5 girer.",
+     "Aradaki + ve = işaretleri olduğu gibi yazılır: `2 + 3 = 5`."
+    ],
+    "qa": [
+     [
+      "\\n ne?",
+      "\"Alt satıra geç\" demektir. Ekranda görünmez."
+     ],
+     [
+      "Satırların sonundaki ; ne için?",
+      "Cümlenin noktası gibidir: komut burada bitti."
+     ],
+     [
+      "#include <stdio.h> ne yapıyor?",
+      "printf ve scanf'in tarif edildiği dosyayı ekliyor. Yazmazsan derleyici printf'i tanımaz."
+     ]
+    ]
    }
   },
   {
@@ -1330,7 +2032,27 @@
      "4"
     ],
     "answer": 0,
-    "why": "Soldan sağa: 17 % 5 = 2, 2 * 2 = 4, 4 / 3 = 1."
+    "why": "Üç işlecin önceliği eşit, soldan sağa git: 17 % 5 = 2, 2 * 2 = 4, 4 / 3 = 1 (1,33'ün kesri atılır). 2 dediysen çarpma ya da bölmeyi atlamış olabilirsin."
+   },
+   "eli5": {
+    "text": [
+     "7 bisküviyi 2 kişiye bölüştür: herkese 3 düşer, 1 artar. C'de `7 / 2` herkese düşeni (3), `7 % 2` artanı (1) verir. Bisküviyi kırmak istiyorsan sayılardan birini ondalıklı yapmalısın: `7 / 2.0`."
+    ],
+    "base": [
+     "bolme"
+    ],
+    "ex": "137 saniye kaç dakika kaç saniye?",
+    "steps": [
+     "`137 / 60` = 2 dakika.",
+     "`137 % 60` = 17 saniye.",
+     "/ ve % birlikte \"kaç tam grup, kaç artan\" sorusunu çözer."
+    ],
+    "qa": [
+     [
+      "(double)(7 / 2) neden 3.5 değil?",
+      "Parantez önce yapılır: 7 / 2 = 3. Dönüşüm geç kaldı, 3.0 olur. `(double) 7 / 2` yazmalısın."
+     ]
+    ]
    }
   },
   {
@@ -1352,7 +2074,31 @@
      "4"
     ],
     "answer": 0,
-    "why": "a != 0 yanlış olduğu için && sağ tarafa hiç bakmaz; b++ çalışmaz."
+    "why": "a 0 olduğu için `a != 0` yanlış. \"Yanlış VE bir şey\" zaten yanlıştır, C sağ tarafı çalıştırmaya gerek görmez. b++ hiç yapılmadı, b 5 kaldı. 6 dediysen iki tarafın da her zaman çalıştığını düşündün."
+   },
+   "eli5": {
+    "text": [
+     "Fırıncı iki türlü çalışır. `a++`: önce ekmeği verir, sonra sayacı artırır. `++a`: önce sayacı artırır, sonra yeni sayıyı söyler. Sayaç ikisinde de 1 artar, sana söylenen sayı farklıdır."
+    ],
+    "base": [
+     "artir",
+     "kosul"
+    ],
+    "ex": "a = 5 iken b = a++ + ++a gibi şeyler?",
+    "steps": [
+     "Böyle yazma! Aynı satırda aynı değişkeni iki kez değiştirmek C'de tanımsızdır, sonucu derleyiciye göre değişir.",
+     "Sınavda karşına ayrı satırlarda çıkar: `b = a++;` → b 5, a 6. `c = ++a;` → a 7, c 7."
+    ],
+    "qa": [
+     [
+      "Kısa devre neden var?",
+      "Boşuna iş yapmamak ve hatadan korunmak için: `if (n != 0 && 10 / n > 2)` satırında n = 0 ise sağa bakılmaz, sıfıra bölme olmaz."
+     ],
+     [
+      "3 > 2 > 1 neden yanlış çıkar?",
+      "Soldan sağa: 3 > 2 → 1. Sonra 1 > 1 → 0. C bunu matematikteki gibi okumaz."
+     ]
+    ]
    }
   }
  ],
@@ -1374,7 +2120,27 @@
      "0"
     ],
     "answer": 0,
-    "why": "case 2'den girer, break olmadığı için case 3 de çalışır: 2 kez."
+    "why": "2'ye uyan kapıdan girersin: case 2'de x++, break yok; case 3'te x++. Toplam 2. 1 dediysen her case'in kendiliğinden bittiğini düşündün, 3 dediysen case 1'i de saydın ama oradan girmedik."
+   },
+   "eli5": {
+    "text": [
+     "if bir kapı görevlisidir: \"Şartı sağlıyor musun? Buyur geç. Sağlamıyor musun? else kapısına.\" switch ise asansördür: değerine uyan katta binersin, break gelene kadar aşağı inersin."
+    ],
+    "base": [
+     "kosul"
+    ],
+    "ex": "Şu kod ne yazar? x = 7; if (x > 10) A; else if (x > 5) B; else if (x > 3) C;",
+    "steps": [
+     "7 > 10? Hayır. Sıradaki.",
+     "7 > 5? Evet, B yazılır. Zincir biter.",
+     "7 > 3 de doğru ama ona hiç bakılmaz. else \"yukarıdakiler olmadıysa\" demektir."
+    ],
+    "qa": [
+     [
+      "if'ten sonra süslü parantez koymazsam?",
+      "Yalnızca hemen sonraki tek satır if'e bağlıdır. İkinci satır her durumda çalışır."
+     ]
+    ]
    }
   },
   {
@@ -1396,7 +2162,31 @@
      "6"
     ],
     "answer": 0,
-    "why": "do-while gövdeyi bir kez çalıştırır (i = 11), sonra 11 < 5 yanlış."
+    "why": "Önce gövde: i 10'dan 11'e çıktı. Sonra soru: 11 < 5? Hayır, bitti. 10 dediysen while gibi önce sordun. do-while'da ilk tur bedavadır."
+   },
+   "eli5": {
+    "text": [
+     "Merdiven çıkıyorsun. `while`: \"Basamak var mı?\" diye sor, varsa çık. `do-while`: önce bir adım at, sonra sor. `for`: başlangıç, soru ve adımı tek satırda yazan while'dır."
+    ],
+    "base": [
+     "dongu"
+    ],
+    "ex": "for'u while'a çevirelim",
+    "steps": [
+     "`for (i = 0; i < 3; i++) yaz(i);`",
+     "Aynısı: `i = 0; while (i < 3) { yaz(i); i++; }`",
+     "Sıra: sor, gövde, artır. Üçüncü parça gövdeden SONRA çalışır."
+    ],
+    "qa": [
+     [
+      "break ile continue'yu karıştırıyorum.",
+      "break: oyundan çık. continue: bu eli pas geç, sıradaki ele devam et."
+     ],
+     [
+      "Sonsuz döngü ne zaman olur?",
+      "Koşul hiç bozulmazsa. Örneğin while içinde i'yi artırmayı unutursan."
+     ]
+    ]
    }
   },
   {
@@ -1407,7 +2197,32 @@
     "İç döngü dış değişkene bağlıysa her dış tur için iç tur sayısını yazıp topla: n + (n − 1) + ... + 1 = n(n + 1)/2."
    ],
    "code": "for (i = 1; i <= 4; i++)\n    for (j = 1; j <= i; j++)\n        c++;   // 1 + 2 + 3 + 4 = 10",
-   "tip": "Emin olamıyorsan küçük bir n ile tabloyu doldur, sonra örüntüyü büyüt."
+   "tip": "Emin olamıyorsan küçük bir n ile tabloyu doldur, sonra örüntüyü büyüt.",
+   "eli5": {
+    "text": [
+     "Bir binada her katta kaç kapı çalacağını hesaplıyorsun. Her katta aynı sayıda kapı varsa çarparsın. Kat yükseldikçe kapı azalıyorsa her katı ayrı yazıp toplarsın."
+    ],
+    "base": [
+     "dongu"
+    ],
+    "ex": "for (i = 0; i < 6; i += 2) for (j = 0; j < i; j++) c++;",
+    "steps": [
+     "i = 0: j < 0 hiç doğru değil, 0 tur.",
+     "i = 2: j = 0, 1 → 2 tur.",
+     "i = 4: j = 0, 1, 2, 3 → 4 tur.",
+     "Toplam 0 + 2 + 4 = 6."
+    ],
+    "qa": [
+     [
+      "`i <= n` ile `i < n` farkı bu kadar önemli mi?",
+      "Evet, tam bir tur fark eder. Sınavdaki yanlış şıkların çoğu bu bir turluk kaymadan yapılır."
+     ],
+     [
+      "Hızlı kontrol var mı?",
+      "0'dan n'ye `<` ile: n tur. 1'den n'ye `<=` ile: n tur."
+     ]
+    ]
+   }
   }
  ],
  "C: Diziler ve Matrisler": [
@@ -1428,7 +2243,31 @@
      "4"
     ],
     "answer": 0,
-    "why": "İlk değer verilmeyen elemanlar 0 olur."
+    "why": "Yalnızca a[0]'a 2 yazıldı. C, listede verilmeyen kutuları 0 ile doldurur, a[3] = 0. 2 dediysen bütün kutulara aynı değerin konduğunu sandın."
+   },
+   "eli5": {
+    "text": [
+     "Dizi, apartmandaki posta kutuları gibidir. Hepsi yan yana, hepsi aynı büyüklükte ve numaralı. Tek gariplik: numaralar 0'dan başlıyor. 5 kutu varsa numaraları 0, 1, 2, 3, 4."
+    ],
+    "base": [
+     "dizi"
+    ],
+    "ex": "int a[4] = {5, 8, 2, 6}; a[1] = a[3] - a[2];",
+    "steps": [
+     "a[3] = 6, a[2] = 2 → fark 4.",
+     "a[1]'e 4 yazılır, eski 8 silinir.",
+     "Dizi: 5, 4, 2, 6."
+    ],
+    "qa": [
+     [
+      "a[4]'e yazarsam ne olur?",
+      "C seni uyarmaz ama dizinin dışına, belki başka bir değişkenin üstüne yazarsın. Program garip davranır ya da çöker."
+     ],
+     [
+      "a[i] ile i farkı?",
+      "i kapı numarası, a[i] kapının ardındaki şey."
+     ]
+    ]
    }
   },
   {
@@ -1440,7 +2279,27 @@
     "Yan köşegen (n×n): m[i][n − 1 − i]",
     "Transpoz: t[j][i] = m[i][j]",
     "int k[2][3][4] toplam 24 eleman tutar."
-   ]
+   ],
+   "eli5": {
+    "text": [
+     "Matris, sinema salonudur: m[2][5] \"2. sıra, 5. koltuk\" demek (ikisi de 0'dan sayılır). Önce sıra, sonra koltuk.",
+     "Bellekte ise salon yoktur, tek bir uzun sıra vardır. Koltuklar sıra sıra arka arkaya dizilir."
+    ],
+    "base": [
+     "matris"
+    ],
+    "ex": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}}; m[1][0] nedir, kaçıncı kutudadır?",
+    "steps": [
+     "1. satır {4, 5, 6}, 0. sütun → 4.",
+     "Önünde bir tam satır var (3 kutu): 1·3 + 0 = 3. Baştan 3 kutu sonra."
+    ],
+    "qa": [
+     [
+      "Satır mı sütun mu geziyorum, nasıl anlarım?",
+      "m[i][j]'de i sabit, j değişiyorsa satır boyunca; j sabit, i değişiyorsa sütun boyunca geziyorsun."
+     ]
+    ]
+   }
   },
   {
    "say": "Dizilerle sık kullanılan kalıplar.",
@@ -1452,7 +2311,27 @@
     "Ters çevirme: yalnızca dizinin ilk yarısında dön, yoksa iki kez çevirirsin!"
    ],
    "code": "for (j = 0; j < n - 1; j++)\n    if (a[j] > a[j + 1]) {   // kabarcık: komşuları karşılaştır\n        t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n    }\n// bir geçişten sonra en büyük eleman sondadır",
-   "tip": "a[a[i]] gibi iç içe indislerde içten dışa doğru çöz."
+   "tip": "a[a[i]] gibi iç içe indislerde içten dışa doğru çöz.",
+   "eli5": {
+    "text": [
+     "Bu kalıplar mutfaktaki temel hareketler gibi: doğramak, karıştırmak. Tanırsan yeni bir tarifi görünce \"ha, bu sayma dizisi\" dersin ve yarı yarıya çözmüş olursun."
+    ],
+    "base": [
+     "dizi"
+    ],
+    "ex": "Ön toplamla aralık toplamı: a = 2, 5, 1, 4, 3",
+    "steps": [
+     "Ön toplam: 2, 7, 8, 12, 15.",
+     "1.'den 3. indise kadar toplam (5 + 1 + 4): 12 − 2 = 10.",
+     "Bir kez hazırladın mı her aralığı tek çıkarmayla bulursun."
+    ],
+    "qa": [
+     [
+      "Yer değiştirmede t olmasa?",
+      "`a[i] = a[j]` deyince a[i]'nin eskisi kaybolur. t, eskiyi bekleten boş bardaktır."
+     ]
+    ]
+   }
   }
  ],
  "C: Fonksiyonlar ve Özyineleme": [
@@ -1473,7 +2352,31 @@
      "10"
     ],
     "answer": 0,
-    "why": "f, a'nın kopyasını değiştirir."
+    "why": "f'ye a'nın kendisi değil, değeri (1) gitti. f kendi x kutusunu 9 yaptı ve kutu fonksiyonla birlikte yok oldu. a hâlâ 1. 9 dediysen fonksiyonun asıl değişkene ulaştığını düşündün; bunun için `&a` göndermek gerekirdi."
+   },
+   "eli5": {
+    "text": [
+     "Fonksiyon bir kahve makinesidir. İçine bir şey koyarsın (parametre), düğmeye basarsın (çağırırsın), bir şey çıkar (return). İçinin nasıl çalıştığını her seferinde yeniden yazmazsın."
+    ],
+    "base": [
+     "cagri"
+    ],
+    "ex": "int kare(int x) { return x * x; } iken kare(kare(2)) + 1",
+    "steps": [
+     "İçteki önce: kare(2) = 4.",
+     "Dıştaki: kare(4) = 16.",
+     "16 + 1 = 17."
+    ],
+    "qa": [
+     [
+      "return ile printf farkı?",
+      "printf ekrana yazar, programın işine yaramaz. return değeri çağıran yere teslim eder, hesapta kullanılabilir."
+     ],
+     [
+      "return'den sonraki satırlar çalışır mı?",
+      "Hayır. return \"bitti, dönüyorum\" demektir."
+     ]
+    ]
    }
   },
   {
@@ -1493,7 +2396,32 @@
      "720"
     ],
     "answer": 0,
-    "why": "5·4·3·2·1 = 120."
+    "why": "5·fakt(4) = 5·24 = 120. 24 dediysen fakt(4)'te kaldın, 15 dediysen çarpmak yerine topladın (5 + 4 + 3 + 2 + 1)."
+   },
+   "eli5": {
+    "text": [
+     "Rus bebekleri (matruşka) gibi: bebeği açarsın, içinden daha küçüğü çıkar. En küçüğüne gelince durursun, sonra tek tek geri kapatırsın. Açma iniş, kapatma dönüştür."
+    ],
+    "base": [
+     "ozy"
+    ],
+    "ex": "fakt(4)'ü aç ve kapat",
+    "steps": [
+     "fakt(4) = 4·fakt(3), bekle.",
+     "fakt(3) = 3·fakt(2), bekle. fakt(2) = 2·fakt(1), bekle.",
+     "fakt(1) = 1. En küçük bebek.",
+     "Kapat: 2·1 = 2, 3·2 = 6, 4·6 = 24."
+    ],
+    "qa": [
+     [
+      "Durma koşulu olmazsa?",
+      "Fonksiyon kendini sonsuza kadar çağırır, bellek dolar ve program çöker."
+     ],
+     [
+      "Her çağrının n'si karışmaz mı?",
+      "Karışmaz. Her çağrı kendi n kutusunu açar."
+     ]
+    ]
    }
   },
   {
@@ -1526,7 +2454,27 @@
    "text": [
     "Bir yerel değişken aynı adlı global değişkeni gölgeler; fonksiyon içindeki ad yerel olanı gösterir."
    ],
-   "tip": "Fibonacci gibi iki kez kendini çağıran fonksiyonlarda çağrı sayısı hızla büyür: C(n) = 1 + C(n − 1) + C(n − 2)."
+   "tip": "Fibonacci gibi iki kez kendini çağıran fonksiyonlarda çağrı sayısı hızla büyür: C(n) = 1 + C(n − 1) + C(n − 2).",
+   "eli5": {
+    "text": [
+     "Evin içindeki \"anne\" senin annendir, komşunun evinde \"anne\" deyince başkası bakar. Aynı ad, farklı evde farklı kişidir. Yerel değişkenler de böyledir: her fonksiyon kendi evindekini görür."
+    ],
+    "base": [
+     "cagri"
+    ],
+    "ex": "Üç değişkeni karşılaştır",
+    "steps": [
+     "Yerel `int s = 0;` her çağrıda yeniden doğar, 0'dan başlar.",
+     "`static int s = 0;` bir kez doğar, her çağrıda kaldığı yerden devam eder.",
+     "Global s fonksiyonların dışında durur, herkes görebilir ve değiştirebilir."
+    ],
+    "qa": [
+     [
+      "Gölgelemek ne demek?",
+      "İçeride aynı adlı bir değişken varsa dışarıdaki görünmez olur. Kaybolmaz, yalnızca içeriden adıyla ulaşılamaz."
+     ]
+    ]
+   }
   }
  ],
  "C: İşaretçiler ve Dizgiler": [
@@ -1546,7 +2494,31 @@
      "Adres"
     ],
     "answer": 0,
-    "why": "*p, a'nın kendisidir: 3 + 4 = 7."
+    "why": "`*p += 4`, \"p'nin gösterdiği eve git, içindekine 4 ekle\" demek. O ev a: 3 + 4 = 7. 3 dediysen a'nın değişmediğini düşündün, ama *p a'nın kopyası değil kendisidir."
+   },
+   "eli5": {
+    "text": [
+     "Arkadaşına evini tarif etmek için evi taşıyıp götürmezsin, adresini yazarsın. İşaretçi üstünde adres yazan bir kâğıttır. O adrese gidersen (`*p`) evin içini görür, istersen değiştirirsin."
+    ],
+    "base": [
+     "isaretci"
+    ],
+    "ex": "int x = 7; int *p = &x;",
+    "steps": [
+     "`&x`: x'in adresi. `p`: aynı adres (kâğıtta yazan).",
+     "`*p`: adresteki ev, yani x'in kendisi: 7.",
+     "`*p = 10;` deyince x 10 olur. x'in adını hiç anmadan onu değiştirdik."
+    ],
+    "qa": [
+     [
+      "& ve * birbirinin tersi mi?",
+      "Evet. & \"adresini ver\", * \"adrese git\". `*(&x)` yine x'tir."
+     ],
+     [
+      "Neden doğrudan x'i kullanmıyoruz?",
+      "Başka bir fonksiyon x'i göremez. Ona adres vererek x'i değiştirmesini sağlarız."
+     ]
+    ]
    }
   },
   {
@@ -1556,7 +2528,31 @@
    "text": [
     "p + 1 bir sonraki elemanı gösterir (bayt değil, eleman atlar). Aynı dizideki iki işaretçinin farkı aradaki eleman sayısıdır.",
     "malloc ile çalışma anında bellek ayrılır, iş bitince free ile geri verilir. calloc ayırdığı alanı sıfırlar."
-   ]
+   ],
+   "eli5": {
+    "text": [
+     "Sokakta yan yana evler var ve sen bir evin önündesin. `p + 1` bir sonraki evin adresidir. `*(p + 1)` o evin içindekidir. `*p + 1` ise önünde durduğun evdeki sayıya 1 eklemektir, yürümezsin."
+    ],
+    "base": [
+     "isdizi"
+    ],
+    "ex": "int d[4] = {10, 20, 30, 40}; int *p = d + 1;",
+    "steps": [
+     "p, 20'nin önünde. `*p` = 20, `*p + 1` = 21.",
+     "`*(p + 1)` = 30. `p[2]` = 40.",
+     "`p - d` = 1, baştan bir ev ileridesin."
+    ],
+    "qa": [
+     [
+      "*p++ ve (*p)++ bir türlü oturmuyor.",
+      "`*p++`: evdekini söyle, sonra yürü. `(*p)++`: yürüme, evdeki sayıyı 1 artır."
+     ],
+     [
+      "free neden gerekli?",
+      "malloc ile aldığın yer kendiliğinden geri dönmez. Geri vermezsen program çalıştıkça bellek dolar."
+     ]
+    ]
+   }
   },
   {
    "say": "Dizgi, sonunda '\\0' olan bir char dizisidir.",
@@ -1590,7 +2586,32 @@
      ]
     ]
    },
-   "tip": "Küçük harf = büyük harf + 32. Rakamın değeri: c − '0'."
+   "tip": "Küçük harf = büyük harf + 32. Rakamın değeri: c − '0'.",
+   "eli5": {
+    "text": [
+     "Kelime, harf boncuklarından bir kolyedir. Sonunda bir düğüm vardır: `'\\0'`. Bilgisayar kelimenin nerede bittiğini düğümü görünce anlar. Düğümü ortaya atarsan kolye orada biter."
+    ],
+    "base": [
+     "dizgi",
+     "ascii"
+    ],
+    "ex": "char s[10] = \"kedi\"; s[2] = '\\0';",
+    "steps": [
+     "Kutular: k, e, \\0, i, \\0, ...",
+     "`printf(\"%s\", s)` düğüme kadar yazar: ke.",
+     "`strlen(s)` = 2, `sizeof(s)` hâlâ 10."
+    ],
+    "qa": [
+     [
+      "'a' ile \"a\" farkı?",
+      "'a' tek karakterdir, yani 97 sayısı. \"a\" ise bir dizgidir: a ve \\0, iki kutu."
+     ],
+     [
+      "strcmp neden 0 dönünce \"eşit\" oluyor?",
+      "\"Aralarındaki fark\" gibi düşün. Fark yoksa 0'dır."
+     ]
+    ]
+   }
   }
  ],
  "C: Bit İşlemleri": [
@@ -1648,7 +2669,29 @@
      "1"
     ],
     "answer": 0,
-    "why": "110 & 011 = 010 = 2."
+    "why": "Alt alta yaz: 110 ve 011. İkisinde de 1 olan tek sütun ortadaki, değeri 2. 7 dediysen | (VEYA), 5 dediysen ^ (XOR) yaptın."
+   },
+   "eli5": {
+    "text": [
+     "Sayıyı bir sıra lamba olarak düşün: 6 = 110, yani iki lamba yanıyor, biri sönük. & \"ikisinde de yananlar\", | \"en az birinde yananlar\", ^ \"yalnızca birinde yananlar\" demektir."
+    ],
+    "base": [
+     "taban",
+     "bit"
+    ],
+    "ex": "5 ile 3",
+    "steps": [
+     "5 = 101, 3 = 011. Alt alta yaz.",
+     "&: yalnızca son sütunda ikisi de 1 → 001 = 1.",
+     "|: her sütunda en az bir 1 var → 111 = 7.",
+     "^: ilk iki sütun farklı → 110 = 6."
+    ],
+    "qa": [
+     [
+      "^ üs almak değil mi?",
+      "C'de değil. 2 ^ 3 = 010 ^ 011 = 001 = 1. Üs almak için pow ya da döngü kullanılır."
+     ]
+    ]
    }
   },
   {
@@ -1668,7 +2711,27 @@
      "34"
     ],
     "answer": 0,
-    "why": "3·2⁴ = 48."
+    "why": "4 kez ikiye katla: 3 → 6 → 12 → 24 → 48. 12 dediysen 3 ile 4'ü çarptın. Kaydırma 4 ile değil, 2⁴ = 16 ile çarpar."
+   },
+   "eli5": {
+    "text": [
+     "Onlukta sayının sonuna 0 eklersen 10 katına çıkar: 7 → 70. İkilikte sona 0 eklersen 2 katına çıkar: 11 (3) → 110 (6). << sona 0 ekler, >> sondaki rakamı siler."
+    ],
+    "base": [
+     "kaydir",
+     "taban"
+    ],
+    "ex": "x = 22 sayısının 2 numaralı biti kaç?",
+    "steps": [
+     "22 = 10110. Sağdan 0'dan say: 0. bit 0, 1. bit 1, 2. bit 1.",
+     "Kodla: `22 >> 2` = 101 = 5. `5 & 1` = 1. Aynı cevap."
+    ],
+    "qa": [
+     [
+      "Neden biti sona getirip & 1 yapıyoruz?",
+      "& 1 yalnızca son bite bakabilir. İstediğin biti önce onun önüne getirirsin."
+     ]
+    ]
    }
   },
   {
@@ -1707,7 +2770,28 @@
     ]
    },
    "code": "int c = 0;\nwhile (n) {        // 1 bitlerini say\n    c += n & 1;\n    n >>= 1;\n}",
-   "tip": "Bit sorularında sayıyı önce ikilik tabanda yaz; sonra işlemi bit bit uygula."
+   "tip": "Bit sorularında sayıyı önce ikilik tabanda yaz; sonra işlemi bit bit uygula.",
+   "eli5": {
+    "text": [
+     "Maske, üstünde delikler olan bir kâğıttır. Sayının üstüne koyarsın, yalnızca deliklerin altındaki lambalarla oynarsın. `1 << i` tek deliği olan maskedir."
+    ],
+    "base": [
+     "bit",
+     "kaydir"
+    ],
+    "ex": "x = 10 (1010) ile oynayalım",
+    "steps": [
+     "0. biti aç: 1010 | 0001 = 1011 = 11.",
+     "1. biti kapat: 1010 & 1101 = 1000 = 8. (1101, `~(1 << 1)`in son dört biti.)",
+     "3. biti ters çevir: 1010 ^ 1000 = 0010 = 2."
+    ],
+    "qa": [
+     [
+      "Kapatmak için neden ~ gerekiyor?",
+      "& ile 0 olan yerler silinir, 1 olanlar kalır. Yalnızca i. yerin silinmesi için maskede bir tek orası 0 olmalı, ~ bunu yapar."
+     ]
+    ]
+   }
   }
  ],
  "C: Yapılar, Türler ve Önişlemci": [
@@ -1718,7 +2802,34 @@
    "text": [
     "Yapının alanlarına nokta (a.x) ile, işaretçi üzerinden ok (p->x) ile erişilir. typedef türe kısa bir ad verir.",
     "Bağlantılı listede her düğüm bir sonrakinin adresini tutar. Başa eklenen düğümler listeyi ters sırada kurar."
-   ]
+   ],
+   "eli5": {
+    "text": [
+     "struct bir kimlik kartıdır: ad, numara, puan tek kartta durur. Karta bakıyorsan nokta (`k.puan`), kartın yerini gösteren bir ok tutuyorsan `->` (`p->puan`) kullanırsın.",
+     "Bağlantılı liste ise hazine avı: her kartta sıradaki kartın yeri yazar, sonuncuda NULL."
+    ],
+    "base": [
+     "struct",
+     "liste"
+    ],
+    "ex": "Başa 5, sonra başa 8 ekle",
+    "steps": [
+     "Boş liste: bas = NULL.",
+     "5'i ekle: 5 → NULL. bas 5'i gösterir.",
+     "8'i başa ekle: 8 → 5 → NULL. bas artık 8'i gösterir.",
+     "Gezince 8, 5 yazılır. Son eklenen önde."
+    ],
+    "qa": [
+     [
+      "Dizi varken neden liste?",
+      "Listede araya eleman eklemek iki oku değiştirmektir. Dizide sonraki bütün elemanları kaydırman gerekir."
+     ],
+     [
+      "Önce bas'ı değiştirip sonra sonraki'yi bağlasam?",
+      "Eski listeyi kaybederdin. Önce yeni kartı eski başa bağla, sonra başı değiştir."
+     ]
+    ]
+   }
   },
   {
    "say": "union ve enum da birer tür tanımıdır.",
@@ -1738,7 +2849,27 @@
      "4"
     ],
     "answer": 0,
-    "why": "Y = 4, T = 11: 15."
+    "why": "X = 3, Y yazılmadığı için bir fazlası 4. Z = 10 verilmiş, T bir fazlası 11. 4 + 11 = 15. 14 dediysen Y + Z topladın (4 + 10); T, Z'den bir fazladır."
+   },
+   "eli5": {
+    "text": [
+     "struct çok odalı evdir, herkesin kendi odası var. union tek odalı evdir, herkes aynı odayı kullanır. enum ise sayılara takılan isimlerdir: 0, 1, 2 demek yerine KIRMIZI, SARI, YESIL."
+    ],
+    "base": [
+     "tasma",
+     "struct"
+    ],
+    "ex": "unsigned char c = 253; c += 5;",
+    "steps": [
+     "253, 254, 255 (2 adım), sonra başa sarar: 0, 1, 2 (3 adım daha).",
+     "c = 2. Kontrol: 258 − 256 = 2."
+    ],
+    "qa": [
+     [
+      "0.1 + 0.2 neden tam 0.3 değil?",
+      "1/3'ü ondalık yazarken 0,333... diye kesmek zorunda kalırsın. Bilgisayar da 0.1'i ikilikte kesmek zorunda kalır, küçük bir hata oluşur."
+     ]
+    ]
    }
   },
   {
@@ -1750,7 +2881,32 @@
     "#include <...> sistem başlıklarını, #include \"...\" kendi başlık dosyalarını ekler.",
     "Dosyalar fopen ile açılır (\"r\" oku, \"w\" yaz, \"a\" ekle), fprintf/fscanf ile kullanılır, fclose ile kapatılır."
    ],
-   "tip": "Makroya i++ gibi yan etkili ifade verme; ifade makroda iki kez geçerse iki kez çalışır."
+   "tip": "Makroya i++ gibi yan etkili ifade verme; ifade makroda iki kez geçerse iki kez çalışır.",
+   "eli5": {
+    "text": [
+     "#define, \"bul ve değiştir\"dir. Derleyici programa bakmadan önce biri gelip bütün N'leri siler, yerine 100 yazar. Hesap yapmaz, düşünmez, yalnızca değiştirir."
+    ],
+    "base": [
+     "makro",
+     "dosya"
+    ],
+    "ex": "#define IKI(x) x + x iken 3 * IKI(4)",
+    "steps": [
+     "Aynen yapıştır: 3 * 4 + 4.",
+     "Çarpma önce: 12 + 4 = 16. Beklenen 24 değil!",
+     "Doğrusu: `#define IKI(x) ((x) + (x))` → 3 * ((4) + (4)) = 24."
+    ],
+    "qa": [
+     [
+      "Makro ile fonksiyonun farkı?",
+      "Fonksiyon önce parametreyi hesaplar, sonra çalışır. Makro yazıyı olduğu gibi yapıştırır."
+     ],
+     [
+      "fscanf'in == 1 ile karşılaştırılması ne demek?",
+      "fscanf kaç değer okuyabildiğini söyler. 1 değer istedik, 1 döndüyse okudu demektir. Dosya bitince 1 dönmez, döngü durur."
+     ]
+    ]
+   }
   }
  ]
 }
