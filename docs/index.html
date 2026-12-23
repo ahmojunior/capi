@@ -28,6 +28,9 @@
     --edb: #C3A6FF;
     --ing: #FF9F5A;
     --bil: #3FE0C5;
+    --fgb: #1273C4;
+    --fgo: #C2590A;
+    --fgg: #157F47;
     --hl: var(--bio);
     --shadow: 3px 3px 0 var(--ink);
     --display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -45,6 +48,9 @@
       --red-wash: #2C1620;
       --green: #4BD489;
       --green-wash: #10281D;
+      --fgb: #6CB8FF;
+      --fgo: #FFA24D;
+      --fgg: #4BD489;
       --shadow: 3px 3px 0 #000;
     }
   }
@@ -52,6 +58,7 @@
     --paper: #11161E; --grid: #1E2733; --ink: #E9EFF6; --ink-soft: #8DA0B5;
     --rule: #FF5068; --red: #FF6478; --red-wash: #2C1620;
     --green: #4BD489; --green-wash: #10281D; --shadow: 3px 3px 0 #000;
+    --fgb: #6CB8FF; --fgo: #FFA24D; --fgg: #4BD489;
   }
   [data-subject="bio"] { --hl: var(--bio); }
   [data-subject="kim"] { --hl: var(--kim); }
@@ -491,6 +498,16 @@
   .fig .b2 { fill: #F2994A; }
   .fig .nd { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
   .fig .ndh { fill: var(--hl); stroke: var(--ink); stroke-width: 2; }
+  /* vurgu renkleri (r kırmızı, b mavi, o turuncu, g yeşil): kalın çizgi h?, dolgu q?, yazı t? */
+  .fig .hr, .fig .hb, .fig .ho, .fig .hg { fill: none; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .hr { stroke: var(--red); } .fig .hb { stroke: var(--fgb); } .fig .ho { stroke: var(--fgo); } .fig .hg { stroke: var(--fgg); }
+  .fig .qr { fill: var(--red); } .fig .qb { fill: var(--fgb); } .fig .qo { fill: var(--fgo); } .fig .qg { fill: var(--fgg); }
+  .fig .qr, .fig .qb, .fig .qo, .fig .qg { fill-opacity: .24; }
+  .fig .sr { fill: var(--red); } .fig .sb { fill: var(--fgb); } .fig .so { fill: var(--fgo); } .fig .sg { fill: var(--fgg); }
+  .fig .tr, .fig .tb, .fig .to, .fig .tg { font-size: 14px; font-weight: 700; }
+  .fig .tr { fill: var(--red); } .fig .tb { fill: var(--fgb); } .fig .to { fill: var(--fgo); } .fig .tg { fill: var(--fgg); }
+  .fig .dim { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-opacity: .45; }
+  .fig .msd { font-size: 13px; font-weight: 600; fill: var(--ink-soft); fill-opacity: .7; }
   .fig .ed { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
 
   /* C kodu: girinti korunur, uzun satırlar yatay kayar */
@@ -586,6 +603,31 @@
   .beatlist { margin: 0 0 10px; }
   /* yeni açılan parça sabit alt çubuğun altında kalmasın */
   .lcard > * { scroll-margin-bottom: 140px; }
+
+  /* şekil sayfaları: aynı şekil durur, her sayfada başka parçası renklenir */
+  .fp-stage { display: grid; touch-action: pan-y; }
+  .fp-page { grid-area: 1 / 1; visibility: hidden; opacity: 0; display: flex; flex-direction: column; }
+  .fp-page.on { visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .fp-page.on { transition: opacity .25s ease; } }
+  .fp-page .fig { margin: 4px auto 8px; }
+  .fp-page .cap { margin: 0 0 6px; }
+  .fp-math {
+    font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.5; text-align: center;
+    border: 1.5px dashed var(--ink-soft); border-radius: 8px; padding: 6px 10px; margin: 2px 0 6px;
+  }
+  .fp-math > div + div { margin-top: 4px; }
+  .fp-nav { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 2px 0 10px; }
+  .fp-nav button { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; padding: 0; min-width: 24px; height: 40px; display: grid; place-items: center; }
+  .fp-nav .arr { width: 44px; font-size: 24px; line-height: 1; }
+  .fp-nav .arr:disabled { opacity: .25; cursor: default; }
+  .fp-nav .dot i { display: block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+  .fp-nav .dot.seen i { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+  .fp-nav .dot.on i { background: var(--hl); transform: scale(1.35); }
+  .cr { color: var(--red); font-weight: 700; } .cb { color: var(--fgb); font-weight: 700; }
+  .co { color: var(--fgo); font-weight: 700; } .cg { color: var(--fgg); font-weight: 700; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 3px; }
+  .frac > span + span { border-top: 2px solid currentColor; border-color: var(--ink); }
+  .frac > span { padding: 1px 4px; }
 
   /* kelime kartları */
   .fchead { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 4px 0 8px; }
@@ -915,6 +957,9 @@ function validate(q, i, key) {
 function validFig(f) {
   return f && typeof f === "object" && f.w > 0 && f.h > 0 && Array.isArray(f.e);
 }
+function validPages(p) {
+  return Array.isArray(p) && p.length > 0 && p.every(x => x && validFig(x.fig) && typeof x.t === "string" && (x.m == null || Array.isArray(x.m)));
+}
 function validTable(t) {
   return t && Array.isArray(t.h) && Array.isArray(t.r) && t.r.every(Array.isArray);
 }
@@ -962,7 +1007,7 @@ async function loadSubject(s, ex) {
       lessons[s.key] = {};
       for (const unit in data) {
         const steps = (data[unit] || []).filter(st => st && st.title && st.say &&
-          (!st.fig || validFig(st.fig)) && (!st.table || validTable(st.table)) && (st.code == null || typeof st.code === "string"));
+          (!st.fig || validFig(st.fig)) && (!st.pages || validPages(st.pages)) && (!st.table || validTable(st.table)) && (st.code == null || typeof st.code === "string"));
         steps.forEach(st => {
           if (st.check != null) {
             const ok = [].concat(st.check).filter(validCheck);
@@ -1171,6 +1216,62 @@ function renderFig(f) {
     else if (k === "t") svg.appendChild(svgEl("text", { x: op[1], y: op[2], class: op[4] }, op[3]));
   }
   return svg;
+}
+// renkli yazı: {r:kırmızı} {b:mavi} {o:turuncu} {g:yeşil}; kesir: [[pay||payda]]
+function richText(s) {
+  const out = [];
+  const color = t => {
+    let pos = 0;
+    for (const m of t.matchAll(/\{([rbog]):([^}]*)\}/g)) {
+      if (m.index > pos) out.push(document.createTextNode(t.slice(pos, m.index)));
+      out.push(el("span", { class: "c" + m[1], text: m[2] }));
+      pos = m.index + m[0].length;
+    }
+    if (pos < t.length) out.push(document.createTextNode(t.slice(pos)));
+  };
+  let pos = 0;
+  for (const m of s.matchAll(/\[\[(.+?)\|\|(.+?)\]\]/g)) {
+    color(s.slice(pos, m.index));
+    out.push(el("span", { class: "frac" }, [el("span", {}, richText(m[1])), el("span", {}, richText(m[2]))]));
+    pos = m.index + m[0].length;
+  }
+  color(s.slice(pos));
+  return out;
+}
+// sayfalar üst üste durur, böylece sayfa değişince ekran zıplamaz
+function figPages(pages, onChange) {
+  let i = 0, max = 0;
+  const nodes = pages.map(p => el("div", { class: "fp-page" }, [
+    renderFig(p.fig),
+    el("p", { class: "cap" }, richText(p.t)),
+    p.m ? el("div", { class: "fp-math" }, p.m.map(t => el("div", {}, richText(t)))) : null
+  ].filter(Boolean)));
+  const stage = el("div", { class: "fp-stage", "aria-live": "polite" }, nodes);
+  const prev = el("button", { class: "arr", type: "button", "aria-label": "Önceki şekil", onclick: () => go(i - 1) }, ["‹"]);
+  const next = el("button", { class: "arr", type: "button", "aria-label": "Sonraki şekil", onclick: () => go(i + 1) }, ["›"]);
+  const dots = pages.map((_, k) => el("button", { class: "dot", type: "button", "aria-label": "Şekil " + (k + 1) + "/" + pages.length, onclick: () => go(k) }, [el("i", {})]));
+  const node = el("div", { class: "figpages" }, [stage, el("div", { class: "fp-nav" }, [prev, ...dots, next])]);
+  function go(k) {
+    if (k < 0 || k >= pages.length) return;
+    i = k; max = Math.max(max, k);
+    nodes.forEach((n, j) => { n.classList.toggle("on", j === i); n.setAttribute("aria-hidden", String(j !== i)); });
+    dots.forEach((d, j) => {
+      d.classList.toggle("on", j === i); d.classList.toggle("seen", j <= max);
+      if (j === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
+    prev.disabled = i === 0; next.disabled = i === pages.length - 1;
+    if (onChange) onChange();
+  }
+  let x0 = null, y0 = 0;
+  stage.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  go(0);
+  return { node, left: () => max < pages.length - 1, forward: () => go(max + 1), part: () => (max + 1) / pages.length };
 }
 function renderTable(t) {
   const head = el("tr", {}, t.h.map(c => el("th", { text: c })));
@@ -1578,6 +1679,7 @@ function lessonBeats(key, st, si) {
   if (st.poem) beats.push({ k: "poem", t: st.poem });
   (st.text || []).forEach(t => beats.push({ k: "text", t }));
   if (st.code) beats.push({ k: "code" });
+  if (st.pages) beats.push({ k: "pages" });
   if (st.f && st.f.length) beats.push({ k: "f", f: st.f });
   if (st.list && st.list.length) {
     for (let i = 0; i < st.list.length; i += 3) beats.push({ k: "list", items: st.list.slice(i, i + 3), start: i });
@@ -1661,10 +1763,11 @@ function renderLesson(key, unit, i) {
   const card = el("div", { class: "lcard" }, [el("h2", { text: st.title })]);
   app.appendChild(card);
 
+  let pager = null;    // şekil sayfaları bitmeden Devam sonraki sayfayı açar
   let waiting = false; // açık bir kontrol sorusu cevaplanmadan Devam kapalı
   let next = null;
   function progress() {
-    const part = beats.length ? shown / beats.length : 1;
+    const part = beats.length ? (shown - (pager && !revisit ? 1 - pager.part() : 0)) / beats.length : 1;
     bar.style.width = (100 * (i + part) / total) + "%";
   }
 
@@ -1686,6 +1789,7 @@ function renderLesson(key, unit, i) {
     if (b.k === "f") return el("div", { class: "formula" }, b.f.flatMap((t, k) => k ? [el("br"), t] : [t]));
     if (b.k === "list") return el("ul", { class: "beatlist" }, b.items.map(t => el("li", { text: t })));
     if (b.k === "fig") return el("div", {}, [renderFig(st.fig)]);
+    if (b.k === "pages") { pager = figPages(st.pages, () => { if (pager) progress(); }); return pager.node; }
     if (b.k === "tip") return el("p", { class: "tip" }, [el("b", { text: "Dikkat: " }), st.tip]);
     if (b.k === "cards") return flipCards(st.table, lang, mate);
     if (b.k === "table") return revealTable(st.table, mate);
@@ -1710,7 +1814,11 @@ function renderLesson(key, unit, i) {
     [i ? "Önceki" : "Konular"]);
   next = el("button", { class: "btn solid main", onclick: () => {
     if (waiting) return;
-    if (shown < beats.length) addBeat(beats[shown], true);
+    if (pager && !revisit && pager.left()) {
+      pager.forward();
+      pager.node.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    }
+    else if (shown < beats.length) addBeat(beats[shown], true);
     else renderLesson(key, unit, i + 1);
     refreshNext();
   } }, ["Devam"]);
