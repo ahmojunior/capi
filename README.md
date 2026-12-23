@@ -61,6 +61,8 @@ The **Bilgisayar Olimpiyatı** subject prepares students for the first-stage exa
 - **Graph theory:** graph basics and representations, BFS and DFS, topological sorting, and strongly connected components, with drawn graphs (directed edges have arrowheads).
 - **C programming:** operators, conditions and loops, arrays and matrices, functions and recursion, pointers and strings, bitwise operations, and structs, unions, enums, preprocessor commands, and files. Code is shown in a monospaced block that keeps its indentation and highlights keywords, strings, numbers, and comments.
 
+Every question also has a **from-scratch explanation** for students who know nothing about the topic yet. After a wrong or skipped answer it opens under the choices: why the chosen answer does not work, the idea in everyday words, numbered steps with small tables, answers to questions the student is likely to have, and why the other choices are wrong. Collapsed *Sıfırdan* cards teach the concepts behind it, such as factorials, modular arithmetic, or pointers. After a correct answer the same explanation is one tap away (**Baştan anlat**), and it is also available in the list of missed questions at the end of a round. Lesson steps start with a plain-language introduction (*Basitçe*) and add a worked example and common questions.
+
 At the end of each round the app also shows the net score (*Net = doğru − yanlış / 4*). All questions are written for the app; none are copied from past exams. Every C answer was checked by compiling and running the code with gcc, and every counting answer by brute force.
 
 ### Chemistry Practice (Second Exam)
@@ -141,7 +143,14 @@ Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-
 
 `pages` explains one figure step by step: a list of `{fig, t, m}` where `fig` is the drawing, `t` is the caption and `m` (optional) is a list of math lines. Pages are stacked in the same spot, so the figure stays still while a different part lights up; the reader moves with Devam, the arrows, the dots or a swipe. In `t` and `m`, `{r:…}`, `{b:…}`, `{o:…}` and `{g:…}` color a word red, blue, orange or green to match the highlighted part, and `[[a||b]]` draws a stacked fraction. Figures use the same letters for thick lines (`hr`), shaded areas (`qr`), solid dots (`sr`) and labels (`tr`).
 
-The app validates question and lesson entries when loading them and skips invalid entries.
+From-scratch explanations are optional and used by the Computer Olympiad. A subject's `explain` entry in `index.html` names a file such as `docs/olimpiyat/explain-bil.json` with two parts:
+
+- `concepts`: concept cards keyed by id, each with a title (`t`) and a body (`b`), a list of paragraphs and tables.
+- `questions`: explanations keyed by question `id`, each with an `idea`, a list of `steps` (texts and tables), and optional `wrong` (the reason a choice is wrong, keyed by its zero-based index in `choices`), `qa` (question and answer pairs), `tip`, and `base` (ids of the concept cards to show).
+
+A lesson step can carry the same kind of content in `eli5`: `text` paragraphs, an example title (`ex`) with its `steps`, `qa`, and `base`. Tables use `h` and `r`, and text between backticks is shown as code. When the order of a question's `choices` changes, update its `wrong` keys too.
+
+The app validates question, lesson, and explanation entries when loading them and skips invalid entries.
 
 ## <div align="center">Technology</div>
 
@@ -171,6 +180,7 @@ docs/
 ├── img/
 ├── index.html
 ├── olimpiyat/
+│   ├── explain-bil.json
 │   ├── lessons-bil.json
 │   └── questions-bil.json
 ├── yazili-1/

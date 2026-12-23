@@ -705,6 +705,57 @@
   .miss .tag.w { color: var(--red); }
   .miss .tag.s { color: var(--ink-soft); }
 
+  /* ---- sıfırdan açıklama (ELI5) ---- */
+  code.ic {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+    background: var(--grid); border-radius: 3px; padding: 0 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .xcard {
+    border: 2px solid var(--ink); border-radius: 2px; box-shadow: var(--shadow); background: var(--paper);
+    padding: 14px 16px 12px; margin: 20px 0 8px; font-size: 15.5px; line-height: 1.5; scroll-margin-top: 18vh;
+  }
+  .xcard:focus { outline: none; }
+  .xcard h2 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; margin: 0 0 8px; }
+  .xcard h3, .xbox h3 { font-family: var(--display); font-weight: 700; font-size: 16.5px; line-height: 1.3; margin: 18px 0 6px; }
+  .xcard p, .xbox p { margin: 0 0 8px; }
+  .xcard .tip, .xbox .tip { margin: 16px 0 6px; }
+  .xsteps { list-style: none; counter-reset: s; margin: 0 0 8px; padding: 0; }
+  .xsteps > li { counter-increment: s; position: relative; padding-left: 34px; margin: 10px 0; min-height: 24px; }
+  .xsteps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 23px; height: 23px;
+    display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 13px; line-height: 1;
+    background: var(--hl); color: #11161E; border: 1.5px solid var(--ink); border-radius: 50%;
+  }
+  .xmine { background: var(--red-wash); border-left: 3px solid var(--red); padding: 8px 12px; margin: 0 0 12px; }
+  .xmine b { display: block; }
+  .xq { margin: 0 0 10px; }
+  .xq b { display: block; }
+  .xwrong { margin: 6px 0 0; padding: 0; list-style: none; }
+  .xwrong li { margin: 8px 0; }
+  .xwrong b { display: block; overflow-wrap: anywhere; }
+  .xwrong b.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; white-space: pre-wrap; }
+  .xshort { font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--grid); padding-top: 8px; margin: 14px 0 0 !important; }
+  .xmore { border: 1.5px solid var(--ink-soft); border-radius: 2px; margin: 8px 0; background: var(--paper); }
+  .xmore > summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 8px 12px; font-size: 14.5px; font-weight: 600; line-height: 1.3;
+  }
+  .xmore > summary::-webkit-details-marker { display: none; }
+  .xmore > summary::before { content: "+"; flex: none; width: 14px; text-align: center; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1; }
+  .xmore[open] > summary::before { content: "−"; }
+  .xmore[open] > summary { border-bottom: 1px solid var(--grid); }
+  .xmore > .in { padding: 10px 12px 6px; }
+  .xmore .tag0 { color: var(--ink-soft); font-weight: 500; }
+  .xtable .dtable { font-size: 13.5px; min-width: 0; }
+  .xtable .dtable td:empty::after { content: none; }
+  .xtable .dtable td:first-child { font-weight: 500; }
+  .xbox { background: color-mix(in srgb, var(--hl) 14%, var(--paper)); border-left: 4px solid var(--hl); padding: 10px 12px 6px; margin: 0 0 12px; }
+  .xbox.plain { background: none; border-left: 0; padding: 0; margin: 14px 0 6px; }
+  .xbox h3:first-child { margin-top: 0; }
+  /* ders içindeki kontrol kutusunda ve sonuç listesinde kart içinde kart olmasın */
+  .xcard.flat { border: 0; box-shadow: none; background: none; padding: 0; margin: 6px 0; font-size: 14.5px; }
+  .miss .xmore { margin-top: 8px; }
+
   /* ---- maskot: Mikey ---- */
   /* tüm ruh hâlleri tek SVG'de durur; data-mood hangisinin görüneceğini seçer */
   .buddy { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; }
@@ -832,7 +883,7 @@ const SUBJECTS = [
     listenHint: "“forty-two” → 42, “seven thirty” → 7:30",
     goldNote: "kitaptaki kelime listesi", goldTag: "★ Kelime listesi" },
   // olimpiyat dersi yazılılara bölünmez: tek bölümü (exams) olimpiyat/ klasöründedir
-  { key: "bil", name: "Bilgisayar Olimpiyatı", file: "questions-bil.json", lessons: "lessons-bil.json", exams: [3], net: true,
+  { key: "bil", name: "Bilgisayar Olimpiyatı", file: "questions-bil.json", lessons: "lessons-bil.json", explain: "explain-bil.json", exams: [3], net: true,
     goldNote: "sınav tipi sorular", goldTag: "★ Sınav provası" }
 ];
 // her dersin soruları ve konu anlatımları yazılıya göre ayrı klasörde durur: yazili-1/, yazili-2/ ...
@@ -879,6 +930,8 @@ function useExam(n) {
 }
 function examOf(n) { return EXAMS.find(e => e.n === n); }
 let glossaries = {};
+// explains[ders]: { concepts, questions }; soruların sıfırdan anlatımı (isteğe bağlı)
+let explains = {};
 let loadErrors = [];
 let state = null;
 
@@ -964,6 +1017,23 @@ function validTable(t) {
   return t && Array.isArray(t.h) && Array.isArray(t.r) && t.r.every(Array.isArray);
 }
 
+// anlatım parçası: düz metin (`kod` işaretli olabilir) ya da küçük tablo
+function validBlocks(a) {
+  return Array.isArray(a) && a.length > 0 && a.every(b => typeof b === "string" ? !!b : validTable(b));
+}
+function validQa(a) {
+  return a == null || (Array.isArray(a) && a.every(p => Array.isArray(p) && p.length === 2 && p[0] && p[1]));
+}
+function validBase(a) { return a == null || (Array.isArray(a) && a.every(id => typeof id === "string")); }
+function validExplain(x) {
+  return x && typeof x === "object" && typeof x.idea === "string" && !!x.idea && validBlocks(x.steps) && validQa(x.qa) && validBase(x.base)
+    && (x.tip == null || typeof x.tip === "string")
+    && (x.wrong == null || (typeof x.wrong === "object" && Object.values(x.wrong).every(t => typeof t === "string")));
+}
+function validEli5(x) {
+  return x && typeof x === "object" && validBlocks(x.text) && (x.steps == null || validBlocks(x.steps)) && validQa(x.qa) && validBase(x.base);
+}
+
 async function loadBanks() {
   for (const ex of EXAMS) {
     useExam(ex.n);
@@ -999,6 +1069,27 @@ async function loadSubject(s, ex) {
         loadErrors.push(s.name + " sözlüğü yüklenemedi: " + e.message);
       }
     }
+    // sıfırdan anlatım isteğe bağlıdır: yoksa yalnızca kısa açıklama (why) görünür
+    if (s.explain && !explains[s.key]) {
+      try {
+        const res = await fetch(ex.dir + s.explain, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const x = { concepts: {}, questions: {} };
+        for (const id in data.concepts || {}) {
+          const c = data.concepts[id];
+          if (c && c.t && validBlocks(c.b)) x.concepts[id] = c;
+          else loadErrors.push(s.key + tag + " kavram " + id + ": geçersiz, atlandı");
+        }
+        for (const id in data.questions || {}) {
+          if (validExplain(data.questions[id])) x.questions[id] = data.questions[id];
+          else loadErrors.push(s.key + tag + " açıklama " + id + ": geçersiz, atlandı");
+        }
+        explains[s.key] = x;
+      } catch (e) {
+        loadErrors.push(s.name + tag + " açıklamaları yüklenemedi: " + e.message);
+      }
+    }
     // konu anlatımı isteğe bağlıdır: dosya yoksa düğme görünmez
     try {
       const res = await fetch(ex.dir + s.lessons, { cache: "no-store" });
@@ -1013,6 +1104,10 @@ async function loadSubject(s, ex) {
             const ok = [].concat(st.check).filter(validCheck);
             if (ok.length < [].concat(st.check).length) loadErrors.push(s.key + tag + " ders " + unit + ": geçersiz check atlandı");
             st.check = ok;
+          }
+          if (st.eli5 != null && !validEli5(st.eli5)) {
+            loadErrors.push(s.key + tag + " ders " + unit + ": geçersiz eli5 atlandı");
+            delete st.eli5;
           }
         });
         if (steps.length) lessons[s.key][unit] = steps;
@@ -1304,6 +1399,87 @@ function codeBlock(src) {
   }
   if (pos < src.length) add(src.slice(pos));
   return pre;
+}
+
+/* ---------- sıfırdan açıklama ---------- */
+
+// `ters tırnak` içindeki parçalar kod yazı tipiyle gösterilir
+function rich(text) {
+  return String(text).split("`").map((t, i) => i % 2 ? el("code", { class: "ic", text: t }) : t).filter(t => t !== "");
+}
+// adımlar numaralanır; tablo, ait olduğu adımın altında durur
+function explainSteps(blocks) {
+  const wrap = el("div", {}, []);
+  const list = el("ol", { class: "xsteps" }, []);
+  blocks.forEach(b => {
+    if (typeof b === "string") { list.appendChild(el("li", {}, rich(b))); return; }
+    (list.lastChild || wrap).appendChild(explainTable(b));
+  });
+  wrap.appendChild(list);
+  return wrap;
+}
+function explainTable(t) {
+  const row = (r, tag) => el("tr", {}, r.map(c => el(tag, {}, rich(c))));
+  return el("div", { class: "tablewrap xtable" }, [el("table", { class: "dtable" }, [
+    el("thead", {}, [row(t.h, "th")]), el("tbody", {}, t.r.map(r => row(r, "td")))])]);
+}
+// dokununca açılan bölüm; içeriği ilk açılışta kurulur
+function moreBox(summary, build, cls) {
+  const inner = el("div", { class: "in" }, []);
+  const d = el("details", { class: "xmore" + (cls ? " " + cls : "") }, [el("summary", {}, summary), inner]);
+  d.addEventListener("toggle", () => { if (d.open && !inner.firstChild) build().forEach(n => inner.appendChild(n)); });
+  return d;
+}
+// "Sıfırdan" kartları: konuyu hiç bilmeyen için gereken kavramlar
+function conceptCards(key, ids) {
+  const all = (explains[key] || {}).concepts || {};
+  return (ids || []).filter(id => all[id]).map(id => moreBox(
+    [el("span", {}, [el("span", { class: "tag0", text: "Sıfırdan: " }), all[id].t])],
+    () => all[id].b.map(b => typeof b === "string" ? el("p", {}, rich(b)) : explainTable(b))));
+}
+function qaBlock(qa) {
+  return qa.map(([q, a]) => el("div", { class: "xq" }, [el("b", {}, rich(q)), el("span", {}, rich(a))]));
+}
+function explainOf(key, q) {
+  const x = explains[key];
+  return (x && q.id && x.questions[q.id]) || null;
+}
+// q: soru; pick: işaretlenen şıkkın bankadaki sırası (boş bırakıldıysa null); flat: başka bir kutunun içinde;
+// noWhy: kısa açıklama zaten yanında yazıyor
+function explainCard(key, q, pick, flat, noWhy) {
+  const x = explainOf(key, q);
+  if (!x) return null;
+  const card = el("section", { class: "xcard" + (flat ? " flat" : ""), tabindex: "-1", "aria-label": "Sıfırdan açıklama" }, []);
+  const add = n => card.appendChild(n);
+  if (!flat) add(el("h2", { text: "Baştan anlatalım" }));
+  const wrong = x.wrong || {};
+  const missed = Array.isArray(q.choices) && Number.isInteger(pick) && pick !== q.answer;
+  if (missed) {
+    add(el("div", { class: "xmine" }, [
+      el("b", { text: "Neden “" + q.choices[pick].trim() + "” değil?" }),
+      el("span", {}, rich(wrong[pick] || "Aşağıdaki adımları kendi çözümünle yan yana koy. İkisinin ayrıldığı ilk adım, takıldığın yerdir."))
+    ]));
+  }
+  x.idea.split("\n").forEach(t => add(el("p", {}, rich(t))));
+  conceptCards(key, x.base).forEach(add);
+  add(el("h3", { text: "Adım adım" }));
+  add(explainSteps(x.steps));
+  if (x.qa && x.qa.length) {
+    add(el("h3", { text: "Aklına takılabilir" }));
+    qaBlock(x.qa).forEach(add);
+  }
+  const others = Object.keys(wrong).filter(i => Number(i) !== pick && q.choices && q.choices[i] != null);
+  if (others.length) {
+    add(moreBox([missed ? "Öbür şıklar neden olmuyor?" : "Yanlış şıklar neden olmuyor?"], () => [
+      el("ul", { class: "xwrong" }, others.map(i => el("li", {}, [
+        el("b", { class: q.mono ? "mono" : "", text: q.choices[i] }), el("span", {}, rich(wrong[i]))])))]));
+  }
+  if (x.tip) add(el("p", { class: "tip" }, [el("b", { text: "Aklında kalsın: " })].concat(rich(x.tip))));
+  if (q.why && !noWhy) add(el("p", { class: "xshort" }, ["Kısaca: "].concat(rich(q.why))));
+  return card;
+}
+function scrollToNode(n, block) {
+  n.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block });
 }
 
 /* ---------- giriş: misafir ya da Mikey's Lounge ---------- */
@@ -1677,6 +1853,9 @@ function lessonDone(key, unit) { return !!(store.les && store.les[lessonKey(key,
 function lessonBeats(key, st, si) {
   const beats = [];
   if (st.poem) beats.push({ k: "poem", t: st.poem });
+  // önce günlük hayattan basit anlatım, sonra dersin kendisi, kontrolden önce çözülmüş örnek
+  const e5 = st.eli5;
+  if (e5) beats.push({ k: "eli5" });
   (st.text || []).forEach(t => beats.push({ k: "text", t }));
   if (st.code) beats.push({ k: "code" });
   if (st.pages) beats.push({ k: "pages" });
@@ -1696,6 +1875,8 @@ function lessonBeats(key, st, si) {
     }
   }
   if (st.tip) beats.push({ k: "tip" });
+  if (e5 && e5.steps) beats.push({ k: "example" });
+  if (e5 && e5.qa && e5.qa.length) beats.push({ k: "qa" });
   [].concat(st.check || []).forEach(c => beats.push({ k: "check", c }));
   return beats;
 }
@@ -1726,7 +1907,7 @@ function validCheck(c) {
 function finalChecks(key, unit) {
   const pool = (banks[key] || []).filter(q => q.unit === unit && (q.type === "mc" || q.type === "fill" || q.type === "tf"));
   return shuffle(pool).slice(0, 2).map(q => ({
-    q: q.q, src: q.src, table: q.table, fig: q.fig, code: q.code, mono: q.mono,
+    id: q.id, q: q.q, src: q.src, table: q.table, fig: q.fig, code: q.code, mono: q.mono,
     choices: q.type === "tf" ? null : q.choices, answer: q.answer, why: q.why
   }));
 }
@@ -1786,6 +1967,10 @@ function renderLesson(key, unit, i) {
     if (b.k === "text") return el("p", { text: b.t });
     if (b.k === "poem") return el("p", { class: "poem", text: b.t });
     if (b.k === "code") return codeBlock(st.code);
+    if (b.k === "eli5") return el("div", { class: "xbox" }, [el("h3", { text: "Basitçe" })]
+      .concat(st.eli5.text.map(t => typeof t === "string" ? el("p", {}, rich(t)) : explainTable(t)), conceptCards(key, st.eli5.base)));
+    if (b.k === "example") return el("div", { class: "xbox plain" }, [el("h3", {}, ["Örnek: "].concat(rich(st.eli5.ex || "adım adım"))), explainSteps(st.eli5.steps)]);
+    if (b.k === "qa") return el("div", { class: "xbox plain" }, [el("h3", { text: "Aklına takılabilir" })].concat(qaBlock(st.eli5.qa)));
     if (b.k === "f") return el("div", { class: "formula" }, b.f.flatMap((t, k) => k ? [el("br"), t] : [t]));
     if (b.k === "list") return el("ul", { class: "beatlist" }, b.items.map(t => el("li", { text: t })));
     if (b.k === "fig") return el("div", {}, [renderFig(st.fig)]);
@@ -1942,7 +2127,10 @@ function lessonCheck(c, mate, practiceOnly, onDone) {
     box.classList.add(ok ? "good" : "miss");
     fb.innerHTML = "";
     fb.appendChild(el("div", { class: "lcverdict" }, [ok ? "Doğru!" : "Olmadı."].concat(ok && !practiceOnly ? [el("span", { class: "xp", text: "+" + LESSON_XP + " XP" })] : [])));
-    if (c.why) fb.appendChild(el("div", { class: "why", text: c.why }));
+    // banka sorusunun ayrıntılı anlatımı varsa yanlışta açık, doğruda dokununca gelir
+    const full = lessonRun && explainCard(lessonRun.key, c, ok ? null : o.v, true, ok);
+    if (c.why && (ok || !full)) fb.appendChild(el("div", { class: "why" }, rich(c.why)));
+    if (full) fb.appendChild(ok ? moreBox(["Baştan anlat"], () => [full]) : full);
     mate.say(ok ? "happy" : "sad", mikeyLine(ok ? "happy" : "sad"));
     onDone();
   }
@@ -2056,7 +2244,7 @@ function pickQuestions(key, unit) {
 function startRound(key, unit, fixedList) {
   const list = fixedList && fixedList.length ? shuffle(fixedList) : pickQuestions(key, unit);
   if (!list.length) { renderSubject(key); return; }
-  state = { key, unit, list, i: 0, correct: 0, wrong: [], skipped: [], answered: false, sel: null, streak: 0, buddy: null };
+  state = { key, unit, list, i: 0, correct: 0, wrong: [], skipped: [], picks: {}, answered: false, sel: null, streak: 0, buddy: null };
   renderQuestion();
 }
 
@@ -2494,7 +2682,7 @@ function submit() {
   const ok = isCorrect(q);
   record(q.id, ok);
   if (ok) { state.correct++; state.streak++; }
-  else { state.wrong.push(q); state.streak = 0; }
+  else { state.wrong.push(q); state.picks[q.id] = state.sel; state.streak = 0; }
   if (state.buddy) {
     state.buddy.say(ok ? "happy" : "sad",
       ok ? (state.streak >= 3 ? state.streak + " doğru üst üste!" : mikeyLine("happy")) : mikeyLine("sad"));
@@ -2585,11 +2773,26 @@ function showVerdict(q, kind) {
   } else if (kind !== "ok") {
     footinner.appendChild(el("div", { class: "answer", text: "Doğru cevap: " + correctText(q) }));
   }
-  footinner.appendChild(el("div", { class: "why", text: q.why }));
-  footinner.appendChild(el("button", { class: "btn solid", onclick: nextQuestion }, [
+  const next = el("button", { class: "btn solid main", onclick: nextQuestion }, [
     state.i + 1 < state.list.length ? "Devam" : "Turu bitir"
-  ]));
-  footinner.querySelector(".btn").focus({ preventScroll: true });
+  ]);
+  // ayrıntılı anlatım varsa: yanlış ve boşta sayfada açılır (çubuk kısa kalır), doğruda düğmeyle gelir
+  const pick = kind === "bad" ? state.sel : null;
+  const card = explainCard(state.key, q, pick);
+  if (card) {
+    const show = () => {
+      if (!card.isConnected) app.appendChild(card);
+      setTimeout(() => { if (card.isConnected) scrollToNode(card, "start"); }, 30);
+    };
+    if (kind === "ok") footinner.appendChild(el("div", { class: "why", text: q.why }));
+    else show();
+    footinner.appendChild(el("div", { class: "btnrow" }, [
+      el("button", { class: "btn side", onclick: () => { show(); card.focus({ preventScroll: true }); } }, [kind === "ok" ? "Baştan anlat" : "Açıklama"]), next]));
+  } else {
+    footinner.appendChild(el("div", { class: "why", text: q.why }));
+    footinner.appendChild(next);
+  }
+  next.focus({ preventScroll: true });
 }
 
 function skipQuestion() {
@@ -2669,12 +2872,14 @@ function renderResult() {
     const box = el("div", { class: "review" }, [el("h2", { text: "Kaçırdıkların" })]);
     misses.forEach(q => {
       const skipped = state.skipped.includes(q);
+      const pick = skipped ? null : state.picks[q.id];
       box.appendChild(el("div", { class: "miss" + (skipped ? " skipped" : "") }, [
         el("span", { class: "tag " + (skipped ? "s" : "w"), text: skipped ? "Boş" : "Yanlış" }),
         el("div", { class: "q", text: q.src ? q.q + " " + q.src : q.q }),
         q.code ? codeBlock(q.code) : "",
         el("div", { class: "a", text: correctText(q) }),
-        el("div", { class: "e", text: q.why })
+        el("div", { class: "e", text: q.why }),
+        explainOf(key, q) ? moreBox(["Baştan anlat"], () => [explainCard(key, q, pick, true, true)]) : ""
       ]));
     });
     app.appendChild(box);
