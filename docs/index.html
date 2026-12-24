@@ -190,7 +190,7 @@
   .credit { display: flex; flex-wrap: wrap; align-items: baseline; font-size: 14px; color: var(--ink-soft); margin: 12px 0 22px; }
   .hand {
     font-family: var(--hand); font-weight: 700; font-size: 29px; line-height: .9;
-    color: whitesmoke; transform: rotate(-2deg);
+    color: var(--ink); transform: rotate(-2deg);
   }
   .peekrow { position: relative; height: 72px; margin-top: 22px; border-bottom: 1px dashed var(--ink-soft); }
   .peekrow img { position: absolute; right: 2px; bottom: -1px; width: 118px; }
@@ -559,8 +559,9 @@
     background: var(--alm); color: #11161E; border: 1.5px solid var(--ink);
     padding: 1px 7px; border-radius: 2px; margin-left: 8px; vertical-align: 1px;
   }
+  .goldtag.meb { background: var(--hl); }
 
-  /* ---- açık uçlu (yazılı) soru: yaz, model cevapla karşılaştır, kendini puanla ---- */
+  /* ---- serbest yazma sorusu (adımı olmayan write): yaz, model cevapla karşılaştır, kendini puanla ---- */
   .wbox {
     width: 100%; min-height: 150px; resize: vertical; display: block;
     font-family: var(--body); font-size: 16px; line-height: 1.45; color: var(--ink);
@@ -576,6 +577,37 @@
   .choice .pts { margin-left: auto; flex: none; font-size: 13px; font-weight: 700; color: var(--ink-soft); padding-left: 8px; }
   .choice.sel .pts { color: var(--ink); }
   .score { font-family: var(--display); font-weight: 800; }
+
+  /* ---- adım adım puanlanan soru: kutu doldurma, tablo ve gerekçe seçme ---- */
+  .step { border: 2px solid var(--ink); border-radius: 2px; background: var(--paper); padding: 10px 12px 12px; margin: 14px 0; scroll-margin: 16px 0 150px; }
+  .step:focus { outline: none; }
+  .step.full { border-color: var(--green); }
+  .step.part { border-color: var(--alm); }
+  .step.zero { border-color: var(--red); }
+  .stephead { display: flex; gap: 10px; align-items: baseline; font-size: 15.5px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+  .stephead .pts { margin-left: auto; flex: none; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .step.full .pts { color: var(--green); }
+  .step.zero .pts { color: var(--red); }
+  .stepfill { font-size: 17px; line-height: 2.9; white-space: pre-line; }
+  .sin {
+    width: 66px; height: 42px; text-align: center; vertical-align: middle; margin: 0 2px; padding: 0 4px;
+    font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 6px;
+  }
+  .sin.wide { width: 104px; }
+  .sin.up { width: 46px; height: 36px; font-size: 15px; position: relative; top: -11px; margin-left: 0; }
+  .sin:focus { outline: none; background: color-mix(in srgb, var(--hl) 30%, var(--paper)); }
+  .sin:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+  .sin.ok { border-color: var(--green); color: var(--green); background: var(--green-wash); }
+  .sin.bad { border-color: var(--red); color: var(--red); background: var(--red-wash); text-decoration: line-through; }
+  .sfix { font-family: var(--display); font-weight: 800; color: var(--green); margin: 0 3px; white-space: nowrap; }
+  .step .dtable td { padding: 5px 4px; }
+  .step .dtable .sin { width: 100%; min-width: 50px; max-width: 92px; margin: 0; }
+  .step .dtable .sfix { display: block; }
+  .step .choice { margin: 7px 0; min-height: 46px; padding: 10px 12px; font-size: 15.5px; }
+  .step .choice .fig { margin: 0 auto; }
+  .step .choice.hasfig .label { flex: 1; }
+  .stepwhy { font-size: 14.5px; line-height: 1.45; margin-top: 8px; }
 
   /* ---- konu anlatımı ---- */
   .lessontitle { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 6.6vw, 30px); line-height: 1.1; letter-spacing: -.02em; margin: 4px 0 0; }
@@ -854,7 +886,7 @@
       <ol>
         <li>Bu site, ders tekrarına yardımcı olmak için hazırlanmış kişisel, gayriresmî ve ticari olmayan bir çalışma aracıdır. Herhangi bir okul, öğretmen, Millî Eğitim Bakanlığı (MEB) veya TÜBİTAK ile bağlantısı yoktur; bu kurumlarca onaylanmamış ya da denetlenmemiştir.</li>
         <li>Sorular, konu anlatımları ve çözümler hata, eksik ya da güncelliğini yitirmiş bilgi içerebilir. Yazılıya hazırlıkta birincil kaynak ders kitabın, defterin ve öğretmeninin anlattıklarıdır; buradaki içeriği her zaman onlarla karşılaştır.</li>
-        <li>“Altın soru”, “Yazılı provası” gibi işaretler yalnızca tahmindir; sınavda hangi soruların çıkacağına dair bir garanti ya da taahhüt değildir.</li>
+        <li>“Altın soru”, “Yazılı provası”, “MEB bu tarzı sever” gibi işaretler yalnızca tahmindir; sınavda hangi soruların çıkacağına dair bir garanti ya da taahhüt değildir.</li>
         <li>Site “olduğu gibi” sunulur. İçeriğin kullanılmasından doğabilecek düşük not, puan kaybı ya da başka herhangi bir doğrudan veya dolaylı zarardan site sahibi sorumlu tutulamaz.</li>
         <li>İlerlemen yalnızca bu cihazdaki tarayıcı belleğinde tutulur; site kişisel veri toplamaz. Mikey's Lounge ile giriş yaparsan numaran ve görünen adın da yalnızca bu tarayıcıda saklanır.</li>
       </ol>
@@ -904,6 +936,8 @@ function subjectLocale(key) {
   return (s && s.locale) || "de";
 }
 const ROUND_SIZE = 10;
+// konu anlatımı düğmesi gösterilmeyen konular; anlatımları lessons-*.json dosyalarında durur
+const LESSON_HIDDEN = new Set(["Yazılı Provası", "Sınav Provası"]);
 const KEYS = ["a", "b", "c", "d", "e"];
 
 const app = document.getElementById("app");
@@ -973,6 +1007,7 @@ function validate(q, i, key) {
   if (!q || typeof q !== "object") return bad("nesne değil");
   if (!q.id || !q.q || !q.why || !q.unit) return bad("id/q/why/unit eksik");
   if (q.gold != null && typeof q.gold !== "boolean") return bad("gold boolean değil");
+  if (q.meb != null && typeof q.meb !== "boolean") return bad("meb boolean değil");
   if (q.type === "mc" || q.type === "fill") {
     if (!Array.isArray(q.choices) || q.choices.length < 2) return bad("choices eksik");
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) return bad("answer index geçersiz");
@@ -991,9 +1026,15 @@ function validate(q, i, key) {
     if (!Array.isArray(q.blanks) || !q.blanks.length) return bad("blanks eksik");
     if (q.blanks.some(b => !b || !b.label || normNumber(b.answer) === "")) return bad("blank biçimi bozuk");
   } else if (q.type === "write") {
-    if (!Array.isArray(q.rubric) || !q.rubric.length) return bad("rubric eksik");
-    if (q.rubric.some(r => !r || !r.t || !(r.p > 0))) return bad("rubric biçimi bozuk");
+    if (q.steps) {
+      if (!Array.isArray(q.steps) || !q.steps.length || !q.steps.every(validStep)) return bad("steps biçimi bozuk");
+    } else {
+      if (!Array.isArray(q.rubric) || !q.rubric.length) return bad("rubric eksik");
+      if (q.rubric.some(r => !r || !r.t || !(r.p > 0))) return bad("rubric biçimi bozuk");
+    }
     if (q.model != null && typeof q.model !== "string") return bad("model metin değil");
+    if (q.mfig && !validFig(q.mfig)) return bad("mfig biçimi bozuk");
+    if (q.mtable && !validTable(q.mtable)) return bad("mtable biçimi bozuk");
   } else if (q.type === "build") {
     const words = (a) => Array.isArray(a) && a.length > 0 && a.every(w => typeof w === "string" && w);
     if (!words(q.words) || q.words.length < 2) return bad("words eksik");
@@ -1007,6 +1048,14 @@ function validate(q, i, key) {
   if (q.code != null && (typeof q.code !== "string" || !q.code)) return bad("code metin değil");
   return true;
 }
+// adım üç biçimden biridir: f (içinde {cevap} kutuları olan metin), t (kutulu tablo) ya da c (ilk seçenek doğru)
+function validStep(st) {
+  if (!st || !st.q || !(st.p > 0)) return false;
+  if (st.c) return Array.isArray(st.c) && st.c.length >= 2 && st.c.every(c => typeof c === "string" ? !!c : validFig(c)) && (st.x == null || Array.isArray(st.x));
+  if (st.t) return validTable(st.t) && st.t.r.flat().some(c => blanksOf(c).length);
+  return typeof st.f === "string" && blanksOf(st.f).length > 0;
+}
+function blanksOf(text) { return [...String(text).matchAll(/\{([^}]+)\}/g)].map(m => m[1]); }
 function validFig(f) {
   return f && typeof f === "object" && f.w > 0 && f.h > 0 && Array.isArray(f.e);
 }
@@ -1827,7 +1876,7 @@ function renderSubject(key) {
       el("div", { class: "cnt", text: u.n + " soru" + (u.gold ? " · " + (subj.goldNote || "sınavda çıkacak") : "") })
     ]);
     const kids = [main];
-    if (lessons[key] && lessons[key][u.name]) {
+    if (lessons[key] && lessons[key][u.name] && !LESSON_HIDDEN.has(u.name)) {
       kids.push(el("button", {
         "aria-label": u.name + " konu anlatımı" + (lessonDone(key, u.name) ? " (tamamlandı)" : ""),
         class: "lessonbtn" + (lessonDone(key, u.name) ? " done" : ""),
@@ -2270,7 +2319,10 @@ function renderQuestion() {
   state.buddy = buddy("idle", opener);
   app.appendChild(state.buddy.row);
   const subj = SUBJECTS.find(s => s.key === state.key);
-  app.appendChild(el("div", { class: "unitname" }, q.gold ? [q.unit, el("span", { class: "goldtag", text: subj.goldTag || "★ Altın soru" })] : [q.unit]));
+  // meb: MEB'in yayımladığı örnek yazılıların tarzında hazırlanmış soru
+  const tag = q.meb ? el("span", { class: "goldtag meb", text: "MEB bu tarzı sever" })
+    : q.gold ? el("span", { class: "goldtag", text: subj.goldTag || "★ Altın soru" }) : null;
+  app.appendChild(el("div", { class: "unitname" }, tag ? [q.unit, tag] : [q.unit]));
   const hints = hintFilter(state.key, q);
   app.appendChild(el("h1", { class: "qtext" }, glossText(q.q, state.key, hints)));
   // src: çevrilecek ya da okunacak cümle; tts varsa yanında dinleme düğmesi çıkar
@@ -2302,7 +2354,8 @@ function setFooterCheck() {
   foot.hidden = false;
   foot.className = "";
   footinner.innerHTML = "";
-  const btn = el("button", { class: "btn solid main", id: "checkbtn", onclick: submit }, ["Kontrol et"]);
+  const steps = !!state.list[state.i].steps;
+  const btn = el("button", { class: "btn solid main", id: "checkbtn", onclick: submit }, [steps ? "Çözdüm, adımları aç" : "Kontrol et"]);
   btn.disabled = !hasAnswer();
   btn.style.opacity = btn.disabled ? ".45" : "1";
   const skip = el("button", { class: "btn side", onclick: skipQuestion }, ["Boş bırak"]);
@@ -2325,6 +2378,7 @@ function hasAnswer() {
   if (q.type === "order") return s && s.placed && s.placed.length === q.items.length;
   if (q.type === "build") return s && s.placed && s.placed.length > 0;
   if (q.type === "tiles") return s && s.done === q.pairs.length;
+  if (q.type === "write" && q.steps) return !!s && (!s.open || stepFilled(s));
   if (q.type === "write") return s && (s.paper || s.text.trim().length >= 2);
   return false;
 }
@@ -2577,13 +2631,17 @@ function renderBuild(body, q) {
   }
   draw();
 }
-// açık uçlu yazılı sorusu: öğrenci cevabını yazar (ya da kâğıda yazar). Kontrol et'e basınca
+// adımı olmayan açık uçlu soru (edebiyat, İngilizce): öğrenci cevabını yazar (ya da kâğıda yazar). Kontrol et'e basınca
 // model cevap ve puanlama ölçütleri açılır; öğrenci cevabında olanları işaretler, Puanla'ya basar.
-// Toplam puanın %70'i ve üstü doğru sayılır.
+// Toplam puanın %70'i ve üstü doğru sayılır. steps alanı olan sorularda puanı öğrenci değil site verir (renderSteps).
 const WRITE_PASS = 0.7;
-function writeTotal(q) { return q.rubric.reduce((a, r) => a + r.p, 0); }
-function writeScore(q, sel) { return q.rubric.reduce((a, r, i) => a + (sel && sel.marks && sel.marks[i] ? r.p : 0), 0); }
+function writeTotal(q) { return (q.steps || q.rubric).reduce((a, r) => a + r.p, 0); }
+function writeScore(q, sel) {
+  if (q.steps) return ((sel && sel.got) || []).reduce((a, g) => a + (g || 0), 0);
+  return q.rubric.reduce((a, r, i) => a + (sel && sel.marks && sel.marks[i] ? r.p : 0), 0);
+}
 function renderWrite(body, q) {
+  if (q.steps) { renderSteps(body, q); return; }
   state.sel = { text: "", paper: false, grading: false, graded: false, marks: q.rubric.map(() => false), body };
   const sel = state.sel;
   body.appendChild(el("div", { class: "hint", text: "Yazılı kâğıdına yazar gibi cevapla. Sonra model cevapla karşılaştırıp kendini puanlayacaksın (" + writeTotal(q) + " puan)." }));
@@ -2601,7 +2659,10 @@ function renderWrite(body, q) {
   body.appendChild(paper);
 }
 function modelBox(q) {
-  return el("div", { class: "model" }, [el("b", { text: "Model cevap" }), q.model || q.rubric.map(r => "• " + r.t).join("\n")]);
+  const box = el("div", { class: "model" }, [el("b", { text: "Model cevap" }), q.model || (q.rubric || []).map(r => "• " + r.t).join("\n")]);
+  // çizim ya da tablo istenen sorularda beklenen çizim / dolu tablo
+  appendMedia(box, { fig: q.mfig, table: q.mtable });
+  return box;
 }
 function openGrading(q) {
   const sel = state.sel;
@@ -2634,6 +2695,159 @@ function openGrading(q) {
   update();
   footinner.appendChild(el("div", { class: "btnrow" }, [go]));
   setTimeout(() => model.scrollIntoView && model.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 30);
+}
+
+/* ---------- adım adım puanlanan açık uçlu soru ---------- */
+
+// Soru önce kâğıtta çözülür, sonra adımlar tek tek açılır. Her adımı site puanlar ve doğrusunu hemen gösterir;
+// böylece bir adımdaki hata sonrakilere taşınmaz.
+function renderSteps(body, q) {
+  state.sel = { open: false, i: 0, got: [], skipped: 0, body, cur: null };
+  body.appendChild(el("div", { class: "hint", text: "Önce kâğıda çöz. Sonra adımları aç ve bulduklarını gir; puanını site verecek (" + writeTotal(q) + " puan)." }));
+}
+function stepFooter(q) {
+  const sel = state.sel;
+  foot.className = "";
+  footinner.innerHTML = "";
+  const skip = el("button", { class: "btn side", onclick: () => gradeStep(q, true) }, ["Adımı geç"]);
+  const btn = el("button", { class: "btn solid main", id: "checkbtn", onclick: submit }, ["Kontrol et · " + (sel.i + 1) + "/" + q.steps.length]);
+  btn.disabled = true;
+  btn.style.opacity = ".45";
+  footinner.appendChild(el("div", { class: "btnrow" }, [skip, btn]));
+}
+function stepFilled(sel) {
+  const cur = sel.cur;
+  return !!cur && (cur.inputs ? cur.inputs.some(x => x.inp.value.trim()) : cur.pick != null);
+}
+function openStep(q) {
+  const sel = state.sel, st = q.steps[sel.i];
+  sel.open = true;
+  const pts = el("span", { class: "pts", text: st.p + " puan" });
+  const box = el("section", { class: "step", tabindex: "-1", "aria-label": "Adım " + (sel.i + 1) }, [
+    el("div", { class: "stephead" }, [el("span", { text: st.q }), pts])
+  ]);
+  const cur = sel.cur = { box, pts, inputs: null, pick: null };
+  if (st.c) stepChoices(box, st, cur);
+  else {
+    cur.inputs = [];
+    // rakam klavyesinde eksi ve bölü yoktur; soruda gerekiyorsa bütün kutularda tam klavye açılır
+    const all = q.steps.flatMap(x => x.t ? x.t.r.flat() : [x.f || ""]).flatMap(blanksOf);
+    const mode = all.some(a => /[−\-/#]/.test(a)) ? "text" : "decimal";
+    const fill = (node, text) => {
+      let pos = 0;
+      for (const m of text.matchAll(/\{([^}]+)\}/g)) {
+        // "2^{4}": üs kutusu, tabanın sağ üstünde durur
+        const up = text[m.index - 1] === "^";
+        if (m.index > pos) node.appendChild(document.createTextNode(text.slice(pos, m.index - (up ? 1 : 0))));
+        const inp = el("input", { class: "sin" + (/#/.test(m[1]) ? " wide" : up ? " up" : ""), type: "text", inputmode: mode, autocomplete: "off", autocapitalize: "off", spellcheck: "false", maxlength: "14",
+          "aria-label": st.q + ", " + (cur.inputs.length + 1) + ". kutu" });
+        const at = cur.inputs.length;
+        inp.addEventListener("input", refreshCheck);
+        inp.addEventListener("keydown", e => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          if (cur.inputs[at + 1]) cur.inputs[at + 1].inp.focus(); else submit();
+        });
+        cur.inputs.push({ inp, want: m[1] });
+        node.appendChild(inp);
+        pos = m.index + m[0].length;
+      }
+      if (pos < text.length) node.appendChild(document.createTextNode(text.slice(pos)));
+      return node;
+    };
+    if (st.t) box.appendChild(el("div", { class: "tablewrap" }, [el("table", { class: "dtable" }, [
+      el("thead", {}, [el("tr", {}, st.t.h.map(c => el("th", { text: c })))]),
+      el("tbody", {}, st.t.r.map(row => el("tr", {}, row.map(c => fill(el("td"), c)))))])]));
+    else box.appendChild(fill(el("div", { class: "stepfill" }), st.f));
+  }
+  sel.body.appendChild(box);
+  stepFooter(q);
+  setTimeout(() => {
+    if (!box.isConnected) return;
+    // fareli cihazda doğrudan yazmaya başlanır; dokunmatikte klavye kendiliğinden açılmaz
+    const first = cur.inputs && matchMedia("(hover: hover) and (pointer: fine)").matches ? cur.inputs[0].inp : box;
+    first.focus({ preventScroll: true });
+    scrollToNode(box, sel.i ? "center" : "start");
+  }, 30);
+}
+function stepChoices(box, st, cur) {
+  cur.buttons = shuffle(st.c.map((c, i) => i)).map((idx, pos) => {
+    const c = st.c[idx], pic = typeof c !== "string";
+    const b = el("button", { class: "choice" + (pic ? " hasfig" : ""), type: "button", "aria-pressed": "false", onclick: () => {
+      if (cur.done) return;
+      cur.pick = idx;
+      cur.buttons.forEach(x => { x.b.classList.toggle("sel", x.b === b); x.b.setAttribute("aria-pressed", String(x.b === b)); });
+      refreshCheck();
+    } }, [el("span", { class: "key", text: KEYS[pos] }), el("span", { class: "label" }, [pic ? renderFig(c) : c])]);
+    box.appendChild(b);
+    return { b, idx };
+  });
+}
+function gradeStep(q, skipped) {
+  const sel = state.sel, st = q.steps[sel.i], cur = sel.cur;
+  if (!cur || cur.done) return;
+  cur.done = true;
+  let got = 0, why = "";
+  if (cur.inputs) {
+    // any: sırası önemsiz değerler (ör. sıfırlar); her doğru değer bir kez sayılır
+    const left = cur.inputs.map(x => x.want);
+    let ok = 0;
+    const res = cur.inputs.map((x, i) => {
+      const k = st.any ? left.findIndex(w => w != null && answerFits(x.inp.value, w)) : answerFits(x.inp.value, x.want) ? i : -1;
+      if (k >= 0) { left[k] = null; ok++; }
+      return k >= 0;
+    });
+    const rest = left.filter(w => w != null);
+    cur.inputs.forEach((x, i) => {
+      x.inp.disabled = true;
+      x.inp.classList.add(res[i] ? "ok" : "bad");
+      if (!res[i]) x.inp.after(el("span", { class: "sfix", text: shownAnswer(st.any ? rest.shift() : x.want) }));
+    });
+    got = Math.floor(st.p * ok / cur.inputs.length + 1e-9);
+  } else {
+    cur.buttons.forEach(({ b, idx }) => {
+      b.disabled = true;
+      b.classList.remove("sel");
+      if (idx === 0) b.classList.add("ok"); else if (idx === cur.pick) b.classList.add("bad");
+    });
+    if (cur.pick === 0) got = st.p;
+    else if (cur.pick != null && st.x) why = st.x[cur.pick - 1] || "";
+  }
+  if (skipped) sel.skipped++;
+  sel.got.push(got);
+  cur.box.classList.add(got === st.p ? "full" : got ? "part" : "zero");
+  cur.pts.textContent = got + "/" + st.p + " puan";
+  cur.box.appendChild(el("div", { class: "stepwhy", role: "status" }, why ? [why] : []));
+  if (state.buddy) state.buddy.say(got === st.p ? "happy" : skipped ? "think" : "sad", got === st.p ? mikeyLine("happy") : "Doğrusu burada, buradan devam!");
+  sel.i++;
+  if (sel.i < q.steps.length) { openStep(q); return; }
+  sel.body.appendChild(modelBox(q));
+  if (sel.skipped === q.steps.length) skipQuestion();
+  else { sel.graded = true; submit(); }
+}
+// "~" sonrası hoşgörü payıdır (yuvarlanan sonuçlar), "|" başka doğru yazımları ayırır, "#" metin karşılaştırır (formül)
+function answerFits(val, want) {
+  return want.split("|").some(w => {
+    if (w[0] === "#") return plainText(val) !== "" && plainText(val) === plainText(w.slice(1));
+    const [a, tol] = w.split("~");
+    const x = numberOf(val, numberOf(a) >= 1000), y = numberOf(a);
+    // kesrin ondalık yazımı yuvarlanmış olabilir: 12/13 → 0,92
+    const e = tol ? numberOf(tol) : a.includes("/") ? 0.005 : 0;
+    return x != null && Math.abs(x - y) <= e + 1e-9;
+  });
+}
+function shownAnswer(want) { return want.split("|")[0].split("~")[0].replace(/^#/, ""); }
+function plainText(t) {
+  return String(t).replace(/[₀-₉]/g, d => "₀₁₂₃₄₅₆₇₈₉".indexOf(d)).replace(/\s+/g, "").toUpperCase();
+}
+// "5,2", "5.2", "26/5", "−3", "%40", "5,2 m" → sayı; big: "1.040" binlik ayırıcıyla yazılmış olabilir
+function numberOf(t, big) {
+  let v = String(t).replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/^%/, "");
+  if (big && /^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, "");
+  const m = v.match(/^([+-]?\d+(?:[.,]\d+)?)(?:\/(-?\d+(?:[.,]\d+)?))?[\p{L}%°²³]*$/u);
+  if (!m) return null;
+  const n = Number(m[1].replace(",", ".")), d = m[2] ? Number(m[2].replace(",", ".")) : 1;
+  return d ? n / d : null;
 }
 
 // isim olmayan bloklar veride küçük harfle durur; cümlenin başına gelen blok büyük harfle gösterilir
@@ -2669,7 +2883,7 @@ function correctText(q) {
   if (q.type === "order") return q.items.map((t, i) => (i + 1) + ". " + t).join("  ");
   if (q.type === "build") return buildSentence(q.words);
   if (q.type === "listen") return q.blanks.map(b => b.answer + " " + b.label).join(", ");
-  if (q.type === "write") return q.model || q.rubric.map(r => r.t).join("; ");
+  if (q.type === "write") return q.model || (q.rubric || []).map(r => r.t).join("; ");
   return "";
 }
 
@@ -2677,6 +2891,10 @@ function submit() {
   if (state.answered || !hasAnswer()) return;
   const q = state.list[state.i];
   // açık uçlu soruda ilk basış puanlama ekranını açar
+  if (q.type === "write" && q.steps && !state.sel.graded) {
+    if (state.sel.open) gradeStep(q); else openStep(q);
+    return;
+  }
   if (q.type === "write" && !state.sel.graded) { if (!state.sel.grading) openGrading(q); return; }
   state.answered = true;
   const ok = isCorrect(q);
@@ -2716,6 +2934,9 @@ function revealChoices(q) {
     if (line && state.sel) line.classList.add(isCorrect(q) ? "ok" : "bad");
   } else if (q.type === "tiles") {
     app.querySelectorAll(".tile").forEach(b => { b.disabled = true; b.classList.remove("sel"); });
+  } else if (q.type === "write" && q.steps) {
+    // adımlar açılmadan boş bırakıldıysa model cevap yine de görünsün
+    if (!app.querySelector(".model")) app.querySelector(".hint").after(modelBox(q));
   } else if (q.type === "write") {
     app.querySelectorAll(".wbox, .paperbtn").forEach(x => { x.disabled = true; });
     app.querySelectorAll(".choice.rub").forEach(b => { b.disabled = true; if (b.classList.contains("sel")) b.classList.add("ok"); });
@@ -2755,15 +2976,18 @@ function showVerdict(q, kind) {
   footinner.innerHTML = "";
   const row = el("div", { class: "verdictrow" }, [
     el("img", { src: look[0], alt: "", "aria-hidden": "true" }, []),
-    el("div", { class: "verdict", text: look[1] })
+    el("div", { class: "verdict", text: kind === "bad" && q.steps && writeScore(q, state.sel) > 0 ? "Kısmen doğru" : look[1] })
   ]);
   // kurulan cümlenin doğrusu dersin dilinde dinlenebilir
   const sp = q.type === "build" ? speakButton(buildSentence(q.words), subjectLang(state.key)) : null;
   if (sp) row.appendChild(sp);
   footinner.appendChild(row);
   if (q.type === "write") {
+    const full = kind === "ok" && writeScore(q, state.sel) === writeTotal(q);
     footinner.appendChild(el("div", { class: "answer" }, kind === "skip"
-      ? ["Model cevap ve puan ölçütleri yukarıda."]
+      ? [q.steps ? "Model cevap yukarıda." : "Model cevap ve puan ölçütleri yukarıda."]
+      : q.steps ? ["Puanın: ", el("span", { class: "score", text: writeScore(q, state.sel) + "/" + writeTotal(q) }),
+         full ? " · tam puan!" : kind === "ok" ? " · eksik puanlar renkli adımlarda." : " · %70 ve üstü doğru sayılır."]
       : ["Puanın: ", el("span", { class: "score", text: writeScore(q, state.sel) + "/" + writeTotal(q) }),
          kind === "ok" ? " · yazılıda bu cevap tam puana yakın!" : " · işaretlemediğin ölçütlere bak."]));
   } else if (kind === "ok" && q.type === "tiles" && state.sel && state.sel.mistakes) {

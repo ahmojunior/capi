@@ -68,20 +68,33 @@ At the end of each round the app also shows the net score (*Net = doğru − yan
 ### Chemistry Practice (Second Exam)
 The chemistry section of the second written exam covers the 10th grade topics from reaction types to the ideal gas equation: net ionic equations, the mole, balancing, stoichiometry, limiting reactants, yield and purity, properties of gases, units, gas laws, graphs and containers, and *PV = nRT*.
 
-- **Yazılı Provası:** a topic at the top of the list with original open-ended questions in the style of the written exam (explaining a misconception, a table for the limiting reactant, finding the error in a solution, interpreting an experiment or a graph), each with a model answer and a scoring checklist.
+- **Yazılı Provası:** a topic at the top of the list with original open-ended questions in the style of the written exam (explaining a misconception, a table for the limiting reactant, finding the error in a solution, interpreting an experiment or a graph), graded step by step (see [Step-by-Step Grading](#step-by-step-grading)).
 - **Figures:** pistons, rigid containers, *P–V* and *V–T* graphs, a barometer, and particle models are drawn for the app.
 
 ### Math Practice (Second Exam)
 The math section of the second written exam covers the 10th grade topics from trigonometry to functions: right-triangle trigonometry and the unit circle, the sine and cosine theorems, angle bisectors, medians and area, two-way tables and relative frequency, reading charts and critiquing research claims, primes and prime factorization, number of divisors and perfect squares, GCD and LCM with word problems, divisibility, division and remainders, and functions (domain and range, zeros and sign, increasing and decreasing intervals, one-to-one, onto, odd and even).
 
-- **Yazılı Provası:** a topic at the top of the list with original multi-part questions in the style of the written exam (bisector and median areas, two triangles sharing an angle, conditional relative frequency, cutting strips with a length limit, reading a function graph), each with a model answer and a scoring checklist.
+- **Yazılı Provası:** a topic at the top of the list with original multi-part questions in the style of the written exam (bisector and median areas, two triangles sharing an angle, conditional relative frequency, cutting strips with a length limit, reading a function graph), graded step by step.
 - **Figures:** triangles, the unit circle, bar charts, prime factor tables, mapping diagrams, and function graphs are drawn for the app from the numbers in each question.
+
+### MEB-Style Questions (Second Exam)
+The *Yazılı Provası* topics of chemistry and math each include 18 questions tagged **MEB bu tarzı sever**. They are original questions written in the style of the sample exams published by MEB: a real-life scenario with a figure or table, a claim or proposal to evaluate, points shown for each part, and a scoring key that rewards the reasoning separately from the result. Chemistry also has tables to fill in, *true/false with a reason* questions, a graph to draw, and a research question with a testable hypothesis. When a drawing or a filled-in table is expected, the model answer shows it.
+
+### Step-by-Step Grading
+
+The 116 open-ended chemistry and math questions are graded by the site, not by the student. The student solves the question on paper, then opens the steps one at a time and enters the results:
+
+- **Boxes and tables:** numbers are typed into the solution line or the table. `5,2`, `5.2`, and `26/5` are the same answer, and each correct box earns its share of the points.
+- **Decisions and reasons:** the student picks the correct justification. The other choices come from common mistakes, and picking one explains what is wrong with it.
+- **Drawings:** the student draws on paper, then picks the matching graph or particle model.
+
+Each step shows its points and the correct value right away, so one mistake does not carry over to the next step. The model answer opens at the end, and 70% of the points or more counts as correct. Literature and English writing tasks still use the scoring checklist, because free text cannot be graded reliably.
 
 ### Skipping Questions
 Not sure about an answer? Leave the question blank with **Boş bırak**. The correct answer and explanation are shown right away, skipped questions do not lower your accuracy, and they come back more often in later rounds. Wrong and skipped questions can be repeated together at the end of a round.
 
 ### Topic Lessons
-Every topic has a short, step-by-step lesson narrated by Mikey. Open it with the **Konu anlatımı** button next to a topic. Lessons borrow tricks from popular language apps to stay short and interactive:
+Every topic has a short, step-by-step lesson narrated by Mikey. Open it with the **Konu anlatımı** button next to a topic. The exam rehearsal topics (*Yazılı Provası* and *Sınav Provası*) do not show the button; their lessons stay in the lesson files, and removing a name from `LESSON_HIDDEN` in `index.html` brings the button back. Lessons borrow tricks from popular language apps to stay short and interactive:
 
 - **Bite-sized steps:** each step opens one piece at a time; **Devam** reveals the next paragraph, formula, short list, or figure before moving on.
 - **Flip cards:** two-column vocabulary tables become cards you tap to flip. German words can be played aloud.
@@ -118,8 +131,8 @@ First exam (*1. Dönem 1. Yazılı*):
 
 Second exam (*1. Dönem 2. Yazılı*):
 
-- **Chemistry:** 223 questions across 12 topics
-- **Math:** 321 questions across 16 topics
+- **Chemistry:** 241 questions across 12 topics
+- **Math:** 339 questions across 16 topics
 
 Computer Olympiad (*TÜBİTAK Bilim Olimpiyatları · 1. Aşama*), in `docs/olimpiyat/`:
 
@@ -135,9 +148,15 @@ Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json
 | `order` | `items` in the correct order |
 | `build` | `words` in the correct order, optional distractor `extra` words, and optional `alt` word orders that also count as correct |
 | `listen` | `tts` text read aloud and `blanks`, each with a `label` shown next to the box and a numeric `answer`; only digits are compared, so a time such as `7:30` also accepts `7.30` |
-| `write` | `rubric`, a list of scoring points (`t` text and `p` points), and an optional `model` answer |
+| `write` | `steps` (graded by the site, explained below) or `rubric`, a list of scoring points the student ticks (`t` text and `p` points); an optional `model` answer, and an optional `mfig` (figure) or `mtable` (table) shown with it |
 
-Any question can also carry an optional `fig` (a figure as a list of drawing commands), `table` (`h` for the header row and `r` for the rows), or `code` (a C program shown in a code block; `"mono": true` shows the choices in a monospaced font), a `gold` flag (`true` for golden exam questions), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
+Each entry in `steps` has a prompt `q`, its points `p`, and one of these:
+
+- `f`: a line of text with the answers in braces, such as `"n = {1,5} mol"`. `{5,3~0,05}` allows a rounding margin, `{a|b}` lists alternatives, `{#CH₄O}` compares text instead of numbers, and `2^{4}` draws a raised exponent box. With `"any": true`, the boxes can be filled in any order.
+- `t`: a table (`h` and `r`) whose cells can contain the same braces.
+- `c`: choices, each a text or a figure, with the **correct one first** (they are shuffled on screen), and an optional `x` list explaining each wrong choice.
+
+Any question can also carry an optional `fig` (a figure as a list of drawing commands), `table` (`h` for the header row and `r` for the rows), or `code` (a C program shown in a code block; `"mono": true` shows the choices in a monospaced font), a `gold` flag (`true` for golden exam questions), a `meb` flag (`true` shows the *MEB bu tarzı sever* tag), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
 
 Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, and `lessons-ing.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
 
