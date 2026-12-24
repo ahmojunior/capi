@@ -559,6 +559,7 @@
     background: var(--alm); color: #11161E; border: 1.5px solid var(--ink);
     padding: 1px 7px; border-radius: 2px; margin-left: 8px; vertical-align: 1px;
   }
+  .goldtag.meb { background: var(--hl); }
 
   /* ---- açık uçlu (yazılı) soru: yaz, model cevapla karşılaştır, kendini puanla ---- */
   .wbox {
@@ -854,7 +855,7 @@
       <ol>
         <li>Bu site, ders tekrarına yardımcı olmak için hazırlanmış kişisel, gayriresmî ve ticari olmayan bir çalışma aracıdır. Herhangi bir okul, öğretmen, Millî Eğitim Bakanlığı (MEB) veya TÜBİTAK ile bağlantısı yoktur; bu kurumlarca onaylanmamış ya da denetlenmemiştir.</li>
         <li>Sorular, konu anlatımları ve çözümler hata, eksik ya da güncelliğini yitirmiş bilgi içerebilir. Yazılıya hazırlıkta birincil kaynak ders kitabın, defterin ve öğretmeninin anlattıklarıdır; buradaki içeriği her zaman onlarla karşılaştır.</li>
-        <li>“Altın soru”, “Yazılı provası” gibi işaretler yalnızca tahmindir; sınavda hangi soruların çıkacağına dair bir garanti ya da taahhüt değildir.</li>
+        <li>“Altın soru”, “Yazılı provası”, “MEB bu tarzı sever” gibi işaretler yalnızca tahmindir; sınavda hangi soruların çıkacağına dair bir garanti ya da taahhüt değildir.</li>
         <li>Site “olduğu gibi” sunulur. İçeriğin kullanılmasından doğabilecek düşük not, puan kaybı ya da başka herhangi bir doğrudan veya dolaylı zarardan site sahibi sorumlu tutulamaz.</li>
         <li>İlerlemen yalnızca bu cihazdaki tarayıcı belleğinde tutulur; site kişisel veri toplamaz. Mikey's Lounge ile giriş yaparsan numaran ve görünen adın da yalnızca bu tarayıcıda saklanır.</li>
       </ol>
@@ -904,6 +905,8 @@ function subjectLocale(key) {
   return (s && s.locale) || "de";
 }
 const ROUND_SIZE = 10;
+// konu anlatımı düğmesi gösterilmeyen konular; anlatımları lessons-*.json dosyalarında durur
+const LESSON_HIDDEN = new Set(["Yazılı Provası", "Sınav Provası"]);
 const KEYS = ["a", "b", "c", "d", "e"];
 
 const app = document.getElementById("app");
@@ -973,6 +976,7 @@ function validate(q, i, key) {
   if (!q || typeof q !== "object") return bad("nesne değil");
   if (!q.id || !q.q || !q.why || !q.unit) return bad("id/q/why/unit eksik");
   if (q.gold != null && typeof q.gold !== "boolean") return bad("gold boolean değil");
+  if (q.meb != null && typeof q.meb !== "boolean") return bad("meb boolean değil");
   if (q.type === "mc" || q.type === "fill") {
     if (!Array.isArray(q.choices) || q.choices.length < 2) return bad("choices eksik");
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) return bad("answer index geçersiz");
@@ -994,6 +998,8 @@ function validate(q, i, key) {
     if (!Array.isArray(q.rubric) || !q.rubric.length) return bad("rubric eksik");
     if (q.rubric.some(r => !r || !r.t || !(r.p > 0))) return bad("rubric biçimi bozuk");
     if (q.model != null && typeof q.model !== "string") return bad("model metin değil");
+    if (q.mfig && !validFig(q.mfig)) return bad("mfig biçimi bozuk");
+    if (q.mtable && !validTable(q.mtable)) return bad("mtable biçimi bozuk");
   } else if (q.type === "build") {
     const words = (a) => Array.isArray(a) && a.length > 0 && a.every(w => typeof w === "string" && w);
     if (!words(q.words) || q.words.length < 2) return bad("words eksik");
@@ -1827,7 +1833,7 @@ function renderSubject(key) {
       el("div", { class: "cnt", text: u.n + " soru" + (u.gold ? " · " + (subj.goldNote || "sınavda çıkacak") : "") })
     ]);
     const kids = [main];
-    if (lessons[key] && lessons[key][u.name]) {
+    if (lessons[key] && lessons[key][u.name] && !LESSON_HIDDEN.has(u.name)) {
       kids.push(el("button", {
         "aria-label": u.name + " konu anlatımı" + (lessonDone(key, u.name) ? " (tamamlandı)" : ""),
         class: "lessonbtn" + (lessonDone(key, u.name) ? " done" : ""),
@@ -2270,7 +2276,10 @@ function renderQuestion() {
   state.buddy = buddy("idle", opener);
   app.appendChild(state.buddy.row);
   const subj = SUBJECTS.find(s => s.key === state.key);
-  app.appendChild(el("div", { class: "unitname" }, q.gold ? [q.unit, el("span", { class: "goldtag", text: subj.goldTag || "★ Altın soru" })] : [q.unit]));
+  // meb: MEB'in yayımladığı örnek yazılıların tarzında hazırlanmış soru
+  const tag = q.meb ? el("span", { class: "goldtag meb", text: "MEB bu tarzı sever" })
+    : q.gold ? el("span", { class: "goldtag", text: subj.goldTag || "★ Altın soru" }) : null;
+  app.appendChild(el("div", { class: "unitname" }, tag ? [q.unit, tag] : [q.unit]));
   const hints = hintFilter(state.key, q);
   app.appendChild(el("h1", { class: "qtext" }, glossText(q.q, state.key, hints)));
   // src: çevrilecek ya da okunacak cümle; tts varsa yanında dinleme düğmesi çıkar
@@ -2601,7 +2610,10 @@ function renderWrite(body, q) {
   body.appendChild(paper);
 }
 function modelBox(q) {
-  return el("div", { class: "model" }, [el("b", { text: "Model cevap" }), q.model || q.rubric.map(r => "• " + r.t).join("\n")]);
+  const box = el("div", { class: "model" }, [el("b", { text: "Model cevap" }), q.model || q.rubric.map(r => "• " + r.t).join("\n")]);
+  // çizim ya da tablo istenen sorularda beklenen çizim / dolu tablo
+  appendMedia(box, { fig: q.mfig, table: q.mtable });
+  return box;
 }
 function openGrading(q) {
   const sel = state.sel;
