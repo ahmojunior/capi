@@ -1,0 +1,905 @@
+{
+ "Yazılı Provası": [
+  {
+   "say": "Coğrafya yazılısında şekli, haritayı ve tabloyu iyi oku!",
+   "title": "Nasıl sorular gelir?",
+   "table": {
+    "h": [
+     "Soru",
+     "Ne yap?"
+    ],
+    "r": [
+     [
+      "Şekil/profil",
+      "Şekli adlandır, etmeni yaz"
+     ],
+     [
+      "“Neden?”",
+      "Sebep + sonuç"
+     ],
+     [
+      "Karşılaştırma",
+      "İki tarafı aynı ölçütle"
+     ],
+     [
+      "Haritalı",
+      "Yer adı + özellik"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Cevaba örnek yer eklemek puan kazandırır.",
+   "title": "Cevap kalıbı",
+   "list": [
+    "Kavramı tanımla.",
+    "Etmeni ve süreci anlat.",
+    "Türkiye'den ya da dünyadan örnek ver."
+   ]
+  }
+ ],
+ "Yerin yapısı ve levha hareketleri": [
+  {
+   "say": "Dünya'yı soğan gibi düşün: katman katman.",
+   "title": "Katmanlar",
+   "list": [
+    "Yer kabuğu: sial (kıta) ve sima (okyanus)",
+    "Manto: üst kısmında akışkan astenosfer",
+    "Dış çekirdek sıvı, iç çekirdek katı"
+   ]
+  },
+  {
+   "say": "Levhalar durmuyor!",
+   "title": "Levha hareketleri",
+   "text": [
+    "Wegener kıtaların kaydığını söyledi ama nedenini açıklayamadı; levha tektoniği bunu mantodaki konveksiyonla açıklar."
+   ],
+   "table": {
+    "h": [
+     "Hareket",
+     "Sonuç"
+    ],
+    "r": [
+     [
+      "Yakınlaşma",
+      "Kıvrım dağları, hendek"
+     ],
+     [
+      "Uzaklaşma",
+      "Sırt, rift"
+     ],
+     [
+      "Yanal",
+      "Fay ve deprem"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Himalayalar nasıl oluştu?",
+    "choices": [
+     "Hint-Avrasya çarpışması",
+     "Atlantik'in açılması",
+     "Buzul birikimi"
+    ],
+    "answer": 0,
+    "why": "Kıta-kıta yakınlaşması."
+   }
+  }
+ ],
+ "Dağlar, kalkanlar ve jeolojik zamanlar": [
+  {
+   "say": "Dağın yaşı görünüşünden anlaşılır.",
+   "title": "Genç mi, yaşlı mı?",
+   "text": [
+    "Kalkanlar (Kanada, Baltık, Angara, Brezilya, Afrika…) en eski, sert kara çekirdekleridir."
+   ],
+   "table": {
+    "h": [
+     "Genç",
+     "Yaşlı"
+    ],
+    "r": [
+     [
+      "Alp, Himalaya",
+      "Ural, Altay"
+     ],
+     [
+      "Kayalık, And",
+      "Apalaş, İskandinav"
+     ],
+     [
+      "Yüksek, sivri",
+      "Alçak, yuvarlak"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Jeolojik zamanları olaylarıyla ezberle.",
+   "title": "Zaman cetveli",
+   "table": {
+    "h": [
+     "Zaman",
+     "Olay"
+    ],
+    "r": [
+     [
+      "Prekambriyen",
+      "İlk canlı"
+     ],
+     [
+      "Paleozoyik",
+      "Taş kömürü"
+     ],
+     [
+      "Mezozoyik",
+      "Dinozorlar"
+     ],
+     [
+      "Tersiyer",
+      "Alp-Himalaya"
+     ],
+     [
+      "Kuaterner",
+      "İnsan, buz çağı"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Toroslar hangi dönemde oluştu?",
+    "choices": [
+     "Tersiyer",
+     "Prekambriyen",
+     "Paleozoyik"
+    ],
+    "answer": 0,
+    "why": "Alp-Himalaya kıvrımları."
+   }
+  }
+ ],
+ "Volkanizma ve kayaçlar": [
+  {
+   "say": "Magma bazen yüzeye çıkar, bazen derinde kalır.",
+   "title": "Yüzey ve derinlik şekilleri",
+   "text": [
+    "Yüzeyde: koni, krater, kaldera, lav platosu."
+   ],
+   "list": [
+    "1 Batolit: derinde dev kütle",
+    "2 Lakolit: mantar biçimli",
+    "3 Sill: tabakalar arasında yatay",
+    "4 Dayk: tabakaları keser"
+   ],
+   "fig": {
+    "w": 260,
+    "h": 150,
+    "e": [
+     [
+      "l",
+      10,
+      25,
+      250,
+      25,
+      "ln"
+     ],
+     [
+      "l",
+      10,
+      52,
+      250,
+      52,
+      "lc2"
+     ],
+     [
+      "l",
+      10,
+      80,
+      250,
+      80,
+      "lc2"
+     ],
+     [
+      "l",
+      10,
+      108,
+      250,
+      108,
+      "lc2"
+     ],
+     [
+      "p",
+      "M20 148 C25 112 60 104 80 116 C100 128 108 140 112 148 Z",
+      "fa"
+     ],
+     [
+      "p",
+      "M128 80 C140 56 180 56 192 80 Z",
+      "fa"
+     ],
+     [
+      "l",
+      160,
+      80,
+      160,
+      148,
+      "lc"
+     ],
+     [
+      "r",
+      30,
+      76,
+      62,
+      7,
+      "fa"
+     ],
+     [
+      "l",
+      62,
+      83,
+      62,
+      112,
+      "lc"
+     ],
+     [
+      "p",
+      "M215 148 L240 30",
+      "hr"
+     ],
+     [
+      "t",
+      62,
+      136,
+      "1",
+      "pt"
+     ],
+     [
+      "t",
+      160,
+      44,
+      "2",
+      "pt"
+     ],
+     [
+      "t",
+      40,
+      66,
+      "3",
+      "pt"
+     ],
+     [
+      "t",
+      244,
+      100,
+      "4",
+      "pt"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Kayaçları üç grupta topla.",
+   "title": "Kayaç grupları",
+   "table": {
+    "h": [
+     "Grup",
+     "Örnek"
+    ],
+    "r": [
+     [
+      "İç püskürük",
+      "Granit, gabro"
+     ],
+     [
+      "Dış püskürük",
+      "Bazalt, andezit, tüf"
+     ],
+     [
+      "Tortul",
+      "Kalker, kum taşı"
+     ],
+     [
+      "Başkalaşmış",
+      "Mermer, gnays"
+     ]
+    ]
+   }
+  }
+ ],
+ "Fay, deprem ve Türkiye'nin yer şekilleri": [
+  {
+   "say": "Fayın adı bloğun hareketinden gelir.",
+   "title": "Normal ve ters fay",
+   "text": [
+    "Gerilme normal fay (üstteki blok iner), sıkışma ters fay (üstteki blok çıkar), yanal itme doğrultu atımlı fay yapar."
+   ],
+   "fig": {
+    "w": 240,
+    "h": 116,
+    "e": [
+     [
+      "pg",
+      "20,35 112.5,35 150,110 20,110",
+      "fb"
+     ],
+     [
+      "pg",
+      "125,60 220,60 220,110 150,110",
+      "fa"
+     ],
+     [
+      "p",
+      "M20 35 H112.5 L150 110",
+      "ln"
+     ],
+     [
+      "p",
+      "M125 60 H220",
+      "ln"
+     ],
+     [
+      "l",
+      185,
+      28,
+      185,
+      54,
+      "la"
+     ],
+     [
+      "p",
+      "M180.9 47.1 L185 54 L189.1 47.1",
+      "la"
+     ],
+     [
+      "l",
+      100,
+      10,
+      150,
+      110,
+      "ld"
+     ],
+     [
+      "t",
+      45,
+      16,
+      "normal fay",
+      "pt"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Sıkışma hangi fayı yapar?",
+    "choices": [
+     "Ters fay",
+     "Normal fay",
+     "Doğrultu atımlı"
+    ],
+    "answer": 0,
+    "why": "Blok yukarı itilir."
+   }
+  },
+  {
+   "say": "Anadolu batıya kayıyor, faylar kırılıyor.",
+   "title": "Türkiye'deki faylar",
+   "list": [
+    "KAF: Saros'tan Karlıova'ya, sağ yanal",
+    "DAF: Karlıova'dan Hatay'a, sol yanal",
+    "Ege: normal faylar, horst-graben"
+   ],
+   "tip": "Deprem riski düşük yer: Konya-Karaman ve Taşeli, Trakya'da Yıldız Dağları çevresi."
+  },
+  {
+   "say": "Dağ, ova, plato: nasıl oluştuğunu bil.",
+   "title": "Türkiye'nin yer şekilleri",
+   "table": {
+    "h": [
+     "Tür",
+     "Örnek"
+    ],
+    "r": [
+     [
+      "Kıvrım dağı",
+      "Toroslar"
+     ],
+     [
+      "Kırık dağ",
+      "Kaz, Boz, Aydın"
+     ],
+     [
+      "Volkanik dağ",
+      "Ağrı, Erciyes"
+     ],
+     [
+      "Tektonik ova",
+      "Erzincan, Düzce"
+     ],
+     [
+      "Delta ovası",
+      "Bafra, Çukurova"
+     ],
+     [
+      "Lav platosu",
+      "Erzurum-Kars"
+     ]
+    ]
+   }
+  }
+ ],
+ "Ayrışma": [
+  {
+   "say": "Ayrışma: kaya yerinde parçalanır.",
+   "title": "Üç tür",
+   "table": {
+    "h": [
+     "Tür",
+     "Nasıl?"
+    ],
+    "r": [
+     [
+      "Fiziksel",
+      "Donma, sıcaklık farkı, tuz"
+     ],
+     [
+      "Kimyasal",
+      "Çözünme, oksitlenme"
+     ],
+     [
+      "Biyolojik",
+      "Kökler, canlılar"
+     ]
+    ]
+   },
+   "tip": "Kurak ve soğuk yerde fiziksel, sıcak-nemli yerde kimyasal ayrışma baskındır.",
+   "check": {
+    "q": "Ekvatoral iklimde hangisi baskın?",
+    "choices": [
+     "Kimyasal ayrışma",
+     "Fiziksel ayrışma",
+     "Buzul aşınımı"
+    ],
+    "answer": 0,
+    "why": "Sıcak ve yağışlı."
+   }
+  }
+ ],
+ "Akarsular": [
+  {
+   "say": "Akarsu aşındırır, taşır, biriktirir.",
+   "title": "Üç iş",
+   "text": [
+    "Akarsu en çok taban seviyesine kadar aşındırır."
+   ],
+   "list": [
+    "Derine aşındırma: eğim fazlaysa V vadi",
+    "Yana aşındırma: eğim azsa menderes",
+    "Geriye aşındırma: kaynağa doğru ilerler",
+    "Biriktirme: yelpaze, taşkın ovası, delta"
+   ]
+  },
+  {
+   "say": "Vadi türlerini şekliyle tanı.",
+   "title": "Vadiler",
+   "table": {
+    "h": [
+     "Vadi",
+     "Özellik"
+    ],
+    "r": [
+     [
+      "Çentik",
+      "V, genç"
+     ],
+     [
+      "Boğaz",
+      "Dağı yarar"
+     ],
+     [
+      "Kanyon",
+      "Yatay tabaka, basamak"
+     ],
+     [
+      "Asimetrik",
+      "Farklı sertlik"
+     ],
+     [
+      "Tabanlı",
+      "Geniş, alüvyon"
+     ]
+    ]
+   },
+   "fig": {
+    "w": 200,
+    "h": 115,
+    "e": [
+     [
+      "p",
+      "M10 22 H48 V46 H68 V72 H84 V102 H116 V72 H132 V46 H152 V22 H190",
+      "lw"
+     ],
+     [
+      "t",
+      100,
+      12,
+      "kanyon",
+      "pt"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Yamaçta yerçekimi iş başında.",
+   "title": "Kütle hareketleri",
+   "list": [
+    "Sürünme: çok yavaş",
+    "Heyelan: yüzey boyunca kayma",
+    "Kaya düşmesi ve çökme",
+    "Eğim, yağış, tabaka uzanışı ve insan etkiler"
+   ],
+   "check": {
+    "q": "Kütle hareketinin asıl gücü yerçekimidir.",
+    "answer": true,
+    "why": "Su yalnız kolaylaştırır."
+   }
+  }
+ ],
+ "Karstik şekiller": [
+  {
+   "say": "Su kalkeri eritir, ortaya harika şekiller çıkar.",
+   "title": "Aşınım",
+   "text": [
+    "Gerekli kayaçlar: kalker, dolomit, jips, kaya tuzu."
+   ],
+   "list": [
+    "Lapya: oluk ve delikler",
+    "Dolin < uvala < polye",
+    "Düden, kör vadi",
+    "Mağara ve obruk"
+   ]
+  },
+  {
+   "say": "Eriyen kireç bir yerde birikir.",
+   "title": "Birikim",
+   "table": {
+    "h": [
+     "Şekil",
+     "Yer"
+    ],
+    "r": [
+     [
+      "Sarkıt",
+      "Tavan"
+     ],
+     [
+      "Dikit",
+      "Taban"
+     ],
+     [
+      "Sütun",
+      "Birleşince"
+     ],
+     [
+      "Traverten",
+      "Pamukkale"
+     ]
+    ]
+   },
+   "check": {
+    "q": "En büyük karstik çukur hangisi?",
+    "choices": [
+     "Polye",
+     "Dolin",
+     "Lapya"
+    ],
+    "answer": 0,
+    "why": "Gölova da denir."
+   }
+  }
+ ],
+ "Kıyılar": [
+  {
+   "say": "Dalga bir yandan yıkar, bir yandan yığar.",
+   "title": "Kıyı şekilleri",
+   "table": {
+    "h": [
+     "Aşındırma",
+     "Biriktirme"
+    ],
+    "r": [
+     [
+      "Falez",
+      "Kumsal"
+     ],
+     [
+      "Aşınım platformu",
+      "Kıyı oku"
+     ],
+     [
+      "Deniz kemeri",
+      "Tombolo, lagün"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Kıyı tipleri sık sorulur.",
+   "title": "Kıyı tipleri",
+   "table": {
+    "h": [
+     "Tip",
+     "Aklında kalsın"
+    ],
+    "r": [
+     [
+      "Boyuna",
+      "Dağ kıyıya paralel"
+     ],
+     [
+      "Enine",
+      "Dağ kıyıya dik"
+     ],
+     [
+      "Rialı",
+      "Boğulmuş akarsu vadisi"
+     ],
+     [
+      "Fiyortlu",
+      "Buzul vadisi"
+     ],
+     [
+      "Haliçli",
+      "Gelgit"
+     ],
+     [
+      "Dalmaçya",
+      "Paralel adalar"
+     ],
+     [
+      "Resifli",
+      "Mercan"
+     ]
+    ]
+   },
+   "tip": "Türkiye'de fiyort, skayer, resif ve haliç görülmez."
+  }
+ ],
+ "Buzul, rüzgâr ve canlılar": [
+  {
+   "say": "Buz yavaş akar ama dağı oyar.",
+   "title": "Buzullar",
+   "list": [
+    "Aşındırma: sirk, U vadi, hörgüç kaya, asılı vadi",
+    "Biriktirme: moren, drumlin, sandur",
+    "Türkiye'de Ağrı, Süphan, Kaçkar, Buzul Dağı"
+   ]
+  },
+  {
+   "say": "Kurak yerde sözü rüzgâr söyler.",
+   "title": "Rüzgâr",
+   "list": [
+    "Deflasyon: süpürme",
+    "Abrazyon: mantar kaya, yardang",
+    "Biriktirme: kumul (barkan), lös"
+   ],
+   "fig": {
+    "w": 220,
+    "h": 130,
+    "e": [
+     [
+      "l",
+      10,
+      115,
+      210,
+      115,
+      "ln"
+     ],
+     [
+      "p",
+      "M95 115 C105 95 102 80 90 68 C60 62 55 30 100 24 C150 16 178 48 140 68 C122 78 122 98 130 115 Z",
+      "fa"
+     ],
+     [
+      "p",
+      "M95 115 C105 95 102 80 90 68 C60 62 55 30 100 24 C150 16 178 48 140 68 C122 78 122 98 130 115",
+      "ln"
+     ],
+     [
+      "l",
+      20,
+      100,
+      70,
+      100,
+      "la"
+     ],
+     [
+      "p",
+      "M63.1 104.1 L70 100 L63.1 95.9",
+      "la"
+     ],
+     [
+      "l",
+      20,
+      88,
+      70,
+      88,
+      "la"
+     ],
+     [
+      "p",
+      "M63.1 92.1 L70 88 L63.1 83.9",
+      "la"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Biz de yer şekli değiştiriyoruz.",
+   "title": "Canlılar",
+   "list": [
+    "Bitkiler: ayrıştırır ve toprağı tutar",
+    "Hayvanlar: yuva kazar, tepecik yapar",
+    "İnsan: baraj, maden, yol, dolgu (antroposen)"
+   ],
+   "check": {
+    "q": "Polder, denizden kazanılan arazidir.",
+    "answer": true,
+    "why": "Hollanda'da yaygındır."
+   }
+  }
+ ],
+ "Yer şekilleri, saha çalışması ve beşerî faaliyetler": [
+  {
+   "say": "Arazi nasılsa hayat da ona göre kurulur.",
+   "title": "Yer şekli ve faaliyet",
+   "text": [
+    "Engebe ulaşımı zorlaştırır ve izolasyon yerel kültürleri farklılaştırır."
+   ],
+   "table": {
+    "h": [
+     "Yer",
+     "Öne çıkan"
+    ],
+    "r": [
+     [
+      "Ova",
+      "Tarım, sık nüfus"
+     ],
+     [
+      "Dağ",
+      "Orman, maden, hayvancılık"
+     ],
+     [
+      "Kıyı",
+      "Balık, turizm, liman"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Coğrafyanın laboratuvarı arazidir.",
+   "title": "Saha çalışması",
+   "list": [
+    "Plan: güzergâh ve gereçler",
+    "Gözlem ve veri toplama",
+    "Çözümleme ve rapor",
+    "Sunma ve paylaşma"
+   ]
+  }
+ ],
+ "Yerleşmelerin kuruluşu ve tipleri": [
+  {
+   "say": "Mağaradan metropole!",
+   "title": "Kuruluş",
+   "list": [
+    "Paleolitik mağara, Neolitik yerleşik hayat",
+    "Doğal etken: iklim, yer şekli, su, toprak, bitki örtüsü",
+    "Beşerî etken: ekonomi, ulaşım, göç, teknoloji"
+   ]
+  },
+  {
+   "say": "Nüfusa bak, tipini söyle.",
+   "title": "Kır ve şehir",
+   "text": [
+    "Sürekli: mahalle, mezra, köy. Geçici: yayla, oba, kom."
+   ],
+   "table": {
+    "h": [
+     "Yerleşme",
+     "Nüfus / özellik"
+    ],
+    "r": [
+     [
+      "Köy",
+      "< 2.000"
+     ],
+     [
+      "Kasaba",
+      "2.000-10.000"
+     ],
+     [
+      "Küçük şehir",
+      "20.000'e kadar"
+     ],
+     [
+      "Orta şehir",
+      "20-100 bin"
+     ],
+     [
+      "Büyük şehir",
+      "100 bin-1 milyon"
+     ],
+     [
+      "Metropol",
+      "> 1 milyon"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Hangisi geçici yerleşmedir?",
+    "choices": [
+     "Yayla",
+     "Mezra",
+     "Mahalle"
+    ],
+    "answer": 0,
+    "why": "Yalnız yaz aylarında kullanılır."
+   }
+  }
+ ],
+ "Yerleşmelerin fonksiyonları": [
+  {
+   "say": "Her şehrin bir “mesleği” vardır.",
+   "title": "Fonksiyonlar",
+   "table": {
+    "h": [
+     "Fonksiyon",
+     "Örnek"
+    ],
+    "r": [
+     [
+      "Tarım",
+      "Söke, Çarşamba"
+     ],
+     [
+      "Sanayi",
+      "Gebze, Manchester"
+     ],
+     [
+      "Ticaret",
+      "Hong Kong"
+     ],
+     [
+      "Yönetim",
+      "Ankara, Washington"
+     ],
+     [
+      "Turizm",
+      "Bodrum, Paris"
+     ],
+     [
+      "Ulaşım",
+      "Rotterdam, Eskişehir"
+     ],
+     [
+      "Askerî",
+      "Gölcük, Polatlı"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Fonksiyonlar sabit kalmaz.",
+   "title": "Değişim",
+   "text": [
+    "Adana tarımdan sanayiye, sonra çok fonksiyonlu bir şehre dönüştü."
+   ],
+   "list": [
+    "Baskın fonksiyon: en öne çıkan faaliyet",
+    "Şehirlerde çeşitlilik kırdan fazla"
+   ],
+   "check": {
+    "q": "Bir şehirde birden çok fonksiyon olabilir.",
+    "answer": true,
+    "why": "Büyük şehirler çok fonksiyonludur."
+   }
+  }
+ ]
+}

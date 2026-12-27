@@ -1,0 +1,601 @@
+{
+ "Yazılı Provası": [
+  {
+   "say": "Maarif modeli “ezberle” değil “yorumla” diyor. Kanıt göster!",
+   "title": "Nasıl sorular gelir?",
+   "table": {
+    "h": [
+     "Soru biçimi",
+     "Ne beklenir?"
+    ],
+    "r": [
+     [
+      "Kaynak metin",
+      "Metinden kanıt + çıkarım"
+     ],
+     [
+      "Karşılaştırma",
+      "Benzerlik ve farklılık ayrı ayrı"
+     ],
+     [
+      "“Neden?” sorusu",
+      "Sebep + sonucu"
+     ],
+     [
+      "Tarihçi görüşü",
+      "Kim, neye dayanıyor, niçin farklı"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Her cevaba küçük bir iskelet kur.",
+   "title": "Cevap kalıbı",
+   "list": [
+    "İddia: sorunun cevabını tek cümleyle söyle.",
+    "Kanıt: metinden ya da dersten örnek ver.",
+    "Sonuç: bunun neye yol açtığını yaz."
+   ],
+   "tip": "İstenen sayıda madde yaz: “iki neden” diyorsa tek neden yarım puandır."
+  }
+ ],
+ "Devlet teşkilatı ve hâkimiyet": [
+  {
+   "say": "Türkler Müslüman olunca devlet geleneğini atmadı, uyarladı!",
+   "title": "Değişen ve devam eden",
+   "table": {
+    "h": [
+     "Önce",
+     "Sonra"
+    ],
+    "r": [
+     [
+      "Kut",
+      "Allah'ın yeryüzündeki gölgesi"
+     ],
+     [
+      "Cihan hâkimiyeti",
+      "Nizam-ı âlem"
+     ],
+     [
+      "Kurultay",
+      "Divan"
+     ],
+     [
+      "İl",
+      "Mülk"
+     ],
+     [
+      "Töre",
+      "Örfi hukuk"
+     ]
+    ]
+   },
+   "tip": "Hanedanın ortak malı anlayışı ve hatunların yönetimdeki yeri devam etti."
+  },
+  {
+   "say": "Semboller “ben hükümdarım” demenin yoluydu.",
+   "title": "Hükümdarlık alametleri",
+   "list": [
+    "Hutbe okutmak ve sikke bastırmak",
+    "Nevbet (davul), çetr (şemsiye), tuğ ve sancak",
+    "Tuğra, tırâz, taht ve taç",
+    "Halifeden menşur (onay) ve hil'at (elbise)"
+   ],
+   "check": {
+    "q": "Halifenin gönderdiği onay belgesi hangisidir?",
+    "choices": [
+     "Menşur",
+     "Çetr",
+     "Nevbet"
+    ],
+    "answer": 0,
+    "why": "Menşur onay belgesidir."
+   }
+  },
+  {
+   "say": "Divanları görevleriyle eşleştir.",
+   "title": "Divanlar",
+   "text": [
+    "Hükümdardan sonra en yetkili kişi vezirdir. Şehzadeleri atabeyler yetiştirir."
+   ],
+   "table": {
+    "h": [
+     "Divan",
+     "Görev"
+    ],
+    "r": [
+     [
+      "İnşa",
+      "Yazışma"
+     ],
+     [
+      "İstifa",
+      "Maliye"
+     ],
+     [
+      "İşraf",
+      "Teftiş"
+     ],
+     [
+      "Arz",
+      "Ordu"
+     ],
+     [
+      "Berid",
+      "Haberleşme"
+     ],
+     [
+      "Mezalim",
+      "Yüksek yargı"
+     ]
+    ]
+   }
+  }
+ ],
+ "Türk-İslam devletlerinde ordu ve hukuk": [
+  {
+   "say": "Ordu geleneği güçlü biçimde devam etti.",
+   "title": "Ordunun yapısı",
+   "list": [
+    "Gulam: savaş esirlerinden yetiştirilen daimî, ücretli asker (yeni).",
+    "İkta askerleri: toprak geliriyle beslenen süvariler.",
+    "Türkmenler, gönüllüler ve bağlı devlet kuvvetleri.",
+    "Turan taktiği ve ok-yay sürdü (devam)."
+   ],
+   "tip": "Karahanlı ordusu büyük oranda Türk; Gazne ordusu çok unsurludur."
+  },
+  {
+   "say": "İkta, ordunun ve ekonominin motoru.",
+   "title": "İkta sistemi",
+   "text": [
+    "Toprağın mülkiyeti devlette kalır; vergi geliri hizmet karşılığı görevliye bırakılır."
+   ],
+   "list": [
+    "Hazineden para çıkmadan asker beslenir.",
+    "Üretim ve güvenlik sürer.",
+    "Soylu sınıfı (feodalite) oluşmaz, merkez güçlenir."
+   ],
+   "check": {
+    "q": "İktada toprağın sahibi ikta sahibidir.",
+    "answer": false,
+    "why": "Mülkiyet devlettedir."
+   }
+  },
+  {
+   "say": "İki hukuk yan yana çalışırdı.",
+   "title": "Şer'i ve örfi hukuk",
+   "text": [
+    "İtirazlar, hükümdarın başkanlık ettiği Divan-ı Mezalim'e giderdi."
+   ],
+   "table": {
+    "h": [
+     "Şer'i hukuk",
+     "Örfi hukuk"
+    ],
+    "r": [
+     [
+      "Kaynağı İslam",
+      "Kaynağı töre"
+     ],
+     [
+      "Kadı bakar",
+      "Emîr-i dad yönetir"
+     ],
+     [
+      "Başı kadıü'l-kudat",
+      "Şer'e aykırı olamaz"
+     ]
+    ]
+   }
+  }
+ ],
+ "Toplum, ekonomi ve toprak sistemi": [
+  {
+   "say": "Selçuklu toplumunu tanıyalım.",
+   "title": "Toplum yapısı",
+   "list": [
+    "Yönetenler ve yönetilenler; temelde aile.",
+    "Yerleşmeye göre şehirliler, köylüler, konargöçerler.",
+    "Kadın sosyal hayatın içinde; Nevruz, cirit, çevgen."
+   ]
+  },
+  {
+   "say": "Toprak türleri sınavda eşleştirme olarak gelir.",
+   "title": "Selçuklu toprak sistemi",
+   "table": {
+    "h": [
+     "Toprak",
+     "Özelliği"
+    ],
+    "r": [
+     [
+      "Has",
+      "Hükümdara ait"
+     ],
+     [
+      "İkta",
+      "Görev karşılığı"
+     ],
+     [
+      "Öşrî",
+      "Müslüman, 1/10 vergi"
+     ],
+     [
+      "Haracî",
+      "Gayrimüslim, haraç"
+     ],
+     [
+      "Vakıf",
+      "Hayır işleri"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Kervansaray sorusuna hazır ol!",
+   "title": "Ticaret ve kervansaray",
+   "list": [
+    "Tüccarın zararı karşılanırdı (sigorta benzeri).",
+    "Vergi kolaylığı, köprü ve konaklama yapıları.",
+    "Venediklilerle ticaret anlaşması (1220), Yabanlu Panayırı.",
+    "Kervansaray: konaklama, güvenlik, ticaret ve kültür alışverişi."
+   ],
+   "check": {
+    "q": "Kervansarayların temel amacı nedir?",
+    "choices": [
+     "Ticareti canlandırmak",
+     "Asker devşirmek",
+     "Vergi muafiyetini kaldırmak"
+    ],
+    "answer": 0,
+    "why": "Güvenli konaklamayla ticaret canlanır."
+   }
+  }
+ ],
+ "Ahilik, yerleşme ve şehirleşme": [
+  {
+   "say": "Ahilik: meslek, ahlak ve dayanışma bir arada.",
+   "title": "Ahilik",
+   "text": [
+    "Fütüvvet teşkilatı örnek alındı; Anadolu'da Ahi Evran öncülüğünde kuruldu."
+   ],
+   "list": [
+    "Esnaf ve zanaatkâra iş ve düzen",
+    "Doğu Romalılarla rekabet, kaliteyi koruma",
+    "Meslek eğitimi ve iş ahlakı"
+   ]
+  },
+  {
+   "say": "Türkler geldikleri yeri imar etti.",
+   "title": "Şehirler",
+   "list": [
+    "Kale ve surlar; yönetim iç kalede.",
+    "Cami çevresinde meydan, çarşı ve pazar.",
+    "Medrese, şifahane, tekke, köprü, kervansaray.",
+    "Konargöçerler otlaklara, esnaf şehirlere yerleştirildi."
+   ],
+   "check": {
+    "q": "Müslümanlar ile gayrimüslimler aynı çarşıyı kullanırdı.",
+    "answer": true,
+    "why": "Mahalleler ayrı, pazar ortaktı."
+   }
+  }
+ ],
+ "Eğitim: medreseler ve Avrupa okulları": [
+  {
+   "say": "Medrese sorusu neredeyse kesin, iyi dinle!",
+   "title": "Nizamiye Medreseleri",
+   "text": [
+    "1066'da Bağdat'ta açıldı; vezir Nizamülmülk'ün adını taşır."
+   ],
+   "list": [
+    "Fatımî-Şii ve Batınî propagandaya karşı Sünniliği savunmak",
+    "Memur, din ve ilim adamı yetiştirmek",
+    "Âlimleri maaşla devletin yanında tutmak",
+    "Yetenekli yoksul öğrencileri topluma kazandırmak"
+   ],
+   "tip": "Dinî ilimlerle akli ilimler (matematik, astronomi, tıp, felsefe) birlikte okutulurdu."
+  },
+  {
+   "say": "Eğitim yalnız medresede değildi.",
+   "title": "Diğer kurumlar",
+   "table": {
+    "h": [
+     "Kurum",
+     "İşlevi"
+    ],
+    "r": [
+     [
+      "Küttap",
+      "İlk eğitim"
+     ],
+     [
+      "Darüşşifa",
+      "Tıp"
+     ],
+     [
+      "Rasathane",
+      "Astronomi"
+     ],
+     [
+      "Kütüphane",
+      "Kitap ve sohbet"
+     ],
+     [
+      "Ahilik",
+      "Meslek eğitimi"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Aynı yüzyıllarda Avrupa'da durum neydi?",
+   "title": "Katedral ve manastır okulları",
+   "list": [
+    "Kilise denetiminde, skolastik ve Latince eğitim",
+    "Trivium (3) + quadrivium (4) = yedi ders",
+    "Haçlı Seferleri sonrası ilgi arttı: Bologna, Paris, Oxford"
+   ],
+   "check": {
+    "q": "Batı'da açılan ilk üniversite hangisidir?",
+    "choices": [
+     "Bologna",
+     "Cambridge",
+     "Padua"
+    ],
+    "answer": 0,
+    "why": "Bologna, 1088."
+   }
+  }
+ ],
+ "Bilim insanları ve eserler": [
+  {
+   "say": "Kişi ve eserini kart gibi ezberle.",
+   "title": "Kim ne yaptı?",
+   "table": {
+    "h": [
+     "Kişi",
+     "Katkısı"
+    ],
+    "r": [
+     [
+      "Kaşgarlı Mahmud",
+      "Divanü Lugati't-Türk"
+     ],
+     [
+      "Yusuf Has Hacib",
+      "Kutadgu Bilig"
+     ],
+     [
+      "Ömer Hayyam",
+      "Celali Takvimi"
+     ],
+     [
+      "Cezeri",
+      "Kitab-ül Hiyel"
+     ],
+     [
+      "İbni Bibi",
+      "Selçuklu tarihi"
+     ],
+     [
+      "Nizamülmülk",
+      "Siyasetname"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Bu çalışmalar insanlığın ortak mirası.",
+   "title": "Katkıları anlat",
+   "list": [
+    "Kaşgarlı: Türkçenin zenginliğini gösterdi, dünya haritası çizdi.",
+    "Hayyam: İsfahan gözlemevi, cebir ve analitik geometri.",
+    "Cezeri: otomatlar, su ve mum saatleri.",
+    "İbn Nefis: küçük kan dolaşımını açıkladı."
+   ]
+  }
+ ],
+ "Tasavvuf ve mutasavvıflar": [
+  {
+   "say": "Sevgi ve hoşgörü Anadolu'yu birleştirdi.",
+   "title": "Beş isim",
+   "table": {
+    "h": [
+     "Kim?",
+     "Aklında kalsın"
+    ],
+    "r": [
+     [
+      "Ahmed Yesevi",
+      "Divan-ı Hikmet"
+     ],
+     [
+      "Mevlana",
+      "Mesnevi"
+     ],
+     [
+      "Hacı Bektaş Veli",
+      "Makâlât"
+     ],
+     [
+      "Yunus Emre",
+      "Sade Türkçe"
+     ],
+     [
+      "İbnülarabi",
+      "Fusûsu'l-Hikem"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Etkisini de yazabilmelisin.",
+   "title": "Toplumsal etkisi",
+   "list": [
+    "İslam'ı halkın anlayacağı dille yaydılar.",
+    "Din, dil, ırk ayrımı gözetmediler.",
+    "Moğol istilası ve Haçlı Seferleri döneminde manevi güç verdiler."
+   ],
+   "check": {
+    "q": "Yunus Emre şiirlerini sade Türkçeyle söylemiştir.",
+    "answer": true,
+    "why": "Türkçenin kökleşmesine katkı yaptı."
+   }
+  }
+ ],
+ "Sanat ve mimari": [
+  {
+   "say": "Taşa işlenen bir medeniyet.",
+   "title": "Türk-İslam sanatı",
+   "list": [
+    "Temeli Karahanlılar döneminde atıldı.",
+    "Cami, medrese, kervansaray, kümbet, şifahane",
+    "Taş işçiliği, çini, ahşap, halı, minyatür",
+    "Örnek: Divriği Ulu Cami ve Darüşşifası"
+   ]
+  },
+  {
+   "say": "Avrupa ile karşılaştıralım.",
+   "title": "İki dünya",
+   "table": {
+    "h": [
+     "Türk-İslam",
+     "Avrupa"
+    ],
+    "r": [
+     [
+      "Cami ve medrese",
+      "Katedral ve manastır"
+     ],
+     [
+      "Çini ve hat",
+      "Vitray ve fresk"
+     ],
+     [
+      "Bitki ve geometri süsü",
+      "Heykel ve dinî tasvir"
+     ],
+     [
+      "Kümbet",
+      "Gotik sivri kemer"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Hangisi Gotik mimari örneğidir?",
+    "choices": [
+     "Notre Dame Katedrali",
+     "Divriği Ulu Cami",
+     "Sultanhanı"
+    ],
+    "answer": 0,
+    "why": "Notre Dame, Paris."
+   }
+  }
+ ],
+ "Osmanlı'nın kuruluşuna dair görüşler": [
+  {
+   "say": "Önce şu soruyu cevaplayalım: neden bu kadar farklı görüş var?",
+   "title": "Görüş ayrılığının nedeni",
+   "list": [
+    "Kuruluş dönemine ait kaynak çok az.",
+    "İlk kronikler yaklaşık yüz yıl sonra yazıldı.",
+    "Menkıbeler bazen gerçek sanıldı."
+   ]
+  },
+  {
+   "say": "Dört isim, dört anahtar.",
+   "title": "Tarihçiler",
+   "table": {
+    "h": [
+     "Tarihçi",
+     "Görüşü"
+    ],
+    "r": [
+     [
+      "Gibbons",
+      "Yeni bir ırk doğdu"
+     ],
+     [
+      "Köprülü",
+      "Selçuklu ve beyliklerin Türk devamlılığı"
+     ],
+     [
+      "Wittek",
+      "Gaza geleneği"
+     ],
+     [
+      "İnalcık",
+      "Türkmen göçü, gaza, ticaret; 1302"
+     ]
+    ]
+   },
+   "check": {
+    "q": "Ahmedî'nin İskendername'sini dayanak gösteren kimdir?",
+    "choices": [
+     "Wittek",
+     "Gibbons",
+     "İnalcık"
+    ],
+    "answer": 0,
+    "why": "Wittek'in gaza tezi."
+   }
+  },
+  {
+   "say": "Tarihler de tartışmalı.",
+   "title": "1299 mu, 1302 mi?",
+   "text": [
+    "1299: Osman Bey'in Karacahisar'da adına hutbe okutması; ders kitaplarında yaygın tarih.",
+    "1302: Halil İnalcık'a göre Bapheus (Koyunhisar) Savaşı."
+   ]
+  }
+ ],
+ "Osmanlı ordusu ve toprak sistemi": [
+  {
+   "say": "Bu konu genel tekrarda “çıkacak” denen başlıklardan.",
+   "title": "Ordu",
+   "table": {
+    "h": [
+     "Kapıkulu (merkez)",
+     "Eyalet"
+    ],
+    "r": [
+     [
+      "Yeniçeri, acemi, cebeci",
+      "Tımarlı sipahi"
+     ],
+     [
+      "Topçu, top arabacı, lağımcı",
+      "Azap, akıncı, deli"
+     ],
+     [
+      "Sipah, silahtar, ulufeci, garip",
+      "Yaya-müsellem, bağlı kuvvetler"
+     ]
+    ]
+   },
+   "tip": "Bu konu video tekrarından alındı; sınav kapsamını öğretmeninden doğrula."
+  },
+  {
+   "say": "Has, zeamet, tımar.",
+   "title": "Dirlik topraklar",
+   "list": [
+    "Has: hanedan ve üst yöneticiler",
+    "Zeamet: orta dereceli görevliler",
+    "Tımar: sipahiler; karşılığında atlı asker yetiştirilir"
+   ],
+   "check": {
+    "q": "Tımar sisteminin bir yararı hangisidir?",
+    "choices": [
+     "Hazineden para çıkmadan ordu beslenir",
+     "Toprak soyluları güçlenir",
+     "Vergi toplanmaz"
+    ],
+    "answer": 0,
+    "why": "Sipahi gelirini topraktan alır."
+   }
+  }
+ ]
+}

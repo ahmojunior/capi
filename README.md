@@ -10,7 +10,7 @@
 
 ## <div align="center">About the Project</div>
 
-**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, and English with short, interactive quizzes, and for preparing for the TÜBİTAK Science Olympiad in computer science. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
+**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, English, history, and geography with short, interactive quizzes, and for preparing for the TÜBİTAK Science Olympiad in computer science. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
 
 ## <div align="center">Features</div>
 
@@ -51,6 +51,12 @@ The English course follows the 10th grade MEB coursebook: *Revision 1* (people, 
 - **Reading, listening, and writing:** short texts with True / False / Not Mentioned questions, listening questions with times and numbers read aloud in British English, sentence building from Turkish, and open-ended writing tasks (a profile, a dream school, smart houses) with a scoring checklist.
 
 All texts are written for the app; they practise the coursebook's vocabulary and structures without copying its reading or listening texts. English words in questions have word hints from `docs/glossary-ing.json`.
+
+### History and Geography (Second Exam)
+**Tarih** and **Coğrafya** have content for the second written exam only, so tapping them opens their topics right away. Both are built from the 10th grade textbook pages and exam review videos, and each starts with a *Yazılı Provası* topic of source-based, open-ended questions with a scoring checklist.
+
+- **Tarih:** state organisation, army and law in the Turkish-Islamic states, society, economy and land, Ahi organisation and towns, education, scholars, Sufism, art and architecture, views on the founding of the Ottoman state, and the Ottoman army and land system.
+- **Coğrafya:** Earth's structure and plate tectonics, mountains and geological time, volcanism and rocks, faults and Turkey's landforms, weathering, rivers, karst, coasts, glaciers, wind and living things, landforms and human activity, and settlements (origins, types and functions). Some questions come with drawn figures such as fault blocks, valley profiles and intrusions.
 
 ### Computer Olympiad Practice
 The **Bilgisayar Olimpiyatı** subject prepares students for the first-stage exam of the TÜBİTAK Science Olympiads in computer science (50 multiple-choice questions in 150 minutes, where four wrong answers cancel one right answer). It is not split into written exams: tapping the subject opens its topics right away. Topics follow the official syllabus:
@@ -118,7 +124,7 @@ See your accuracy for each topic. Progress is saved in your browser, so it stays
 
 ## <div align="center">Question Banks</div>
 
-Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam only chemistry and math have content so far; the other subjects' files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam, chemistry, math, history, and geography have content; the other language and biology files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. History and geography have no first exam yet. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
 
 First exam (*1. Dönem 1. Yazılı*):
 
@@ -133,12 +139,14 @@ Second exam (*1. Dönem 2. Yazılı*):
 
 - **Chemistry:** 241 questions across 12 topics
 - **Math:** 339 questions across 16 topics
+- **History:** 136 questions across 11 topics
+- **Geography:** 149 questions across 13 topics
 
 Computer Olympiad (*TÜBİTAK Bilim Olimpiyatları · 1. Aşama*), in `docs/olimpiyat/`:
 
 - **Computer Olympiad:** 230 questions across 17 topics
 
-Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json`; the Computer Olympiad bank is `docs/olimpiyat/questions-bil.json`. A subject's `exams` list in `index.html` names the sections it has; subjects without one use the two written exams. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
+Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json` (the second exam also has `questions-tar.json` and `questions-cog.json`); the Computer Olympiad bank is `docs/olimpiyat/questions-bil.json`. A subject's `exams` list in `index.html` names the sections it has; subjects without one use the two written exams. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
 
 | Type | Answer data |
 | --- | --- |
@@ -158,7 +166,7 @@ Each entry in `steps` has a prompt `q`, its points `p`, and one of these:
 
 Any question can also carry an optional `fig` (a figure as a list of drawing commands), `table` (`h` for the header row and `r` for the rows), or `code` (a C program shown in a code block; `"mono": true` shows the choices in a monospaced font), a `gold` flag (`true` for golden exam questions), a `meb` flag (`true` shows the *MEB bu tarzı sever* tag), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
 
-Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, and `lessons-ing.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
+Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, `lessons-ing.json`, and for the second exam `lessons-tar.json` and `lessons-cog.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
 
 `pages` explains one figure step by step: a list of `{fig, t, m}` where `fig` is the drawing, `t` is the caption and `m` (optional) is a list of math lines. Pages are stacked in the same spot, so the figure stays still while a different part lights up; the reader moves with Devam, the arrows, the dots or a swipe. In `t` and `m`, `{r:…}`, `{b:…}`, `{o:…}` and `{g:…}` color a word red, blue, orange or green to match the highlighted part, and `[[a||b]]` draws a stacked fraction. Figures use the same letters for thick lines (`hr`), shaded areas (`qr`), solid dots (`sr`) and labels (`tr`).
 
@@ -218,16 +226,20 @@ docs/
 └── yazili-2/
     ├── lessons-alm.json
     ├── lessons-bio.json
+    ├── lessons-cog.json
     ├── lessons-edb.json
     ├── lessons-ing.json
     ├── lessons-kim.json
     ├── lessons-mat.json
+    ├── lessons-tar.json
     ├── questions-alm.json
     ├── questions-bio.json
+    ├── questions-cog.json
     ├── questions-edb.json
     ├── questions-ing.json
     ├── questions-kim.json
-    └── questions-mat.json
+    ├── questions-mat.json
+    └── questions-tar.json
 ```
 
 <div align="center">
