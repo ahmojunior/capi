@@ -28,6 +28,8 @@
     --edb: #C3A6FF;
     --ing: #FF9F5A;
     --bil: #3FE0C5;
+    --tar: #E0B07A;
+    --cog: #8EA8FF;
     --fgb: #1273C4;
     --fgo: #C2590A;
     --fgg: #157F47;
@@ -67,6 +69,8 @@
   [data-subject="edb"] { --hl: var(--edb); }
   [data-subject="ing"] { --hl: var(--ing); }
   [data-subject="bil"] { --hl: var(--bil); }
+  [data-subject="tar"] { --hl: var(--tar); }
+  [data-subject="cog"] { --hl: var(--cog); }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -914,6 +918,11 @@ const SUBJECTS = [
   { key: "ing", name: "İngilizce", file: "questions-ing.json", lessons: "lessons-ing.json", lang: "en-GB", glossary: "glossary-ing.json", locale: "en",
     listenHint: "“forty-two” → 42, “seven thirty” → 7:30",
     goldNote: "kitaptaki kelime listesi", goldTag: "★ Kelime listesi" },
+  // tarih ve coğrafyanın şimdilik yalnız 2. yazılısı var
+  { key: "tar", name: "Tarih", file: "questions-tar.json", lessons: "lessons-tar.json", locale: "tr", exams: [2],
+    goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
+  { key: "cog", name: "Coğrafya", file: "questions-cog.json", lessons: "lessons-cog.json", locale: "tr", exams: [2],
+    goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
   // olimpiyat dersi yazılılara bölünmez: tek bölümü (exams) olimpiyat/ klasöründedir
   { key: "bil", name: "Bilgisayar Olimpiyatı", file: "questions-bil.json", lessons: "lessons-bil.json", explain: "explain-bil.json", exams: [3], net: true,
     goldNote: "sınav tipi sorular", goldTag: "★ Sınav provası" }
