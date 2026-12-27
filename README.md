@@ -21,13 +21,15 @@ Start a mixed round or choose a specific topic. Each round contains up to 10 que
 Practice with multiple-choice, fill-in-the-blank, true/false, matching, ordering, and open-ended written questions. Many math questions come with a geometric figure, chart, or data table. Every answer includes feedback and an explanation.
 
 ### German Practice
-The German course follows the *Essen und Trinken* unit: food vocabulary and articles, plurals, meals, likes and dislikes, shopping, prices, and recipes. Besides the usual question types it adds two Duolingo-style exercises:
+For the first exam the German course follows the *Essen und Trinken* unit: food vocabulary and articles, plurals, meals, likes and dislikes, shopping, prices, and recipes. For the second exam it follows the *Besondere Tage* unit: seasons, months, ordinal numbers and dates, *im / am / um / von … bis*, birthdays and parties, invitations and replies, holidays, congratulations, the modal verb *wollen*, and the school festival. All sentences and texts of the second exam are written for the app; they practise the coursebook's vocabulary and structures without copying its texts, exercises, or pictures. Besides the usual question types it adds two Duolingo-style exercises:
 
 - **Sentence building:** tap word blocks to build a sentence. The bank includes distractor blocks, a used block leaves an empty space behind, and other correct word orders are accepted too.
 - **Listening:** a German text is read aloud (normal or slow) without showing it, and the student types the amounts they hear as digits, for example *zweihundert* → 200. Each box is checked separately, and the text appears after answering. Without speech support the text is shown instead.
 - **Tile matching:** match pictures or words in a two-column grid. Correct pairs turn green right away, wrong pairs flash red and shake so the student can try again, and the question counts as correct once every pair is found.
 
-The German course also has a **★ Altın Sorular** (golden questions) topic with the questions the teacher announced for the exam: a recipe with its ingredients and key verbs, *Was kostet / Was kosten*, *gerne / nicht gerne*, and breakfast and favorite food. It sits at the top of the topic list with its own lesson, and its questions carry an *Altın soru* badge in mixed rounds too.
+The second exam is full of **illustrations**: Mikey acts out the verbs (*einladen*, *backen*, *den Tisch decken*, *Schi fahren* …), and seasons, food, holidays, calendar pages, and clocks have their own drawings. They appear in lessons, on flip cards, in questions, as picture choices, and in tile matching. They are drawn for the app as SVG in `docs/pics.js`, so they stay sharp on every screen and work in dark mode.
+
+The first German exam also has a **★ Altın Sorular** (golden questions) topic with the questions the teacher announced for the exam: a recipe with its ingredients and key verbs, *Was kostet / Was kosten*, *gerne / nicht gerne*, and breakfast and favorite food. It sits at the top of the topic list with its own lesson, and its questions carry an *Altın soru* badge in mixed rounds too. The second exam has a *Yazılı Provası* topic there instead, with exam-style fill-in, reading, and writing questions.
 
 German words in questions have **word hints**: words found in the German glossary are underlined with a dotted line, and tapping one opens a small pop-up with its meaning (nouns with their article) and a button to hear it. To avoid giving answers away, hints are hidden in questions that ask for a meaning and for words whose meaning appears in the question or its choices. The glossary lives in `docs/glossary-alm.json` and maps lowercase words or two-word phrases to their meaning, written as `der Apfel · elma` for nouns; a question can turn hints off with `"nohint": true`.
 
@@ -103,7 +105,7 @@ Not sure about an answer? Leave the question blank with **Boş bırak**. The cor
 Every topic has a short, step-by-step lesson narrated by Mikey. Open it with the **Konu anlatımı** button next to a topic. The exam rehearsal topics (*Yazılı Provası* and *Sınav Provası*) do not show the button; their lessons stay in the lesson files, and removing a name from `LESSON_HIDDEN` in `index.html` brings the button back. Lessons borrow tricks from popular language apps to stay short and interactive:
 
 - **Bite-sized steps:** each step opens one piece at a time; **Devam** reveals the next paragraph, formula, short list, or figure before moving on.
-- **Flip cards:** two-column vocabulary tables become cards you tap to flip. German words can be played aloud.
+- **Flip cards:** two-column vocabulary tables become cards you tap to flip, with a picture on the front where there is one. German words can be played aloud.
 - **Guess, then reveal:** in larger tables such as verb conjugations, only the first column is shown; tap a cell to check your guess, or use **Hepsini göster**.
 - **Quick checks:** short questions appear inside the lesson with instant feedback and XP. They come from the step's `check` field or are generated from its vocabulary table, and **Devam** waits until you answer.
 - **Final check and celebration:** each lesson ends with two questions from the topic's question bank and a summary of XP and accuracy. Finished lessons are marked with a check on the topic list, and the last screen leads straight into a practice round.
@@ -124,7 +126,7 @@ See your accuracy for each topic. Progress is saved in your browser, so it stays
 
 ## <div align="center">Question Banks</div>
 
-Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam, chemistry, math, history, and geography have content; the other language and biology files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. History and geography have no first exam yet. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam, chemistry, math, German, history, and geography have content; the biology, literature, and English files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. History and geography have no first exam yet. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
 
 First exam (*1. Dönem 1. Yazılı*):
 
@@ -139,6 +141,7 @@ Second exam (*1. Dönem 2. Yazılı*):
 
 - **Chemistry:** 241 questions across 12 topics
 - **Math:** 339 questions across 16 topics
+- **German:** 228 questions across 11 topics
 - **History:** 136 questions across 11 topics
 - **Geography:** 149 questions across 13 topics
 
@@ -166,7 +169,9 @@ Each entry in `steps` has a prompt `q`, its points `p`, and one of these:
 
 Any question can also carry an optional `fig` (a figure as a list of drawing commands), `table` (`h` for the header row and `r` for the rows), or `code` (a C program shown in a code block; `"mono": true` shows the choices in a monospaced font), a `gold` flag (`true` for golden exam questions), a `meb` flag (`true` shows the *MEB bu tarzı sever* tag), plus a `src` sentence shown in a card and a `tts` text that can be played aloud in the subject's language. In `build` questions, words other than nouns are stored in lowercase (in English, everything except `I` and proper nouns); the app capitalizes the first word of the sentence, and answers are compared without regard to case or punctuation. Figure coordinates are precomputed from the actual measurements given in each question.
 
-Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, `lessons-ing.json`, and for the second exam `lessons-tar.json` and `lessons-cog.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `table`, a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
+Illustrations live in `docs/pics.js` and are used by name. A question's `pic` (such as `"pic": "backen"`) shows one under the question. In `mc` and `fill` choices and in `tiles` pairs, a text that starts with `pic:` (such as `"pic:sommer"`) is replaced by the picture. Besides the named scenes, `monat-3` draws a calendar page for a month, `datum-17-6` one for a date, and `uhr-14-00` a clock. A question or lesson step that names a picture that does not exist is skipped and listed as a loading error.
+
+Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, `lessons-ing.json`, and for the second exam `lessons-tar.json` and `lessons-cog.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `pic` (one picture name, or a list of `[name, caption]` pairs shown side by side), `table` (a two-column one can also carry `p`, one picture name per row), a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
 
 `pages` explains one figure step by step: a list of `{fig, t, m}` where `fig` is the drawing, `t` is the caption and `m` (optional) is a list of math lines. Pages are stacked in the same spot, so the figure stays still while a different part lights up; the reader moves with Devam, the arrows, the dots or a swipe. In `t` and `m`, `{r:…}`, `{b:…}`, `{o:…}` and `{g:…}` color a word red, blue, orange or green to match the highlighted part, and `[[a||b]]` draws a stacked fraction. Figures use the same letters for thick lines (`hr`), shaded areas (`qr`), solid dots (`sr`) and labels (`tr`).
 
@@ -210,6 +215,7 @@ docs/
 │   ├── explain-bil.json
 │   ├── lessons-bil.json
 │   └── questions-bil.json
+├── pics.js
 ├── yazili-1/
 │   ├── lessons-alm.json
 │   ├── lessons-bio.json
