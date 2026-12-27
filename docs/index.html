@@ -396,7 +396,7 @@
   .transcript .speak { flex: none; }
 
   /* ---- kutu eşleştirme ---- */
-  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 4px; }
   .tcol { display: flex; flex-direction: column; gap: 12px; }
   .tile {
     min-height: 66px; padding: 10px 8px; cursor: pointer;
@@ -407,6 +407,15 @@
     transition: background-color .15s ease, transform .1s ease;
   }
   .tile.big { font-size: 38px; line-height: 1; }
+  .tile.haspic { display: block; padding: 0; overflow: hidden; }
+  .tile.haspic .pic { border: 0; border-radius: 9px; }
+  .tile.haspic.sel { box-shadow: 0 0 0 4px var(--hl), 0 2px 0 4px var(--ink); }
+  .tile.haspic.done .pic { opacity: .6; }
+  .tile.haspic.err .pic { opacity: .5; }
+  /* resimli eşleştirmede kelimeler resimlerin boyunu izler, iki sütun aynı hizada biter */
+  .tiles.haspics .tcol { justify-content: space-between; }
+  .tiles.haspics .tcol .tile { flex: 1 1 auto; }
+  .tiles.haspics .tcol .tile.haspic { flex: none; }
   .tile.sel { background: var(--hl); color: #11161E; transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
   .tile.done { border-color: var(--green); background: var(--green-wash); color: var(--green); box-shadow: 0 2px 0 var(--green); cursor: default; }
   .tile.done.big { opacity: .75; }
@@ -514,6 +523,25 @@
   .fig .msd { font-size: 13px; font-weight: 600; fill: var(--ink-soft); fill-opacity: .7; }
   .fig .ed { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
 
+  /* ---- resimler (pics.js): soruda, derste, kelime kartında ve şıkta ---- */
+  .pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 2px solid var(--ink); border-radius: 12px; }
+  .picbox { max-width: 340px; margin: 12px auto 6px; }
+  .picrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 8px; }
+  .picrow figure, .picone figure { margin: 0; }
+  .picrow figcaption, .picone figcaption { font-size: 14.5px; font-weight: 600; line-height: 1.25; text-align: center; margin-top: 5px; }
+  /* resimli şıklar iki sütun dizilir; harf resmin köşesinde durur */
+  .picchoices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 6px; }
+  .picchoices button.choice { display: block; position: relative; padding: 0; margin: 0; border-width: 3px; border-radius: 12px; overflow: hidden; }
+  .picchoices .choice .label { display: block; }
+  .picchoices .choice .pic { border: 0; border-radius: 0; }
+  .picchoices .choice .key { position: absolute; left: 7px; top: 7px; z-index: 1; background: #FCFCF7; color: #1A2434; border-color: #1A2434; }
+  .picchoices .choice.sel .key { background: var(--hl); }
+  .picchoices .choice.sel { box-shadow: 0 0 0 3px var(--hl); }
+  .picchoices .choice.ok .key { background: #1E9E5A; border-color: #1E9E5A; color: #fff; }
+  .picchoices .choice.bad .key { background: #E8344E; border-color: #E8344E; color: #fff; }
+  .picchoices .choice.bad .pic { opacity: .55; }
+  .lcheck .picbox { max-width: 260px; }
+
   /* C kodu: girinti korunur, uzun satırlar yatay kayar */
   .code {
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
@@ -529,6 +557,7 @@
   .code .cm { color: var(--ink-soft); font-style: italic; }
   .code .pp { color: var(--ink-soft); font-weight: 600; }
   .miss .code { font-size: 12px; margin: 6px 0; }
+  .miss .picbox { max-width: 190px; margin: 6px 0; }
   .lcheck .code { font-size: 12.5px; }
   .choice .label.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14.5px; white-space: pre-wrap; }
   .tablewrap { overflow-x: auto; margin: 12px 0 4px; }
@@ -685,6 +714,15 @@
   .fcinfo.done { color: var(--green); font-weight: 600; }
   @media (prefers-reduced-motion: reduce) {
     .fcinner { transition: none; }
+  }
+  /* resimli kelime kartı: ön yüzde resim ve Almancası, arkada Türkçesi. Resimli ve uzun yazılı kartta boyu ön yüz belirler */
+  .fc.haspic .fcface.front, .fc.long .fcface.front { position: relative; inset: auto; height: 100%; min-height: 74px; }
+  .fc.haspic .fcface.front { flex-direction: column; justify-content: flex-start; padding: 0 0 6px; gap: 6px; }
+  .fc.haspic .pic { border: 0; border-bottom: 2px solid var(--ink); border-radius: 10px 10px 0 0; }
+  .fc.haspic .fcline { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; min-height: 38px; }
+  @media (max-width: 374px) {
+    .fc.haspic .fcline { font-size: 13.5px; }
+    .fc.haspic .fcline .speak { width: 30px; height: 30px; }
   }
 
   /* dokununca açılan tablo */
@@ -903,6 +941,7 @@
 <main id="app"></main>
 <footer id="foot" hidden><div class="shell" id="footinner"></div></footer>
 
+<script src="pics.js"></script>
 <script>
 "use strict";
 
@@ -912,7 +951,8 @@ const SUBJECTS = [
     goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
   { key: "mat", name: "Matematik", file: "questions-mat.json", lessons: "lessons-mat.json",
     goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
-  { key: "alm", name: "Almanca",   file: "questions-alm.json", lessons: "lessons-alm.json", lang: "de-DE", glossary: "glossary-alm.json" },
+  { key: "alm", name: "Almanca",   file: "questions-alm.json", lessons: "lessons-alm.json", lang: "de-DE", glossary: "glossary-alm.json",
+    goldIn: { 2: { note: "yazılı tipi sorular", tag: "★ Yazılı provası" } } },
   { key: "edb", name: "Edebiyat",  file: "questions-edb.json", lessons: "lessons-edb.json", glossary: "glossary-edb.json", locale: "tr",
     goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
   { key: "ing", name: "İngilizce", file: "questions-ing.json", lessons: "lessons-ing.json", lang: "en-GB", glossary: "glossary-ing.json", locale: "en",
@@ -943,6 +983,10 @@ function subjectExams(s) {
 function subjectLocale(key) {
   const s = SUBJECTS.find(x => x.key === key);
   return (s && s.locale) || "de";
+}
+// altın konunun etiketi: ders genelinde goldNote/goldTag, yazılıya göre değişiyorsa goldIn
+function goldOf(s) {
+  return (s.goldIn && s.goldIn[exam]) || { note: s.goldNote || "sınavda çıkacak", tag: s.goldTag || "★ Altın soru" };
 }
 const ROUND_SIZE = 10;
 // konu anlatımı düğmesi gösterilmeyen konular; anlatımları lessons-*.json dosyalarında durur
@@ -1053,6 +1097,9 @@ function validate(q, i, key) {
     return bad("bilinmeyen type: " + q.type);
   }
   if (q.fig && !validFig(q.fig)) return bad("fig biçimi bozuk");
+  if (q.pic != null && !hasPic(q.pic)) return bad("resim yok: " + q.pic);
+  const lost = (q.choices || []).concat((q.pairs || []).flat()).find(t => picOf(t) && !hasPic(picOf(t)));
+  if (lost) return bad("resim yok: " + lost);
   if (q.table && !validTable(q.table)) return bad("table biçimi bozuk");
   if (q.code != null && (typeof q.code !== "string" || !q.code)) return bad("code metin değil");
   return true;
@@ -1065,6 +1112,15 @@ function validStep(st) {
   return typeof st.f === "string" && blanksOf(st.f).length > 0;
 }
 function blanksOf(text) { return [...String(text).matchAll(/\{([^}]+)\}/g)].map(m => m[1]); }
+// resimler pics.js'te çizilir. "pic" alanı ya da "pic:ad" biçimindeki şık ve kutular resmi adıyla çağırır
+function hasPic(id) { return typeof id === "string" && !!window.PICS && PICS.has(id); }
+function picOf(t) { return typeof t === "string" && t.startsWith("pic:") ? t.slice(4) : null; }
+// ders adımındaki resimler: tek ad, [ad, altyazı] ya da bunların listesi
+function picList(p) {
+  if (p == null) return [];
+  const one = Array.isArray(p) && p.length === 2 && hasPic(p[0]) && !hasPic(p[1]);
+  return (Array.isArray(p) && !one ? p : [p]).map(x => Array.isArray(x) ? { id: x[0], t: x[1] } : { id: x });
+}
 function validFig(f) {
   return f && typeof f === "object" && f.w > 0 && f.h > 0 && Array.isArray(f.e);
 }
@@ -1090,6 +1146,15 @@ function validExplain(x) {
 }
 function validEli5(x) {
   return x && typeof x === "object" && validBlocks(x.text) && (x.steps == null || validBlocks(x.steps)) && validQa(x.qa) && validBase(x.base);
+}
+
+// derste adı geçen resimlerin hepsi çizilmiş olmalı
+function lessonPics(st, where) {
+  const ids = picList(st.pic).map(p => p.id).concat((st.table && st.table.p) || [], [].concat(st.check || []).flatMap(c => c && c.pic ? [c.pic] : []),
+    [].concat(st.check || []).flatMap(c => ((c && c.choices) || []).map(picOf).filter(Boolean)));
+  const lost = ids.filter(id => id && !hasPic(id));
+  if (lost.length) loadErrors.push(where + ": resim yok: " + lost.join(", "));
+  return !lost.length;
 }
 
 async function loadBanks() {
@@ -1156,7 +1221,7 @@ async function loadSubject(s, ex) {
       lessons[s.key] = {};
       for (const unit in data) {
         const steps = (data[unit] || []).filter(st => st && st.title && st.say &&
-          (!st.fig || validFig(st.fig)) && (!st.pages || validPages(st.pages)) && (!st.table || validTable(st.table)) && (st.code == null || typeof st.code === "string"));
+          (!st.fig || validFig(st.fig)) && (!st.pages || validPages(st.pages)) && (!st.table || validTable(st.table)) && lessonPics(st, s.key + tag + " ders " + unit) && (st.code == null || typeof st.code === "string"));
         steps.forEach(st => {
           if (st.check != null) {
             const ok = [].concat(st.check).filter(validCheck);
@@ -1431,7 +1496,15 @@ function renderTable(t) {
   const rows = t.r.map(r => el("tr", {}, r.map(c => el("td", { text: c }))));
   return el("div", { class: "tablewrap" }, [el("table", { class: "dtable" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]);
 }
+function picNode(id) { return svgFrom(PICS.svg(id)); }
+function picBox(id) { return el("div", { class: "picbox" }, [picNode(id)]); }
+function picRow(list) {
+  if (list.length === 1 && !list[0].t) return picBox(list[0].id);
+  return el("div", { class: list.length === 1 ? "picbox picone" : "picrow" }, list.map(p =>
+    el("figure", {}, [picNode(p.id)].concat(p.t ? [el("figcaption", { text: p.t })] : []))));
+}
 function appendMedia(parent, item) {
+  if (item.pic) parent.appendChild(picBox(item.pic));
   if (item.code) parent.appendChild(codeBlock(item.code));
   if (item.fig) parent.appendChild(renderFig(item.fig));
   if (item.table) parent.appendChild(renderTable(item.table));
@@ -1882,7 +1955,7 @@ function renderSubject(key) {
         el("span", { class: "pct", text: p == null ? "yeni" : "%" + p })
       ]),
       el("div", { class: "mini" }, [el("i", { style: "width:" + (p == null ? 0 : p) + "%" })]),
-      el("div", { class: "cnt", text: u.n + " soru" + (u.gold ? " · " + (subj.goldNote || "sınavda çıkacak") : "") })
+      el("div", { class: "cnt", text: u.n + " soru" + (u.gold ? " · " + goldOf(subj).note : "") })
     ]);
     const kids = [main];
     if (lessons[key] && lessons[key][u.name] && !LESSON_HIDDEN.has(u.name)) {
@@ -1911,6 +1984,8 @@ function lessonDone(key, unit) { return !!(store.les && store.les[lessonKey(key,
 function lessonBeats(key, st, si) {
   const beats = [];
   if (st.poem) beats.push({ k: "poem", t: st.poem });
+  const pics = picList(st.pic);
+  for (let i = 0; i < pics.length; i += 4) beats.push({ k: "pics", items: pics.slice(i, i + 4) });
   // önce günlük hayattan basit anlatım, sonra dersin kendisi, kontrolden önce çözülmüş örnek
   const e5 = st.eli5;
   if (e5) beats.push({ k: "eli5" });
@@ -1965,7 +2040,7 @@ function validCheck(c) {
 function finalChecks(key, unit) {
   const pool = (banks[key] || []).filter(q => q.unit === unit && (q.type === "mc" || q.type === "fill" || q.type === "tf"));
   return shuffle(pool).slice(0, 2).map(q => ({
-    id: q.id, q: q.q, src: q.src, table: q.table, fig: q.fig, code: q.code, mono: q.mono,
+    id: q.id, q: q.q, src: q.src, table: q.table, fig: q.fig, pic: q.pic, code: q.code, mono: q.mono,
     choices: q.type === "tf" ? null : q.choices, answer: q.answer, why: q.why
   }));
 }
@@ -2024,6 +2099,7 @@ function renderLesson(key, unit, i) {
   function beatNode(b) {
     if (b.k === "text") return el("p", { text: b.t });
     if (b.k === "poem") return el("p", { class: "poem", text: b.t });
+    if (b.k === "pics") return picRow(b.items);
     if (b.k === "code") return codeBlock(st.code);
     if (b.k === "eli5") return el("div", { class: "xbox" }, [el("h3", { text: "Basitçe" })]
       .concat(st.eli5.text.map(t => typeof t === "string" ? el("p", {}, rich(t)) : explainTable(t)), conceptCards(key, st.eli5.base)));
@@ -2088,12 +2164,15 @@ function flipCards(t, lang, mate) {
       : "Kartlara dokun ve çevir · " + flipped + "/" + t.r.length;
     info.classList.toggle("done", flipped === t.r.length);
   };
-  t.r.forEach(r => {
-    const front = el("div", { class: "fcface front" }, [el("span", { class: "fctext", text: r[0] })]);
+  t.r.forEach((r, ri) => {
+    // p: satırların resimleri (isteğe bağlı); resimli kartta kelime resmin altında durur
+    const pic = t.p && t.p[ri];
+    const word = el("div", { class: pic ? "fcline" : "fcface front" }, [el("span", { class: "fctext", text: r[0] })]);
+    const front = pic ? el("div", { class: "fcface front" }, [picNode(pic), word]) : word;
     const sp = lang ? speakButton(r[0], lang) : null;
-    if (sp) front.appendChild(sp);
+    if (sp) word.appendChild(sp);
     const backFace = el("div", { class: "fcface back" }, [el("span", { class: "fctext", text: r[1] })]);
-    const c = el("div", { class: "fc", role: "button", tabindex: "0", "aria-label": r[0] + " kartını çevir" }, [
+    const c = el("div", { class: "fc" + (pic ? " haspic" : r[0].length > 26 ? " long" : ""), role: "button", tabindex: "0", "aria-label": r[0] + " kartını çevir" }, [
       el("div", { class: "fcinner" }, [front, backFace])
     ]);
     let seen = false;
@@ -2152,20 +2231,23 @@ function lessonCheck(c, mate, practiceOnly, onDone) {
   const box = el("div", { class: "lcheck" }, [el("div", { class: "lchead" }, ["⚡ Hızlı kontrol"])]);
   box.appendChild(el("div", { class: "lcq", text: c.q }));
   if (c.src) box.appendChild(el("div", { class: "lcsrc", text: c.src }));
-  if (c.code || c.fig || c.table) appendMedia(box, c);
+  if (c.code || c.fig || c.pic || c.table) appendMedia(box, c);
   const opts = c.choices
     ? shuffle(c.choices.map((t, idx) => ({ t, v: idx })))
     : [{ t: "Doğru", v: true }, { t: "Yanlış", v: false }];
   const btns = [];
   let answered = false;
+  const pics = c.choices && picOf(c.choices[0]);
+  const list = pics ? el("div", { class: "picchoices" }, []) : box;
+  if (pics) box.appendChild(list);
   opts.forEach((o, pos) => {
     const b = el("button", { class: "choice", onclick: () => pick(o, b) }, [
       el("span", { class: "key", text: c.choices ? KEYS[pos] : (o.v ? "D" : "Y") }),
-      el("span", { class: "label" + (c.mono && c.choices ? " mono" : ""), text: o.t })
+      choiceLabel(o.t, c.mono && c.choices)
     ]);
     b.dataset.v = String(o.v);
     btns.push(b);
-    box.appendChild(b);
+    list.appendChild(b);
   });
   const fb = el("div", { class: "lcfb" }, []);
   box.appendChild(fb);
@@ -2330,7 +2412,7 @@ function renderQuestion() {
   const subj = SUBJECTS.find(s => s.key === state.key);
   // meb: MEB'in yayımladığı örnek yazılıların tarzında hazırlanmış soru
   const tag = q.meb ? el("span", { class: "goldtag meb", text: "MEB bu tarzı sever" })
-    : q.gold ? el("span", { class: "goldtag", text: subj.goldTag || "★ Altın soru" }) : null;
+    : q.gold ? el("span", { class: "goldtag", text: goldOf(subj).tag }) : null;
   app.appendChild(el("div", { class: "unitname" }, tag ? [q.unit, tag] : [q.unit]));
   const hints = hintFilter(state.key, q);
   app.appendChild(el("h1", { class: "qtext" }, glossText(q.q, state.key, hints)));
@@ -2392,6 +2474,10 @@ function hasAnswer() {
   return false;
 }
 
+function choiceLabel(t, mono) {
+  const id = picOf(t);
+  return id ? el("span", { class: "label" }, [picNode(id)]) : el("span", { class: "label" + (mono ? " mono" : ""), text: t });
+}
 function choiceButton(body, label, key, value, mono) {
   const b = el("button", { class: "choice", onclick: () => {
     if (state.answered) return;
@@ -2401,13 +2487,14 @@ function choiceButton(body, label, key, value, mono) {
     refreshCheck();
   } }, [
     el("span", { class: "key", text: key }),
-    el("span", { class: "label" + (mono ? " mono" : ""), text: label })
+    choiceLabel(label, mono)
   ]);
   body.appendChild(b);
   return b;
 }
 
 function renderChoices(body, q) {
+  if (picOf(q.choices[0])) body = body.appendChild(el("div", { class: "picchoices" }, []));
   shuffle(q.choices.map((c, i) => i)).forEach((idx, pos) => {
     const b = choiceButton(body, q.choices[idx], KEYS[pos], idx, q.mono);
     b.dataset.idx = idx;
@@ -2515,12 +2602,13 @@ function renderTiles(body, q) {
   state.sel = { done: 0, mistakes: 0, pick: null };
   const sel = state.sel;
   const cols = [el("div", { class: "tcol" }, []), el("div", { class: "tcol" }, [])];
-  body.appendChild(el("div", { class: "tiles" }, cols));
+  body.appendChild(el("div", { class: "tiles" + (q.pairs.some(p => p.some(picOf)) ? " haspics" : "") }, cols));
 
   [0, 1].forEach(side => {
     shuffle(q.pairs.map(p => p[side])).forEach(t => {
       const it = { t, side };
-      it.b = el("button", { class: "tile" + (EMOJI_ONLY.test(t) ? " big" : ""), text: t, onclick: () => tap(it) });
+      const id = picOf(t);
+      it.b = el("button", { class: "tile" + (id ? " haspic" : EMOJI_ONLY.test(t) ? " big" : ""), onclick: () => tap(it) }, [id ? picNode(id) : t]);
       if (EMOJI_ONLY.test(t)) it.b.setAttribute("aria-label", "Resim: " + t);
       cols[side].appendChild(it.b);
     });
@@ -2748,7 +2836,9 @@ function openStep(q) {
         // "2^{4}": üs kutusu, tabanın sağ üstünde durur
         const up = text[m.index - 1] === "^";
         if (m.index > pos) node.appendChild(document.createTextNode(text.slice(pos, m.index - (up ? 1 : 0))));
-        const inp = el("input", { class: "sin" + (/#/.test(m[1]) ? " wide" : up ? " up" : ""), type: "text", inputmode: mode, autocomplete: "off", autocapitalize: "off", spellcheck: "false", maxlength: "14",
+        const inp = el("input", { class: "sin" + (/#/.test(m[1]) ? " wide" : up ? " up" : ""), type: "text", inputmode: mode, autocomplete: "off", autocapitalize: "off", spellcheck: "false", maxlength: "24",
+          // uzun kelime beklenen kutu (ör. "einundzwanzigsten") kelimeye göre genişler
+          style: /#/.test(m[1]) && shownAnswer(m[1]).length > 9 ? "width:" + (shownAnswer(m[1]).length * 10 + 22) + "px;max-width:100%" : null,
           "aria-label": st.q + ", " + (cur.inputs.length + 1) + ". kutu" });
         const at = cur.inputs.length;
         inp.addEventListener("input", refreshCheck);
@@ -2886,9 +2976,9 @@ function isCorrect(q) {
 }
 
 function correctText(q) {
-  if (q.type === "mc" || q.type === "fill") return q.choices[q.answer];
+  if (q.type === "mc" || q.type === "fill") return picOf(q.choices[q.answer]) ? "yeşil çerçeveli resim" : q.choices[q.answer];
   if (q.type === "tf") return q.answer ? "Doğru" : "Yanlış";
-  if (q.type === "match" || q.type === "tiles") return q.pairs.map(p => p[0] + " = " + p[1]).join(", ");
+  if (q.type === "match" || q.type === "tiles") return q.pairs.map(p => p.filter(t => !picOf(t)).join(" = ")).join(", ");
   if (q.type === "order") return q.items.map((t, i) => (i + 1) + ". " + t).join("  ");
   if (q.type === "build") return buildSentence(q.words);
   if (q.type === "listen") return q.blanks.map(b => b.answer + " " + b.label).join(", ");
@@ -3110,7 +3200,9 @@ function renderResult() {
         el("span", { class: "tag " + (skipped ? "s" : "w"), text: skipped ? "Boş" : "Yanlış" }),
         el("div", { class: "q", text: q.src ? q.q + " " + q.src : q.q }),
         q.code ? codeBlock(q.code) : "",
-        el("div", { class: "a", text: correctText(q) }),
+        // kaçırılan resimli soruda resim (resimli şıkta doğru olanı) yeniden görünür
+        q.pic ? picBox(q.pic) : "",
+        q.choices && picOf(q.choices[q.answer]) ? picBox(picOf(q.choices[q.answer])) : el("div", { class: "a", text: correctText(q) }),
         el("div", { class: "e", text: q.why }),
         explainOf(key, q) ? moreBox(["Baştan anlat"], () => [explainCard(key, q, pick, true, true)]) : ""
       ]));
