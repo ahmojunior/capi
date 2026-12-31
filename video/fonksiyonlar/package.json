@@ -1,0 +1,13 @@
+{
+  "name": "fonksiyonlar-videosu",
+  "private": true,
+  "description": "Mikey ile fonksiyonlar videosu",
+  "scripts": {
+    "video": "python3 ses.py && node ciz.js"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^6.0.3",
+    "@fontsource/caveat": "^6.0.2",
+    "@fontsource/work-sans": "^6.0.2"
+  }
+}

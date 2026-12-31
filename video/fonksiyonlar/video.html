@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Mikey ile Fonksiyonlar</title>
+<link rel="stylesheet" href="node_modules/@fontsource/bricolage-grotesque/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/bricolage-grotesque/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/work-sans/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/work-sans/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/caveat/700.css">
+<style>
+  html, body { margin: 0; background: #FCFCF7; }
+  svg#stage { display: block; width: 1920px; height: 1080px; font-family: "Work Sans", sans-serif; }
+</style>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+/* Her kare yalnızca zamana bağlıdır: render(t) sahneyi baştan çizer. */
+const INK = "#1A2434", SOFT = "#64748B", PAPER = "#FCFCF7", GRID = "#DEE6EE",
+  RED = "#E8344E", GREEN = "#1E9E5A", MAT = "#6CCBFF", GOLD = "#FFC93C", PURPLE = "#8B5CF6",
+  BLUE = "#1273C4", ORANGE = "#E8771A";
+const DISPLAY = "'Bricolage Grotesque', sans-serif";
+
+/* ---------- küçük yardımcılar ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = p => p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+const back = p => 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+const num = n => (n < 0 ? "−" + (-n) : "" + n);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function text(x, y, s, o = {}) {
+  const { size = 44, fill = INK, anchor = "middle", weight = 500, font, op = 1 } = o;
+  if (op <= 0) return "";
+  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" dominant-baseline="central"${font ? ` font-family="${font}"` : ""} opacity="${op}">${esc(s)}</text>`;
+}
+const title = (x, y, s, o = {}) => text(x, y, s, { font: DISPLAY, weight: 800, ...o });
+function card(x, y, w, h, fill = "#fff", r = 22, sh = 8) {
+  return `<rect x="${x + sh}" y="${y + sh}" width="${w}" height="${h}" rx="${r}" fill="${INK}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="4"/>`;
+}
+// (cx, cy) merkezli büyüyerek beliren grup
+function pop(cx, cy, p, inner) {
+  if (p <= 0) return "";
+  const s = Math.max(.01, back(clamp(p)));
+  return `<g opacity="${clamp(p * 3)}" transform="translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})">${inner}</g>`;
+}
+function fade(p, inner, dy = 24) {
+  if (p <= 0) return "";
+  return `<g opacity="${ease(clamp(p))}" transform="translate(0 ${(1 - ease(clamp(p))) * dy})">${inner}</g>`;
+}
+function stroke(d, p, color = INK, w = 6, extra = "") {
+  if (p <= 0) return "";
+  const dash = p < 1 ? `pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1 - p}"` : "";
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash} ${extra}/>`;
+}
+function arrow(x1, y1, x2, y2, p, color = INK, w = 6) {
+  if (p <= 0) return "";
+  const x = lerp(x1, x2, p), y = lerp(y1, y2, p), a = Math.atan2(y2 - y1, x2 - x1), h = 22;
+  return `<path d="M${x1} ${y1}L${x - Math.cos(a) * h * .6} ${y - Math.sin(a) * h * .6}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" fill="none"/>` +
+    `<path d="M${x} ${y}L${x - h * Math.cos(a - .45)} ${y - h * Math.sin(a - .45)}L${x - h * Math.cos(a + .45)} ${y - h * Math.sin(a + .45)}Z" fill="${color}"/>`;
+}
+const dot = (x, y, p, color = RED, r = 13) => pop(x, y, p, `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${INK}" stroke-width="3.5"/>`);
+function pill(cx, cy, s, fill, p, o = {}) {
+  const size = o.size || 40, w = o.w || s.length * size * .56 + 56, h = size * 1.7;
+  return pop(cx, cy, p, card(cx - w / 2, cy - h / 2, w, h, fill, h / 2, 6) + text(cx, cy, s, { size, weight: 700, fill: o.ink || INK }));
+}
+
+/* ---------- Mikey (uygulamadaki maskotun çizimi) ---------- */
+function sparkle(x, y, r, t, i) {
+  const q = ((t * .9 + i * .27) % 1), s = q < .3 ? q / .3 * 1.15 : 1.15 - (q - .3) * .7, k = r / 4;
+  return `<g opacity="${q < .3 ? 1 : 1 - (q - .3) / .7}" transform="translate(${x} ${y}) scale(${s}) rotate(${q * 40})"><path fill="#FFD23F" stroke="#2A2622" stroke-width="1.2" d="M0 ${-r}Q${k} ${-k} ${r} 0Q${k} ${k} 0 ${r}Q${-k} ${k} ${-r} 0Q${-k} ${-k} 0 ${-r}Z"/></g>`;
+}
+let DOTS = "";
+for (let y = 14; y <= 80; y += 7)
+  for (let x = 24 + ((y / 7) % 2) * 3.5; x <= 96; x += 7)
+    if ((x - 60) ** 2 + (y - 46) ** 2 < 34 ** 2) DOTS += `<circle cx="${x}" cy="${y}" r="1.25"/>`;
+
+function mikey(x, y, w, t, o = {}) {
+  const mood = o.mood || "idle", talk = o.talk || 0, k = w / 120;
+  const F = `fill="#2A2622"`, ST = `fill="none" stroke="#2A2622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
+  let armL = 0, armR = 0, head = 0, hop = 0, sway = Math.sin(t * 2) * 1.5;
+  if (mood === "happy") { armL = 28 + 12 * Math.sin(t * 9); armR = -armL; hop = Math.abs(Math.sin(t * 5)) * -9; }
+  if (mood === "sad") { armL = -52; armR = 52; head = 6; }
+  if (mood === "think") head = -5 - 3 * Math.sin(t * 2.5);
+  if (mood === "idle" && talk > 0) armR = -18 - 10 * Math.sin(t * 3.3);
+  if (mood === "walk") { armL = 25 * Math.sin(t * 9); armR = 25 * Math.sin(t * 9); hop = -Math.abs(Math.sin(t * 9)) * 4; sway = Math.sin(t * 9) * 4; }
+  const blink = (t % 4.4) > 4.18 ? .12 : 1;
+  const eye = (cx, cy) => `<g transform="translate(0 ${cy * (1 - blink)}) scale(1 ${blink})"><circle ${F} cx="${cx}" cy="${cy}" r="4.6"/><circle cx="${cx + 1.6}" cy="${cy - 1.6}" r="1.5" fill="#fff"/></g>`;
+  const mouthTalk = talk > .08 && mood !== "happy"
+    ? `<ellipse cx="60" cy="${mood === "sad" ? 63 : 62}" rx="${5 + talk * 2}" ry="${1.5 + talk * 5.5}" ${F}/>` : null;
+  let face;
+  if (mood === "happy") {
+    face = `<path ${ST} d="M42 51Q47.5 43.5 53 51"/><path ${ST} d="M67 51Q72.5 43.5 78 51"/>
+      <path ${F} d="M52 57Q60 57.5 68 57Q67.5 ${62 + 8 * Math.max(talk, .75)} 60 ${62.5 + 8 * Math.max(talk, .75)}Q52.5 ${62 + 8 * Math.max(talk, .75)} 52 57Z"/>
+      <path fill="#F0718A" d="M55.5 ${62 + talk * 3}Q60 ${59 + talk * 3} 64.5 ${62 + talk * 3}Q62.5 ${65 + talk * 3} 60 ${65 + talk * 3}Q57.5 ${65 + talk * 3} 55.5 ${62 + talk * 3}Z"/>`;
+  } else if (mood === "sad") {
+    face = `<circle ${F} cx="48" cy="51" r="4.2"/><circle cx="49.4" cy="49.6" r="1.3" fill="#fff"/><circle ${F} cx="72" cy="51" r="4.2"/><circle cx="73.4" cy="49.6" r="1.3" fill="#fff"/>
+      <path ${ST} d="M41 44L52 40"/><path ${ST} d="M68 40L79 44"/>${mouthTalk || `<path ${ST} d="M54 65Q60 59.5 66 65"/>`}`;
+  } else if (mood === "think") {
+    face = eye(49, 47) + eye(73, 47) + (mouthTalk || `<path ${F} d="M60.5 56.5C63.5 56.5 64 61 62.5 64C61.5 66 59 66 58.5 63.5C58 60.5 58.5 56.5 60.5 56.5Z"/>`);
+  } else {
+    face = eye(48, 49) + eye(72, 49) + (mouthTalk || `<path ${ST} d="M54 60Q60 65 66 60"/>`);
+  }
+  const STICK = `fill="none" stroke="#403E4A" stroke-width="7" stroke-linecap="round"`;
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <ellipse cx="60" cy="146" rx="${24 + hop}" ry="4" fill="#000" opacity=".16"/>
+    <g transform="translate(0 ${hop}) rotate(${sway} 60 144)">
+      <path ${STICK} d="M51 104L37 96L25 90" transform="rotate(${armL} 51 104)"/>
+      <path ${STICK} d="M69 104L83 96L95 90" transform="rotate(${armR} 69 104)"/>
+      <path fill="#403E4A" d="M48.5 86L71.5 86L72.5 120L70.5 144L49.5 144L48 118Z"/>
+      <path fill="none" stroke="#5A5866" stroke-width="1.4" stroke-linecap="round" d="M54 90L53.5 140M60 89L60.5 141M66 90L66.5 140"/>
+      <g transform="rotate(${head} 60 86)">
+        <circle cx="58" cy="44" r="40" fill="#F4DFA6"/><circle cx="60" cy="46" r="40" fill="#E2AB38"/>
+        <g fill="#C48E22" opacity=".55">${DOTS}</g>
+        <ellipse cx="41" cy="58" rx="6" ry="3.8" fill="#F2958A" opacity="${mood === "happy" ? .85 : .55}"/>
+        <ellipse cx="79" cy="58" rx="6" ry="3.8" fill="#F2958A" opacity="${mood === "happy" ? .85 : .55}"/>
+        ${face}
+      </g>
+    </g>
+    ${mood === "happy" ? sparkle(12, 26, 7, t, 0) + sparkle(108, 18, 6, t, 1) + sparkle(106, 66, 5, t, 2) : ""}
+  </g>`;
+}
+
+/* ---------- eşleme (küme) şeması ---------- */
+// arrows: [[sol indis, sağ indis, görünme ilerlemesi, renk]]
+function mapping(cx, cy, left, right, arrows, p, o = {}) {
+  const gap = o.gap || 420, h = o.h || 440, rx = o.rx || 110;
+  const lx = cx - gap / 2, rxx = cx + gap / 2;
+  const ys = a => a.map((_, i) => cy - h / 2 + (i + .5) * h / a.length);
+  const ly = ys(left), ry = ys(right);
+  const oval = (x, c) => `<ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${h / 2 + 30}" fill="${c}" stroke="${INK}" stroke-width="4"/>`;
+  let s = pop(lx, cy, p, oval(lx, o.lc || "#E3F4FF") + title(lx, cy - h / 2 - 65, o.ln || "A", { size: 48 })) +
+    pop(rxx, cy, p * 1.2 - .2, oval(rxx, o.rc || "#FFF3D1") + title(rxx, cy - h / 2 - 65, o.rn || "B", { size: 48 }));
+  left.forEach((v, i) => s += text(lx, ly[i], v, { size: 52, weight: 700, op: clamp(p * 2 - .6) }));
+  right.forEach((v, i) => s += text(rxx, ry[i], v, { size: 52, weight: 700, op: clamp(p * 2 - .8) }));
+  arrows.forEach(([a, b, q, c]) => s += arrow(lx + 44, ly[a], rxx - 48, ry[b], ease(clamp(q)), c || BLUE));
+  return { s, lx, rx: rxx, ly, ry };
+}
+
+/* ---------- koordinat düzlemi ---------- */
+function plane(ox, oy, ux, uy, x0, x1, y0, y1, p, o = {}) {
+  const X = x => ox + x * ux, Y = y => oy - y * uy, step = o.step || 1;
+  let s = "";
+  const q = ease(clamp(p));
+  if (p > 0) {
+    for (let x = x0; x <= x1; x++) s += `<path d="M${X(x)} ${Y(y0)}V${Y(y1)}" stroke="#C9D6E4" stroke-width="2" opacity="${q}"/>`;
+    for (let y = y0; y <= y1; y += step) s += `<path d="M${X(x0)} ${Y(y)}H${X(x1)}" stroke="#C9D6E4" stroke-width="2" opacity="${q}"/>`;
+    s += arrow(X(x0) - 20, Y(0), X(x1) + 40, Y(0), q, INK, 4) + arrow(X(0), Y(y0) + 20, X(0), Y(y1) - 40, q, INK, 4);
+    s += text(X(x1) + 58, Y(0), "x", { size: 34, weight: 700, op: q }) + text(X(0) + 26, Y(y1) - 34, "y", { size: 34, weight: 700, op: q });
+    for (let x = x0; x <= x1; x++) if (x) s += text(X(x), Y(0) + 27, num(x), { size: 26, fill: SOFT, op: q });
+    for (let y = y0; y <= y1; y += step) if (y) s += text(X(0) - 24, Y(y), num(y), { size: 26, fill: SOFT, op: q });
+  }
+  const path = (f, a, b) => {
+    let d = "";
+    for (let i = 0; i <= 160; i++) { const x = lerp(a, b, i / 160); d += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(f(x)).toFixed(1); }
+    return d;
+  };
+  return { s, X, Y, path };
+}
+// verilen noktalardan geçen, aralıklarda tek yönlü yumuşak eğri
+function through(pts) {
+  return x => {
+    let i = 0;
+    while (i < pts.length - 2 && x > pts[i + 1][0]) i++;
+    const [a, b] = [pts[i], pts[i + 1]], u = clamp((x - a[0]) / (b[0] - a[0]));
+    return lerp(a[1], b[1], (1 - Math.cos(Math.PI * u)) / 2);
+  };
+}
+
+/* ---------- makine ---------- */
+function machine(cx, cy, t, p, busy, label) {
+  const shake = busy ? Math.sin(t * 40) * 4 : 0;
+  const gear = (x, y, r, dir, c) => {
+    let s = "";
+    for (let i = 0; i < 8; i++) s += `<rect x="${-r * .18}" y="${-r * 1.3}" width="${r * .36}" height="${r * .5}" rx="5" fill="${c}" transform="rotate(${i * 45})"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${t * (busy ? 220 : 35) * dir})">${s}<circle r="${r}" fill="${c}"/><circle r="${r * .35}" fill="#fff"/></g>`;
+  };
+  return pop(cx, cy, p, `<g transform="translate(${shake} 0)">` +
+    card(cx - 260, cy - 180, 520, 360, MAT, 36, 12) +
+    `<rect x="${cx - 300}" y="${cy - 55}" width="50" height="110" rx="12" fill="${INK}"/><rect x="${cx + 250}" y="${cy - 55}" width="50" height="110" rx="12" fill="${INK}"/>` +
+    gear(cx - 100, cy - 60, 58, 1, "#2B6CA8") + gear(cx + 40, cy - 85, 40, -1, ORANGE) + gear(cx + 135, cy - 25, 50, 1, PURPLE) +
+    card(cx - 200, cy + 55, 400, 90, "#fff", 18, 0) + title(cx, cy + 100, label, { size: 50 }) + `</g>`);
+}
+function ball(x, y, s, fill, p = 1) {
+  return pop(x, y, p, `<circle cx="${x}" cy="${y}" r="56" fill="${fill}" stroke="${INK}" stroke-width="5"/>` + title(x, y, s, { size: 58 }));
+}
+
+/* ---------- sahneler ----------
+   c.u: sahne içi süre, c.L(i): i. satırın başlangıcı, c.E(i): bitişi,
+   c.p(i, gecikme, süre): 0→1 ilerleme */
+const SCENES = {
+  giris(c) {
+    let s = "";
+    const words = ["f(x)", "x", "y", "→", "x²", "2x+1", "?", "A→B"];
+    words.forEach((w, i) => {
+      const x = [150, 1760, 320, 1600, 180, 1720, 520, 1400][i], y = [230, 260, 600, 640, 450, 450, 150, 150][i];
+      s += text(x, y + Math.sin(c.u * 1.3 + i) * 18, w, { size: 60, weight: 700, fill: "#B9C7D8", op: c.p(0, i * .12) });
+    });
+    s += pop(960, 300, c.p(0, .1, .7), title(960, 250, "Fonksiyonlar", { size: 170 }) +
+      text(960, 380, "Mikey ile adım adım", { size: 78, font: "Caveat, cursive", weight: 700, fill: RED }));
+    s += stroke("M600 440Q960 475 1320 430", ease(c.p(0, .7, .8)), GOLD, 14);
+    ["Fonksiyon nedir?", "Sıfırlar ve işaret", "Artan ve azalan", "Fonksiyon çeşitleri"].forEach((n, i) => {
+      const x = 330 + i * 420, col = [MAT, "#FF9FB8", "#9BE7B0", "#C3A6FF"][i], p = c.p(2, .7 + i * 1.2);
+      s += pop(x, 640, p, card(x - 190, 560, 380, 190, col) + title(x, 615, i + 1, { size: 64 }) + text(x, 695, n, { size: 34, weight: 700 }));
+    });
+    return s;
+  },
+
+  makine(c) {
+    let s = "";
+    const cx = 960, cy = 450;
+    let busy = false, balls = "";
+    [[3, 1, 2], [4, 2, 5], [5, 3, 8]].forEach(([li, inp, out]) => {
+      const d = c.u - c.L(li);
+      if (d > 0 && d < c.len(li) + .9) {
+        const a = ease(clamp(d / 1.1)), b = ease(clamp((d - 2.0) / 1.0));
+        if (d < 1.25) balls += ball(lerp(330, cx - 270, a), cy - Math.sin(a * Math.PI) * 120, inp, GOLD);
+        busy = d > 1.1 && d < 2.0;
+        if (d >= 2.0) balls += ball(lerp(cx + 270, 1580, b), cy - Math.sin(b * Math.PI) * 120, out, "#9BE7B0");
+        const calc = `3 · ${inp} − 1 = ${out}`;
+        balls += pill(cx, 735, calc, "#fff", c.p(li, 1.2), { size: 54 });
+      }
+    });
+    // geçmiş denemeler tablosu
+    [[3, 1, 2], [4, 2, 5], [5, 3, 8]].forEach(([li, inp, out], i) => {
+      const p = c.p(li, 2.7);
+      s += pill(1770, 250 + i * 110, `${inp} → ${out}`, "#E3F6EB", p, { size: 40, w: 180 });
+    });
+    s += machine(cx, cy, c.u, c.p(0, .1, .7), busy, c.u > c.L(2) + 1.2 ? "3 ile çarp, 1 çıkar" : "kural");
+    s += arrow(380, cy, 640, cy, ease(c.p(1, .2)), INK, 8) + arrow(1280, cy, 1540, cy, ease(c.p(1, 2.6)), INK, 8);
+    s += fade(c.p(1, .3), title(330, cy + 130, "GİRDİ", { size: 52, fill: ORANGE }));
+    s += fade(c.p(1, 2.8), title(1590, cy + 130, "ÇIKTI", { size: 52, fill: GREEN }));
+    s += balls;
+    if (c.u > c.L(6)) {
+      const p = c.p(6, .2);
+      s += pop(960, 760, p, card(640, 690, 640, 140, "#FFF3D1") + title(960, 760, "f(x) = 3x − 1", { size: 86 }));
+      s += fade(c.p(6, 3.2), arrow(470, 760, 610, 760, 1, ORANGE) + text(360, 760, "x: giren", { size: 44, weight: 700, fill: ORANGE }));
+      s += fade(c.p(6, 4.6), arrow(1460, 760, 1320, 760, 1, GREEN) + text(1590, 760, "f(x): çıkan", { size: 44, weight: 700, fill: GREEN }));
+    }
+    return s;
+  },
+
+  sart(c) {
+    const i = c.line;
+    let s = fade(c.p(0), title(960, 175, "Her girdiye TAM BİR çıktı", { size: 70 }), -20);
+    if (i === 0) {
+      const p = c.p(0, .5);
+      s += machine(960, 510, c.u, p, false, "1 girdi → 1 çıktı");
+    } else if (i === 1) {
+      const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(1, .8)], [1, 1, c.p(1, 1.2)], [2, 2, c.p(1, 1.6)]], c.p(1));
+      s += m.s + pill(1600, 540, "✓ Fonksiyon", "#BFF0D2", c.p(1, 3));
+    } else if (i === 2) {
+      const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(2, .5)], [2, 2, c.p(2, .9)]], c.p(2));
+      const r = 62 + Math.sin(c.u * 8) * 6;
+      s += m.s + (c.u > c.L(2) + 1.4 ? `<circle cx="${m.lx}" cy="${m.ly[1]}" r="${r}" fill="none" stroke="${RED}" stroke-width="9"/>` : "");
+      s += pill(1600, 540, "✗ Değil", "#FFD3DA", c.p(2, 2.6));
+    } else if (i === 3) {
+      const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c", "d"], [[0, 0, c.p(3, .5), RED], [0, 1, c.p(3, 1), RED], [1, 2, c.p(3, 1.4)], [2, 3, c.p(3, 1.8)]], c.p(3));
+      s += m.s + pill(1600, 540, "✗ Değil", "#FFD3DA", c.p(3, 3));
+      s += pop(330, 450, c.p(3, 2.2), title(330, 450, "?!", { size: 130, fill: RED }));
+    } else {
+      const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(4, .5), PURPLE], [1, 0, c.p(4, 1), PURPLE], [2, 2, c.p(4, 1.4)]], c.p(4));
+      s += m.s + pill(1600, 540, "✓ Fonksiyon", "#BFF0D2", c.p(4, 2.2));
+    }
+    return s;
+  },
+
+  kumeler(c) {
+    const img = c.u > c.L(3), lone = c.u > c.L(4);
+    let s = "";
+    const m = mapping(820, 500, [1, 2, 3], [2, 5, 8, 9],
+      [[0, 0, c.p(0, .8)], [1, 1, c.p(0, 1.1)], [2, 2, c.p(0, 1.4)]], c.p(0),
+      { lc: c.u > c.L(1) && c.u < c.L(2) ? "#8FD3FF" : "#E3F4FF", rc: c.u > c.L(2) && !img ? "#FFD36B" : "#FFF3D1", h: 460 });
+    s += m.s;
+    if (img) [0, 1, 2].forEach(k => s = s + pop(m.rx, m.ry[k], c.p(3, 1 + k * .7), `<circle cx="${m.rx}" cy="${m.ry[k]}" r="48" fill="none" stroke="${GREEN}" stroke-width="9"/>`));
+    if (lone) s += pop(m.rx, m.ry[3], c.p(4, .2), `<circle cx="${m.rx}" cy="${m.ry[3]}" r="${48 + Math.sin(c.u * 8) * 4}" fill="none" stroke="${RED}" stroke-width="7" stroke-dasharray="14 10"/>`);
+    const row = (y, p, col, head, val) => pop(1500, y, p, card(1180, y - 75, 640, 150, col) + title(1500, y - 30, head, { size: 48 }) + text(1500, y + 32, val, { size: 40, weight: 700 }));
+    s += row(270, c.p(1, .3), "#CDEBFF", "Tanım kümesi", "A = {1, 2, 3}");
+    s += row(480, c.p(2, .3), "#FFE9AE", "Değer kümesi", "B = {2, 5, 8, 9}");
+    s += row(690, c.p(3, 1), "#C8F2D8", "Görüntü kümesi", "f(A) = {2, 5, 8}");
+    return s;
+  },
+
+  soru1(c) {
+    let s = quizFrame(c);
+    s += pop(960, 380, c.p(0, .2), card(560, 290, 800, 180, "#FFF3D1") + title(960, 380, "f(x) = 2x + 3", { size: 100 }));
+    s += pop(960, 570, c.p(0, 1.5), title(960, 570, "f(5) = ?", { size: 100, fill: RED }));
+    if (c.u > c.L(1)) {
+      s = quizFrame(c) + pop(960, 325, 1, card(560, 235, 800, 180, "#FFF3D1") + title(960, 325, "f(x) = 2x + 3", { size: 100 }));
+      s += fade(c.p(1, .2), title(960, 500, "f(5) = 2 · 5 + 3", { size: 90 }));
+      s += fade(c.p(1, 2.4), title(960, 620, "= 10 + 3", { size: 90 }));
+      s += pill(960, 755, "= 13  ✓", "#BFF0D2", c.p(1, 3.6), { size: 80, w: 440 });
+      s += confetti(c, c.L(1) + 3.6);
+    }
+    return s;
+  },
+
+  grafik(c) {
+    const i = c.line;
+    if (i < 4) {
+      const g = plane(760, 770, 150, 66, -1, 4, -1, 9, c.p(0));
+      let s = g.s;
+      [[1, 2], [2, 5], [3, 8]].forEach(([x, y], k) => {
+        const p = c.p(1, .4 + k * 1.5);
+        if (p > 0) s += stroke(`M${g.X(x)} ${g.Y(0)}V${g.Y(y)}H${g.X(0)}`, ease(p), ORANGE, 4, p >= 1 ? 'stroke-dasharray="10 9"' : "");
+        s += dot(g.X(x), g.Y(y), c.p(1, .9 + k * 1.5));
+        s += fade(c.p(1, 1.1 + k * 1.5), text(g.X(x) + 74, g.Y(y) + 8, `(${x}, ${y})`, { size: 38, weight: 700 }));
+      });
+      s += stroke(g.path(x => 3 * x - 1, 0, 3.33), ease(c.p(2, .3, 1.8)), BLUE, 8);
+      s += pill(1620, 420, "f(x) = 3x − 1", "#FFF3D1", c.p(2, 1.4), { size: 52 });
+      if (i === 3) {
+        const x = lerp(-.5, 3.2, ease(c.p(3, .6, 3)));
+        s += `<path d="M${g.X(x)} ${g.Y(-1.3)}V${g.Y(9.3)}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
+        s += pill(1620, 560, "Dikey doğru testi", "#FFD3DA", c.p(3, .2), { size: 42 });
+      }
+      return s;
+    }
+    // parabol ve çember yan yana
+    let s = title(960, 165, "Dikey doğru testi", { size: 66 });
+    const a = plane(520, 690, 120, 100, -3, 3, -1, 4, c.p(4));
+    s += a.s + stroke(a.path(x => x * x * .5, -2.8, 2.8), ease(c.p(4, .3, 1.2)), BLUE, 8);
+    if (c.u > c.L(4) + 1.2) {
+      const x = c.u < c.L(5) ? -2.4 + 4.8 * (.5 - .5 * Math.cos((c.u - c.L(4) - 1.2) * 1.1)) : 1.4;
+      s += `<path d="M${a.X(x)} ${a.Y(-1.3)}V${a.Y(4.4)}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>` + dot(a.X(x), a.Y(x * x * .5), 1);
+    }
+    s += pill(520, 850 - 30, "✓ Fonksiyon", "#BFF0D2", c.p(4, 4), { size: 40 });
+    if (i >= 5) {
+      const b = plane(1400, 490, 110, 110, -3, 3, -3, 2, c.p(5));
+      const R = 2 * 110;
+      s += b.s + stroke(`M${b.X(2)} ${b.Y(0)}A${R} ${R} 0 1 1 ${b.X(-2)} ${b.Y(0)}A${R} ${R} 0 1 1 ${b.X(2)} ${b.Y(0)}`, ease(c.p(5, .2, 1.2)), PURPLE, 8);
+      if (c.u > c.L(5) + 1.2) {
+        const x = 1, y = Math.sqrt(3);
+        s += `<path d="M${b.X(x)} ${b.Y(-3)}V${b.Y(2.4)}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>` + dot(b.X(x), b.Y(y), c.p(5, 1.5)) + dot(b.X(x), b.Y(-y), c.p(5, 2));
+      }
+      s += pill(1400, 820, "✗ Fonksiyon değil", "#FFD3DA", c.p(5, 3), { size: 40 });
+    }
+    return s;
+  },
+
+  sifir(c) {
+    const i = c.line;
+    const g = plane(620, 450, 130, 65, -2, 5, -6, 4, c.p(0, .5), { step: 2 });
+    const f = x => 2 * x - 4;
+    let s = g.s;
+    if (i >= 4) s += fade(c.p(4, .4), `<path d="M${g.X(2)} ${g.Y(0)}L${g.X(4)} ${g.Y(4)}V${g.Y(0)}Z" fill="${GREEN}" opacity=".25"/>` +
+      text(g.X(4) + 60, g.Y(2), "+", { size: 110, weight: 700, fill: GREEN }), 0);
+    if (i >= 5) s += fade(c.p(5, .4), `<path d="M${g.X(2)} ${g.Y(0)}L${g.X(-1)} ${g.Y(-6)}V${g.Y(0)}Z" fill="${RED}" opacity=".2"/>` +
+      text(g.X(-1) - 55, g.Y(-2.5), "−", { size: 120, weight: 700, fill: RED }), 0);
+    s += stroke(g.path(f, -1, 4), ease(c.p(1, 1.5, 1.6)), BLUE, 8);
+    if (i === 4) s += stroke(g.path(f, 2, 4), ease(c.p(4, .3, 1.5)), GREEN, 13);
+    if (i === 5) s += stroke(`M${g.X(2)} ${g.Y(0)}L${g.X(-1)} ${g.Y(-6)}`, ease(c.p(5, .3, 1.5)), RED, 13);
+    if (i >= 3) {
+      const r = 26 + (Math.sin(c.u * 6) + 1) * 8;
+      s += dot(g.X(2), g.Y(0), c.p(3, .5), GOLD, 17) + `<circle cx="${g.X(2)}" cy="${g.Y(0)}" r="${r}" fill="none" stroke="${ORANGE}" stroke-width="5" opacity="${c.p(3, .8)}"/>`;
+    }
+    s += pop(1550, 240, c.p(1, .3), card(1240, 160, 620, 160, "#FFF3D1") + text(1550, 205, "Sıfır:", { size: 40, weight: 700 }) + title(1550, 270, "f(x) = 0", { size: 70 }));
+    if (i >= 2) {
+      s += fade(c.p(2), title(1550, 410, "f(x) = 2x − 4", { size: 56, fill: BLUE }));
+      s += fade(c.p(2, 2), title(1550, 495, "2x − 4 = 0", { size: 56 }));
+      s += pill(1550, 590, "x = 2", GOLD, c.p(2, 4), { size: 56 });
+    }
+    s += pill(1550, 710, "x > 2  →  pozitif (+)", "#BFF0D2", c.p(4, 1.5), { size: 40, w: 520 });
+    s += pill(1550, 805, "x < 2  →  negatif (−)", "#FFD3DA", c.p(5, 1.5), { size: 40, w: 520 });
+    return s;
+  },
+
+  isaret(c) {
+    const i = c.line;
+    const g = plane(300, 560, 145, 88, -1, 5, -2, 4, c.p(0, .2));
+    const f = x => x * x - 4 * x + 3, lo = 2 - Math.sqrt(5), hi = 2 + Math.sqrt(5);
+    let s = g.s;
+    if (i >= 2) s += fade(c.p(2, .3), `<path d="${g.path(f, 1, 3)}Z" fill="${RED}" opacity=".22"/>` + text(g.X(2), g.Y(-.45), "−", { size: 80, weight: 700, fill: RED }), 0);
+    if (i >= 3) s += fade(c.p(3, .3), `<path d="${g.path(f, -.23, 1)}L${g.X(-.23)} ${g.Y(0)}Z" fill="${GREEN}" opacity=".25"/><path d="${g.path(f, 3, 4.23)}L${g.X(4.23)} ${g.Y(0)}Z" fill="${GREEN}" opacity=".25"/>` +
+      text(g.X(.32), g.Y(.55), "+", { size: 70, weight: 700, fill: GREEN }) + text(g.X(3.7), g.Y(.55), "+", { size: 70, weight: 700, fill: GREEN }), 0);
+    s += stroke(g.path(f, -.23, 4.23), ease(c.p(0, 1.2, 1.8)), BLUE, 8);
+    s += dot(g.X(1), g.Y(0), c.p(1, .8), GOLD, 17) + dot(g.X(3), g.Y(0), c.p(1, 1.4), GOLD, 17);
+    s += pop(1500, 220, c.p(0, .6), card(1190, 160, 620, 120, "#FFF3D1") + title(1500, 220, "f(x) = x² − 4x + 3", { size: 58 }));
+    s += pill(1500, 360, "Sıfırlar: 1 ve 3", GOLD, c.p(1, 1.8), { size: 46 });
+    // işaret tablosu
+    const t = c.p(4, .2);
+    if (t > 0) {
+      let tb = card(1100, 470, 760, 230, "#fff");
+      tb += `<path d="M1100 585H1860M1260 470V700" stroke="${INK}" stroke-width="4"/>`;
+      tb += title(1180, 528, "x", { size: 48 }) + title(1180, 642, "f(x)", { size: 48 });
+      s += pop(1480, 585, t, tb);
+      [["−∞", 1305, "", 0], ["1", 1435, "0", 2], ["3", 1665, "0", 4], ["+∞", 1800, "", 0]].forEach(([top, x, bot, k]) => {
+        s += text(x, 528, top, { size: 46, weight: 700, op: c.p(4, .7 + k * .2) });
+        if (bot) s += text(x, 642, bot, { size: 50, weight: 700, fill: ORANGE, op: c.p(4, 1 + k * .25) });
+      });
+      s += pill(1348, 642, "+", "#BFF0D2", c.p(4, 1.2), { size: 46, w: 90 }) + pill(1550, 642, "−", "#FFD3DA", c.p(4, 1.7), { size: 46, w: 130 }) + pill(1765, 642, "+", "#BFF0D2", c.p(4, 2.2), { size: 46, w: 100 });
+    }
+    return s;
+  },
+
+  soru2(c) {
+    let s = quizFrame(c);
+    const up = c.u > c.L(1) ? 65 : 0;
+    s += pop(960, 390 - up, c.p(0, .2), card(560, 300 - up, 800, 180, "#FFF3D1") + title(960, 390 - up, "f(x) = 3x − 12", { size: 96 }));
+    if (!up) s += pop(960, 590, c.p(0, 1.5), title(960, 590, "Sıfırı kaç?", { size: 90, fill: RED }));
+    else {
+      s += fade(c.p(1, .2), title(960, 495, "3x − 12 = 0", { size: 86 }));
+      s += pill(960, 620, "x = 4  ✓", "#BFF0D2", c.p(1, 2), { size: 70, w: 440 });
+      // sayı doğrusu
+      s += fade(c.p(1, 3.2), `<path d="M460 760H1460" stroke="${INK}" stroke-width="6"/><path d="M460 760H960" stroke="${RED}" stroke-width="14"/><path d="M960 760H1460" stroke="${GREEN}" stroke-width="14"/><circle cx="960" cy="760" r="20" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>` +
+        title(960, 815, "4", { size: 48 }) + title(700, 715, "−", { size: 80, fill: RED }) + title(1220, 715, "+", { size: 80, fill: GREEN }));
+      s += confetti(c, c.L(1) + 2);
+    }
+    return s;
+  },
+
+  artan(c) {
+    const i = c.line;
+    const g = plane(860, 545, 150, 85, -5, 7, -3, 5, c.p(0, .1));
+    const f = through([[-4, -1], [-1, 3], [2, -2], [6, 4]]);
+    let s = g.s + stroke(g.path(f, -4, 6), ease(c.p(0, .6, 2)), BLUE, 9);
+    const parts = [[1, -4, -1, GREEN, "ARTAN ↗"], [2, -1, 2, RED, "AZALAN ↘"], [3, 2, 6, GREEN, "ARTAN ↗"]];
+    let mx = -4;
+    parts.forEach(([li, a, b, col, lab]) => {
+      if (c.u < c.L(li)) return;
+      const p = ease(clamp((c.u - c.L(li) - .4) / (c.len(li) - 1)));
+      mx = lerp(a, b, p);
+      if (p > 0) s += stroke(g.path(f, a, mx), 1, col, 14);
+      s += pill(g.X((a + b) / 2), 180, lab, col === GREEN ? "#BFF0D2" : "#FFD3DA", c.p(li, 1.2), { size: 40, w: 270 });
+      s += fade(c.p(li, 1.6), `<path d="M${g.X(a)} ${g.Y(-3)}H${g.X(b)}" stroke="${col}" stroke-width="12" stroke-linecap="round"/>` + text((g.X(a) + g.X(b)) / 2, g.Y(-3) + 34, `[${num(a)}, ${num(b)}]`, { size: 36, weight: 700, fill: col }), 0);
+    });
+    if (c.u > c.L(1)) {
+      const moving = parts.some(([li]) => c.u > c.L(li) + .4 && c.u < c.E(li) - .5);
+      s += mikey(g.X(mx) - 55, g.Y(f(mx)) - 139, 110, c.u, { mood: moving ? "walk" : "happy" });
+    }
+    return s;
+  },
+
+  uc(c) {
+    const g = plane(860, 545, 150, 85, -5, 7, -3, 5, 1);
+    const f = through([[-4, -1], [-1, 3], [2, -2], [6, 4]]);
+    let s = g.s + stroke(g.path(f, -4, 6), 1, BLUE, 9);
+    [[-4, -1], [6, 4]].forEach(([x, y]) => s += dot(g.X(x), g.Y(y), 1, BLUE, 11));
+    const mark = (li, x, y, col, lab, dx, dy) => {
+      if (c.u < c.L(li)) return "";
+      const p = ease(c.p(li, .3, 1));
+      return stroke(`M${g.X(x)} ${g.Y(0)}V${g.Y(y)}H${g.X(0)}`, p, col, 5, p >= 1 ? 'stroke-dasharray="12 10"' : "") +
+        dot(g.X(x), g.Y(y), c.p(li, 1), col, 18) + pill(g.X(x) + dx, g.Y(y) + dy, lab, col === GREEN ? "#BFF0D2" : "#FFD3DA", c.p(li, 2), { size: 40 });
+    };
+    s += mark(1, 6, 4, GREEN, "En büyük değer: 4", -220, -52);
+    s += mark(2, 2, -2, RED, "En küçük değer: −2", 270, 30);
+    if (c.u > c.L(0) && c.u < c.L(1)) s += pop(430, 190, c.p(0, .3), title(430, 190, "En yüksek? En alçak?", { size: 62, fill: PURPLE }));
+    if (c.u > c.L(3)) {
+      s += pill(420, 170, "Değer → y ekseninde", GOLD, c.p(3, .6), { size: 40, w: 520 });
+      s += pill(420, 265, "Yeri → x ekseninde", "#CDEBFF", c.p(3, 3.4), { size: 40, w: 520 });
+    }
+    return s;
+  },
+
+  soru3(c) {
+    const g = plane(520, 700, 130, 75, -1, 8, -2, 6, c.p(0, .1));
+    const f = through([[0, 1], [2, 5], [5, -1], [7, 2]]);
+    let s = quizFrame(c, 1680, 420) + g.s + stroke(g.path(f, 0, 7), ease(c.p(0, .4, 1.5)), BLUE, 9);
+    [[0, 1], [2, 5], [5, -1], [7, 2]].forEach(([x, y]) => s += dot(g.X(x), g.Y(y), c.p(0, 1.6), BLUE, 11));
+    if (c.u > c.L(1)) {
+      s += stroke(g.path(f, 2, 5), ease(c.p(1, .2, 1.8)), RED, 15);
+      s += fade(c.p(1, 2), `<path d="M${g.X(2)} ${g.Y(-2)}H${g.X(5)}" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>`, 0);
+      s += pill(1680, 420, "[2, 5]  ✓", "#BFF0D2", c.p(1, 2.6), { size: 62, w: 350 });
+      s += confetti(c, c.L(1) + 2.6);
+    }
+    return s;
+  },
+
+  birebir(c) {
+    const i = c.line;
+    let s = "";
+    if (i < 3) {
+      s += fade(c.p(0, .3), title(960, 175, "Bire bir fonksiyon", { size: 70 }), -20);
+      const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c", "d"],
+        [[0, 0, c.p(1, .6), GREEN], [1, 1, c.p(1, 1.4), PURPLE], [2, 3, c.p(1, 2.2), ORANGE]], c.p(0, .8));
+      s += m.s + pill(1600, 540, "Herkesin yeri ayrı", "#BFF0D2", c.p(1, 3.2), { size: 40 });
+      if (i === 2) s += pill(330, 540, "Yatay doğru testi", "#FFD3DA", c.p(2, .3), { size: 40 });
+      return s;
+    }
+    s += title(960, 165, "Yatay doğru testi", { size: 66 });
+    const a = plane(520, 580, 100, 58, -3, 3, -4, 5, c.p(3));
+    s += a.s + stroke(a.path(x => 2 * x + 1, -2.4, 2), ease(c.p(3, .3)), BLUE, 8);
+    const yl = c.u < c.L(3) + 5 ? lerp(-3, 4, .5 - .5 * Math.cos(Math.max(0, c.u - c.L(3) - 1) * 1.3)) : 3;
+    if (c.u > c.L(3) + 1) s += `<path d="M${a.X(-3.3)} ${a.Y(yl)}H${a.X(3.3)}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>` + dot(a.X((yl - 1) / 2), a.Y(yl), 1);
+    s += text(520, 225, "f(x) = 2x + 1", { size: 44, weight: 700, fill: BLUE });
+    s += pill(520, 850 - 25, "✓ Bire bir", "#BFF0D2", c.p(3, 3.4), { size: 40 });
+    if (i >= 4) {
+      const b = plane(1400, 710, 110, 80, -3, 3, -1, 5, c.p(4));
+      s += b.s + stroke(b.path(x => x * x, -2.3, 2.3), ease(c.p(4, .3)), PURPLE, 8);
+      s += text(1400, 225, "f(x) = x²", { size: 44, weight: 700, fill: PURPLE });
+      if (c.u > c.L(4) + 1.3) {
+        s += `<path d="M${b.X(-3.3)} ${b.Y(4)}H${b.X(3.3)}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
+        s += dot(b.X(-2), b.Y(4), c.p(4, 2.2), GOLD, 17) + dot(b.X(2), b.Y(4), c.p(4, 3), GOLD, 17);
+        s += fade(c.p(4, 3.6), text(b.X(-2) - 90, b.Y(4) - 38, "(−2, 4)", { size: 38, weight: 700 }) + text(b.X(2) + 90, b.Y(4) - 38, "(2, 4)", { size: 38, weight: 700 }));
+      }
+      s += pill(1400, 850 - 25, "✗ Bire bir değil", "#FFD3DA", c.p(4, 4.6), { size: 40 });
+    }
+    return s;
+  },
+
+  orten(c) {
+    const i = c.line;
+    let s = fade(c.p(0), title(960, 175, i === 2 ? "İçine fonksiyon" : "Örten fonksiyon", { size: 70 }), -20);
+    if (i !== 2) {
+      const st = i === 0 ? 0 : 1;
+      const m = mapping(960, 540, [1, 2, 3, 4], ["a", "b", "c"],
+        [[0, 0, c.p(st, .5)], [1, 1, c.p(st, .9)], [2, 2, c.p(st, 1.3)], [3, 2, c.p(st, 1.7)]], i === 3 ? 1 : c.p(st));
+      s += m.s;
+      if (i === 1) m.ry.forEach((y, k) => s += pop(m.rx, y, c.p(1, 2 + k * .3), `<circle cx="${m.rx}" cy="${y}" r="52" fill="none" stroke="${GREEN}" stroke-width="9"/>`));
+      if (i === 1) s += pill(1600, 540, "✓ Örten", "#BFF0D2", c.p(1, 3), { size: 48 });
+      if (i === 3) s += pop(1590, 540, c.p(3, .5), card(1330, 450, 520, 180, "#C8F2D8") + title(1590, 505, "Görüntü kümesi", { size: 48 }) + title(1590, 575, "= Değer kümesi", { size: 48 }));
+    } else {
+      const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(2, .5)], [1, 1, c.p(2, .9)], [2, 1, c.p(2, 1.3)]], c.p(2));
+      s += m.s + pop(m.rx, m.ry[2], c.p(2, 1.8), `<circle cx="${m.rx}" cy="${m.ry[2]}" r="${52 + Math.sin(c.u * 8) * 5}" fill="none" stroke="${RED}" stroke-width="8" stroke-dasharray="14 10"/>`);
+      s += pill(1600, 540, "✗ Örten değil", "#FFD3DA", c.p(2, 2.4), { size: 44 });
+    }
+    return s;
+  },
+
+  cift(c) {
+    const g = plane(700, 730, 160, 110, -3, 3, -1, 5, c.p(0, .1));
+    let s = g.s + stroke(g.path(x => x * x, 0, 2.23), ease(c.p(0, .5)), PURPLE, 9) + stroke(g.path(x => x * x, -2.23, 0), c.u < c.L(1) ? ease(c.p(0, .5)) : 1, PURPLE, 9);
+    s += pop(1500, 270, c.p(0, .8), card(1210, 180, 580, 180, "#EBE0FF") + title(1500, 235, "ÇİFT", { size: 58 }) + title(1500, 310, "f(−x) = f(x)", { size: 56 }));
+    if (c.u < c.L(1)) {
+      s += dot(g.X(2), g.Y(4), c.p(0, 2.6), GOLD, 17) + dot(g.X(-2), g.Y(4), c.p(0, 4), GOLD, 17);
+      s += pill(1500, 480, "f(2) = 4", "#fff", c.p(0, 2.8), { size: 48 }) + pill(1500, 600, "f(−2) = 4", "#fff", c.p(0, 4.2), { size: 48 });
+    } else {
+      // sağ yarı y ekseninden katlanıp sola geçer
+      const k = Math.cos(Math.PI * ease(clamp((c.u - c.L(1) - 2.2) / 2.6)));
+      s += `<g transform="translate(${g.X(0)} 0) scale(${k} 1) translate(${-g.X(0)} 0)"><path d="${g.path(x => x * x, 0, 2.23)}L${g.X(0)} ${g.Y(5)}Z" fill="${GOLD}" opacity=".45"/>${stroke(g.path(x => x * x, 0, 2.23), 1, ORANGE, 9)}</g>`;
+      s += `<path d="M${g.X(0)} ${g.Y(-1)}V${g.Y(5.3)}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12" opacity="${c.p(1, 1)}"/>`;
+      s += pill(1500, 520, "y eksenine göre simetrik", GOLD, c.p(1, .6), { size: 40 });
+    }
+    return s;
+  },
+
+  tek(c) {
+    const i = c.line;
+    const g = plane(700, 500, 150, 90, -3, 3, -3, 3, c.p(0, .1));
+    const f = x => x * x * x / 4;
+    let s = g.s + stroke(g.path(f, -2.28, 2.28), ease(c.p(0, .5, 1.5)), GREEN, 9);
+    s += pop(1500, 270, c.p(0, .8), card(1210, 180, 580, 180, "#D7F5E2") + title(1500, 235, "TEK", { size: 58 }) + title(1500, 310, "f(−x) = −f(x)", { size: 56 }));
+    if (i === 0) {
+      s += dot(g.X(2), g.Y(2), c.p(0, 2.6), GOLD, 17) + dot(g.X(-2), g.Y(-2), c.p(0, 4), GOLD, 17);
+      s += pill(1500, 480, "f(2) = 2", "#fff", c.p(0, 2.8), { size: 48 }) + pill(1500, 600, "f(−2) = −2", "#fff", c.p(0, 4.2), { size: 48 });
+    } else {
+      const a = 180 * ease(clamp((c.u - c.L(1) - 2) / 2.8));
+      s += `<g transform="rotate(${a} ${g.X(0)} ${g.Y(0)})">${stroke(g.path(f, -2.28, 2.28), 1, ORANGE, 9, 'opacity=".9"')}<circle cx="${g.X(2)}" cy="${g.Y(2)}" r="17" fill="${GOLD}" stroke="${INK}" stroke-width="3.5"/></g>`;
+      s += `<circle cx="${g.X(0)}" cy="${g.Y(0)}" r="11" fill="${RED}"/>`;
+      s += pill(1500, 500, "orijine göre simetrik", GOLD, c.p(1, .6), { size: 40 });
+      s += pill(1500, 620, `↻ ${Math.round(a)}°`, "#fff", c.p(1, 1.6), { size: 54, w: 260 });
+      s += pill(1500, 760, "Çoğu fonksiyon: ne tek ne çift", "#FFD3DA", c.p(2, .2), { size: 36 });
+    }
+    return s;
+  },
+
+  soru4(c) {
+    let s = quizFrame(c);
+    const up = c.u > c.L(1) ? 65 : 0;
+    s += pop(960, 390 - up, c.p(0, .2), card(560, 300 - up, 800, 180, "#FFF3D1") + title(960, 390 - up, "f(x) = x² + 5", { size: 96 }));
+    if (!up) s += pop(960, 590, c.p(0, 1.5), title(960, 590, "Tek mi, çift mi?", { size: 90, fill: RED }));
+    else {
+      s += fade(c.p(1, .2), title(960, 505, "f(−x) = (−x)² + 5", { size: 82 }));
+      s += fade(c.p(1, 2.6), title(960, 620, "= x² + 5 = f(x)", { size: 82 }));
+      s += pill(960, 750, "ÇİFT  ✓", "#BFF0D2", c.p(1, 4.4), { size: 72, w: 440 });
+      s += confetti(c, c.L(1) + 4.4);
+    }
+    return s;
+  },
+
+  ozet(c) {
+    let s = fade(c.p(0, .2), title(960, 165, "Özet", { size: 90 }), -20);
+    const items = [
+      ["Fonksiyon", "Her girdiye tam bir çıktı", "#CDEBFF"],
+      ["Sıfır ve işaret", "f(x) = 0  •  üst +, alt −", "#FFD3DA"],
+      ["Artan / azalan", "Yokuş yukarı ↗  •  aşağı ↘", "#C8F2D8"],
+      ["Bire bir / örten", "Yatay doğru  •  boşta yok", "#FFE9AE"],
+      ["Çift / tek", "y ekseni  •  orijin", "#EBE0FF"],
+    ];
+    items.forEach(([h, t, col], k) => {
+      const y = 290 + k * 112;
+      s += pop(960, y, c.p(k + 1, .2), card(380, y - 46, 1160, 92, col, 18, 6) + title(420, y, h, { size: 42, anchor: "start" }) + text(1505, y, t, { size: 38, anchor: "end", weight: 700 }));
+    });
+    if (c.u > c.L(6)) s += confetti(c, c.L(6)) + pill(1720, 500, "Sıra sende!", GOLD, c.p(6, .3), { size: 46 });
+    return s;
+  },
+};
+
+function quizFrame(c, cx = 1680, cy = 300) {
+  let s = fade(c.p(0), title(960, 150, "✎ Sıra sende!", { size: 66, fill: PURPLE }), -20);
+  // geri sayım: soru bittikten cevap başlayana kadar
+  const left = c.L(1) - c.u;
+  if (c.u > c.E(0) && left > 0) {
+    const n = Math.min(5, Math.ceil(left)), q = clamp(left / (c.L(1) - c.E(0))), R = 90;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="${GRID}" stroke-width="18"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${PURPLE}" stroke-width="18" pathLength="1" stroke-dasharray="${q} 1" transform="rotate(-90 ${cx} ${cy})"/>` +
+      title(cx, cy, n, { size: 90 });
+  }
+  return s;
+}
+function confetti(c, at) {
+  const d = c.u - at;
+  if (d < 0 || d > 2.6) return "";
+  let s = "";
+  for (let i = 0; i < 70; i++) {
+    const r = n => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
+    const x = 960 + (r(1) - .5) * 1500 * Math.min(1, d * 1.6), y = 500 - r(2) * 420 * Math.min(1, d * 2.2) + 330 * d * d * (.5 + r(3));
+    s += `<rect x="${x}" y="${y}" width="16" height="26" rx="4" fill="${[RED, GREEN, MAT, GOLD, PURPLE][i % 5]}" transform="rotate(${r(4) * 360 + d * 300} ${x + 8} ${y + 13})" opacity="${clamp(2.6 - d)}"/>`;
+  }
+  return s;
+}
+
+/* ---------- ortak katman ---------- */
+let TL = null;
+let background = "";
+for (let x = 0; x <= 1920; x += 48) background += `M${x} 0V1080`;
+for (let y = 0; y <= 1080; y += 48) background += `M0 ${y}H1920`;
+background = `<rect width="1920" height="1080" fill="${PAPER}"/><path d="${background}" stroke="${GRID}" stroke-width="2" fill="none"/>`;
+
+window.setTimeline = tl => { TL = tl; };
+window.render = t => {
+  let si = TL.scenes.findIndex(s => t < s.end);
+  if (si < 0) si = TL.scenes.length - 1;
+  const sc = TL.scenes[si], ls = sc.lines;
+  let line = 0;
+  while (line < ls.length - 1 && t >= ls[line + 1].start) line++;
+  const u = t - sc.start;
+  const c = {
+    u, line,
+    L: i => ls[i].start - sc.start,
+    E: i => ls[i].end - sc.start,
+    len: i => ls[i].end - ls[i].start,
+    p: (i, delay = 0, dur = .5) => clamp((u - (ls[i].start - sc.start) - delay) / dur),
+  };
+  const alpha = clamp(u / .35) * clamp((sc.end - t) / .3);
+  const cur = ls[line], speaking = t >= cur.start && t <= cur.end;
+  const talk = speaking ? TL.env[Math.floor(t * TL.fps)] || 0 : 0;
+  let mood = cur.mood;
+  if (cur.quiz && t > cur.end) mood = "think";
+  if (t < cur.start) mood = "idle";
+
+  let s = background;
+  s += `<g opacity="${alpha}">${SCENES[sc.id](c)}</g>`;
+  // üst şerit: bölüm adı ve ilerleme
+  const w = sc.title.length * 19 + 80;
+  if (sc.id !== "giris") s += card(40, 30, w, 64, MAT, 32, 5) + title(40 + w / 2, 62, sc.title, { size: 32 });
+  s += `<rect x="0" y="1068" width="1920" height="12" fill="${GRID}"/><rect x="0" y="1068" width="${1920 * t / TL.duration}" height="12" fill="${BLUE}"/>`;
+  s += text(1870, 60, "capi", { size: 46, font: "Caveat, cursive", weight: 700, anchor: "end", fill: RED });
+  // Mikey ve altyazı balonu
+  s += mikey(45, 795, 215, t, { mood, talk });
+  s += `<path d="M300 955L262 935L300 915" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  s += card(300, 885, 1570, 150, "#fff", 30, 7);
+  s += `<path d="M302 918V952" stroke="#fff" stroke-width="8"/>`;
+  s += `<foreignObject x="335" y="888" width="1500" height="144"><div xmlns="http://www.w3.org/1999/xhtml" style="height:144px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 40px/1.3 'Work Sans',sans-serif;color:${INK};text-wrap:balance">${esc(cur.s)}</div></foreignObject>`;
+  document.getElementById("stage").innerHTML = s;
+};
+</script>
+</html>
