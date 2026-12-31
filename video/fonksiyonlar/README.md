@@ -7,7 +7,11 @@ Uygulamanın maskotu Mikey'in fonksiyonları anlattığı, Türkçe seslendirmel
 - `video.html`: çizimler ve animasyon
 - `ciz.js`: kareleri çizip `out/mikey-fonksiyonlar.mp4` dosyasını üretir
 
-Gerekenler: Python (`piper-tts`, `numpy`), Node (`playwright`), `ffmpeg`.
+Gerekenler: Node (`playwright`), `ffmpeg` ve Python paketleri (`torch`, `numpy`, `soundfile`, `faster-whisper`, `normalizer-tr==0.7.0`, `yazgi-tts`).
+
+```bash
+pip install torch numpy soundfile faster-whisper normalizer-tr==0.7.0 https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl
+```
 
 ```bash
 npm install
@@ -17,4 +21,4 @@ npm install
 npm run video
 ```
 
-Ses: Piper `tr_TR-dfki-medium` (CC BY-NC-SA 4.0, ticari olmayan kullanım).
+Ses: [yazgı-tts-1](https://huggingface.co/erkamk/yazgi-tts-1), `female-02` (Apache 2.0).

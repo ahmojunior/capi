@@ -1,31 +1,58 @@
 """Senaryoyu seslendirir: out/ses.wav ve out/zaman.json üretir."""
+import difflib
 import json
 import re
-import urllib.request
 from pathlib import Path
 
 import numpy as np
-from piper import PiperVoice, SynthesisConfig
+from faster_whisper import WhisperModel
+from yazgi_tts import YazgiTTS
+from yazgi_tts.turkish_text import number_words
 
 from senaryo import SAHNELER
 
 HERE = Path(__file__).parent
 OUT = HERE / "out"
-VOICE = "tr_TR-dfki-medium"
-URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/"
-RATE, FPS = 22050, 30
+VOICE = "female-02"
+RATE, FPS = 24000, 30
+SEEDS = (7, 11, 23, 31, 47, 59, 71, 83)
+# modelin yanlış okuduğu adlar
+READINGS = {"Mikey": "Mayki"}
 
 OUT.mkdir(exist_ok=True)
-for ext in (".onnx", ".onnx.json"):
-    f = OUT / (VOICE + ext)
-    if not f.exists():
-        urllib.request.urlretrieve(URL + VOICE + ext, f)
-voice = PiperVoice.load(str(OUT / (VOICE + ".onnx")))
-cfg = SynthesisConfig(length_scale=1.08)
+tts = YazgiTTS(OUT / "yazgi" if (OUT / "yazgi").exists() else None, pronunciations=READINGS)
+asr = WhisperModel("small", device="cpu", compute_type="int8")
+
+
+def plain(text):
+    """Karşılaştırma için: küçük harf, rakamlar yazıyla, noktalama ve boşluk yok."""
+    text = text.replace("İ", "i").replace("I", "ı").lower()
+    text = re.sub(r"\bfx\b", "efiks", text).replace("x", "iks")
+    text = re.sub(r"\d+", lambda m: " ".join(number_words(int(m.group()))), text)
+    return re.sub(r"[^a-zçğıöşü]", "", text.replace("â", "a").replace("mikey", "mayki"))
+
+
+def trim(a, pad=.05):
+    """Baştaki ve sondaki sessizliği atar."""
+    loud = np.flatnonzero(np.abs(a) > .02 * np.abs(a).max())
+    p = int(pad * RATE)
+    return a[max(loud[0] - p, 0):loud[-1] + p]
 
 
 def say(text):
-    a = np.concatenate([c.audio_float_array for c in voice.synthesize(text, cfg)])
+    """Cümleyi birkaç kez üretebilir; yazıya döküldüğünde metne en çok benzeyeni seçer."""
+    best = (-1.0, None, 0, "")
+    for n, seed in enumerate(SEEDS, 1):
+        a = trim(tts.say(text, voice=VOICE, seed=seed))
+        low = np.interp(np.arange(0, len(a), RATE / 16000), np.arange(len(a)), a).astype(np.float32)
+        heard = " ".join(s.text.strip() for s in asr.transcribe(low, language="tr", beam_size=5)[0])
+        score = difflib.SequenceMatcher(None, plain(text), plain(heard), autojunk=False).ratio()
+        if score > best[0]:
+            best = (score, a, n, heard)
+        if score >= .93:
+            break
+    score, a, n, heard = best
+    print(f"{score:.2f} ({n}) {len(a) / RATE:4.1f}s | {text}\n{'':17}-> {heard}", flush=True)
     return a * (0.85 / max(np.abs(a).max(), 1e-6))
 
 
