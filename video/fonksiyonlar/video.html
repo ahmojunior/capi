@@ -251,10 +251,10 @@ const SCENES = {
       const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(2, .5)], [2, 2, c.p(2, .9)]], c.p(2));
       const r = 62 + Math.sin(c.u * 8) * 6;
       s += m.s + (c.u > c.L(2) + 1.4 ? `<circle cx="${m.lx}" cy="${m.ly[1]}" r="${r}" fill="none" stroke="${RED}" stroke-width="9"/>` : "");
-      s += pill(1600, 540, "✗ Değil", "#FFD3DA", c.p(2, 2.6));
+      s += pill(1600, 540, "✗ Değil", "#FFD3DA", c.p(2, 1.9));
     } else if (i === 3) {
       const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c", "d"], [[0, 0, c.p(3, .5), RED], [0, 1, c.p(3, 1), RED], [1, 2, c.p(3, 1.4)], [2, 3, c.p(3, 1.8)]], c.p(3));
-      s += m.s + pill(1600, 540, "✗ Değil", "#FFD3DA", c.p(3, 3));
+      s += m.s + pill(1600, 540, "✗ Değil", "#FFD3DA", c.p(3, 2.5));
       s += pop(330, 450, c.p(3, 2.2), title(330, 450, "?!", { size: 130, fill: RED }));
     } else {
       const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(4, .5), PURPLE], [1, 0, c.p(4, 1), PURPLE], [2, 2, c.p(4, 1.4)]], c.p(4));
@@ -503,8 +503,8 @@ const SCENES = {
       const m = mapping(960, 540, [1, 2, 3, 4], ["a", "b", "c"],
         [[0, 0, c.p(st, .5)], [1, 1, c.p(st, .9)], [2, 2, c.p(st, 1.3)], [3, 2, c.p(st, 1.7)]], i === 3 ? 1 : c.p(st));
       s += m.s;
-      if (i === 1) m.ry.forEach((y, k) => s += pop(m.rx, y, c.p(1, 2 + k * .3), `<circle cx="${m.rx}" cy="${y}" r="52" fill="none" stroke="${GREEN}" stroke-width="9"/>`));
-      if (i === 1) s += pill(1600, 540, "✓ Örten", "#BFF0D2", c.p(1, 3), { size: 48 });
+      if (i === 1) m.ry.forEach((y, k) => s += pop(m.rx, y, c.p(1, 1.2 + k * .3), `<circle cx="${m.rx}" cy="${y}" r="52" fill="none" stroke="${GREEN}" stroke-width="9"/>`));
+      if (i === 1) s += pill(1600, 540, "✓ Örten", "#BFF0D2", c.p(1, 2.1), { size: 48 });
       if (i === 3) s += pop(1590, 540, c.p(3, .5), card(1330, 450, 520, 180, "#C8F2D8") + title(1590, 505, "Görüntü kümesi", { size: 48 }) + title(1590, 575, "= Değer kümesi", { size: 48 }));
     } else {
       const m = mapping(960, 540, [1, 2, 3], ["a", "b", "c"], [[0, 0, c.p(2, .5)], [1, 1, c.p(2, .9)], [2, 1, c.p(2, 1.3)]], c.p(2));
