@@ -1631,7 +1631,7 @@ function readLogin(x) {
   return { mode: "lounge", id: x.id, alias: alias || x.id };
 }
 function loadLogin() {
-  try { login = readLogin(JSON.parse(localStorage.getItem(LOGIN_KEY))); } catch (e) { /* depolama kapalı: her açılışta sorulur */ }
+  try { login = readLogin(JSON.parse(localStorage.getItem(LOGIN_KEY))); } catch (e) { /* depolama kapalı: her açılışta misafir */ }
 }
 function setLogin(l) {
   login = l;
@@ -1640,7 +1640,7 @@ function setLogin(l) {
   } catch (e) {}
   applySkin();
 }
-function logout() { setLogin(null); renderHome(); showLogin(); }
+function logout() { setLogin(null); renderHome(); }
 
 function startLogin() {
   loginCode = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -1882,7 +1882,7 @@ function renderHome() {
   ]));
 }
 
-// Mikey's Lounge hesabıyla mı, misafir olarak mı devam edilecek: ana sayfanın üstünde açılan pencere
+// Mikey's Lounge hesabıyla mı, misafir olarak mı devam edilecek: kendiliğinden açılmaz, yalnızca ana sayfanın altındaki "Giriş yap" ile açılır
 const loginDlg = document.getElementById("login");
 function showLogin() {
   if (typeof loginDlg.showModal !== "function" || loginDlg.open) return;
@@ -3220,9 +3220,9 @@ function renderResult() {
 
 // siteye her girişte (her yeni sekmede) bir kez çıkar; aynı sekmede yenileyince tekrar sormaz
 const WARN_KEY = "capi-uyari-v1";
-function showWarning(next) {
+function showWarning() {
   const dlg = document.getElementById("warn");
-  try { if (sessionStorage.getItem(WARN_KEY)) { dlg.remove(); next(); return; } } catch (e) {}
+  try { if (sessionStorage.getItem(WARN_KEY)) { dlg.remove(); return; } } catch (e) {}
   if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
   const done = () => {
     try { sessionStorage.setItem(WARN_KEY, "1"); } catch (e) {}
@@ -3230,7 +3230,7 @@ function showWarning(next) {
   };
   document.getElementById("warn-ok").addEventListener("click", done);
   // Esc de "okudum" sayılır
-  dlg.addEventListener("close", () => { done(); next(); }, { once: true });
+  dlg.addEventListener("close", done, { once: true });
   dlg.showModal();
   dlg.scrollTop = 0;
 }
@@ -3248,7 +3248,7 @@ loadBanks().then(() => {
   setTimeout(() => {
     const intro = document.getElementById("intro");
     intro.classList.add("gone");
-    setTimeout(() => { intro.remove(); showWarning(() => { if (!login) showLogin(); }); }, 450);
+    setTimeout(() => { intro.remove(); showWarning(); }, 450);
   }, Math.max(0, 1200 - (Date.now() - introAt)));
 });
 </script>
