@@ -30,6 +30,7 @@
     --bil: #3FE0C5;
     --tar: #E0B07A;
     --cog: #8EA8FF;
+    --fiz: #7BE07F;
     --fgb: #1273C4;
     --fgo: #C2590A;
     --fgg: #157F47;
@@ -71,6 +72,7 @@
   [data-subject="bil"] { --hl: var(--bil); }
   [data-subject="tar"] { --hl: var(--tar); }
   [data-subject="cog"] { --hl: var(--cog); }
+  [data-subject="fiz"] { --hl: var(--fiz); }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -959,7 +961,9 @@ const SUBJECTS = [
   { key: "ing", name: "İngilizce", file: "questions-ing.json", lessons: "lessons-ing.json", lang: "en-GB", glossary: "glossary-ing.json", locale: "en",
     listenHint: "“forty-two” → 42, “seven thirty” → 7:30",
     goldNote: "kitaptaki kelime listesi", goldTag: "★ Kelime listesi" },
-  // tarih ve coğrafyanın şimdilik yalnız 2. yazılısı var
+  // fizik, tarih ve coğrafyanın şimdilik yalnız 2. yazılısı var
+  { key: "fiz", name: "Fizik", file: "questions-fiz.json", lessons: "lessons-fiz.json", locale: "tr", exams: [2],
+    goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
   { key: "tar", name: "Tarih", file: "questions-tar.json", lessons: "lessons-tar.json", locale: "tr", exams: [2],
     goldNote: "yazılı tipi sorular", goldTag: "★ Yazılı provası" },
   { key: "cog", name: "Coğrafya", file: "questions-cog.json", lessons: "lessons-cog.json", locale: "tr", exams: [2],

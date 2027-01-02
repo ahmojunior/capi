@@ -10,7 +10,7 @@
 
 ## <div align="center">About the Project</div>
 
-**capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, English, history, and geography with short, interactive quizzes, and for preparing for the TÜBİTAK Science Olympiad in computer science. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
+**capi** is a Turkish-language study app for reviewing biology, chemistry, physics, math, German, Turkish literature, English, history, and geography with short, interactive quizzes, and for preparing for the TÜBİTAK Science Olympiad in computer science. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
 
 The site is at **[capi.ahmo.dev](https://capi.ahmo.dev/)**. Its old address, `ahmojunior.github.io/capi`, redirects there.
 
@@ -20,7 +20,7 @@ The site is at **[capi.ahmo.dev](https://capi.ahmo.dev/)**. Its old address, `ah
 Start a mixed round or choose a specific topic. Each round contains up to 10 questions, and questions you miss or have not seen are more likely to appear in future rounds.
 
 ### Multiple Question Types
-Practice with multiple-choice, fill-in-the-blank, true/false, matching, ordering, and open-ended written questions. Many math questions come with a geometric figure, chart, or data table. Every answer includes feedback and an explanation.
+Practice with multiple-choice, fill-in-the-blank, true/false, matching, ordering, and open-ended written questions. Many math and physics questions come with a figure, graph, or data table. Every answer includes feedback and an explanation.
 
 ### German Practice
 For the first exam the German course follows the *Essen und Trinken* unit: food vocabulary and articles, plurals, meals, likes and dislikes, shopping, prices, and recipes. For the second exam it follows the *Besondere Tage* unit: seasons, months, ordinal numbers and dates, *im / am / um / von … bis*, birthdays and parties, invitations and replies, holidays, congratulations, the modal verb *wollen*, and the school festival. All sentences and texts of the second exam are written for the app; they practise the coursebook's vocabulary and structures without copying its texts, exercises, or pictures. Besides the usual question types it adds two Duolingo-style exercises:
@@ -81,6 +81,12 @@ The chemistry section of the second written exam covers the 10th grade topics fr
 - **Yazılı Provası:** a topic at the top of the list with original open-ended questions in the style of the written exam (explaining a misconception, a table for the limiting reactant, finding the error in a solution, interpreting an experiment or a graph), graded step by step (see [Step-by-Step Grading](#step-by-step-grading)).
 - **Figures:** pistons, rigid containers, *P–V* and *V–T* graphs, a barometer, and particle models are drawn for the app.
 
+### Physics Practice (Second Exam)
+**Fizik** has content for the second written exam only, so tapping it opens its topics right away. It covers the 10th grade topics from constant velocity to energy sources: average speed and average velocity, acceleration, graphs and equations of motion with constant acceleration, work, force–displacement graphs, power and electrical energy (kWh), forms of energy and their conversions, potential and kinetic energy, conservation of mechanical energy, and renewable and non-renewable sources. The topics follow MEB's topic and question distribution table for 2026–2027; free fall is not in this exam, and elastic potential energy is covered without its formula.
+
+- **Yazılı Provası:** a topic at the top of the list with original multi-part questions in the style of the written exam (two vehicles meeting, finding the mistake in a velocity–time solution, testing a hypothesis about negative acceleration, comparing work and power, energy lost to friction, an electricity bill), graded step by step.
+- **Figures:** position, velocity, acceleration and force graphs, tracks with hills, force diagrams, and energy chains are drawn for the app from the numbers in each question.
+
 ### Math Practice (Second Exam)
 The math section of the second written exam covers the 10th grade topics from trigonometry to functions: right-triangle trigonometry and the unit circle, the sine and cosine theorems, angle bisectors, medians and area, two-way tables and relative frequency, reading charts and critiquing research claims, primes and prime factorization, number of divisors and perfect squares, GCD and LCM with word problems, divisibility, division and remainders, and functions (domain and range, zeros and sign, increasing and decreasing intervals, one-to-one, onto, odd and even).
 
@@ -88,11 +94,11 @@ The math section of the second written exam covers the 10th grade topics from tr
 - **Figures:** triangles, the unit circle, bar charts, prime factor tables, mapping diagrams, and function graphs are drawn for the app from the numbers in each question.
 
 ### MEB-Style Questions (Second Exam)
-The *Yazılı Provası* topics of chemistry and math each include 18 questions tagged **MEB bu tarzı sever**. They are original questions written in the style of the sample exams published by MEB: a real-life scenario with a figure or table, a claim or proposal to evaluate, points shown for each part, and a scoring key that rewards the reasoning separately from the result. Chemistry also has tables to fill in, *true/false with a reason* questions, a graph to draw, and a research question with a testable hypothesis. When a drawing or a filled-in table is expected, the model answer shows it.
+The *Yazılı Provası* topics of chemistry, physics and math each include 18 questions tagged **MEB bu tarzı sever**. They are original questions written in the style of the sample exams published by MEB: a real-life scenario with a figure or table, a claim or proposal to evaluate, points shown for each part, and a scoring key that rewards the reasoning separately from the result. Chemistry also has tables to fill in, *true/false with a reason* questions, a graph to draw, and a research question with a testable hypothesis. When a drawing or a filled-in table is expected, the model answer shows it.
 
 ### Step-by-Step Grading
 
-The 116 open-ended chemistry and math questions are graded by the site, not by the student. The student solves the question on paper, then opens the steps one at a time and enters the results:
+The 168 open-ended chemistry, physics and math questions are graded by the site, not by the student. The student solves the question on paper, then opens the steps one at a time and enters the results:
 
 - **Boxes and tables:** numbers are typed into the solution line or the table. `5,2`, `5.2`, and `26/5` are the same answer, and each correct box earns its share of the points.
 - **Decisions and reasons:** the student picks the correct justification. The other choices come from common mistakes, and picking one explains what is wrong with it.
@@ -130,7 +136,7 @@ Browsers keep saved data per address, so progress made at the old address is car
 
 ## <div align="center">Question Banks</div>
 
-Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam, chemistry, math, German, history, and geography have content; the biology, literature, and English files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. History and geography have no first exam yet. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
+Each school subject has separate content for each written exam. The first exam's questions and lessons live in `docs/yazili-1/` and the second exam's in `docs/yazili-2/`. For the second exam, chemistry, physics, math, German, history, and geography have content; the biology, literature, and English files are still empty, so that exam shows *Yakında eklenecek* for them until questions are added. Physics, history, and geography have no first exam yet. Question `id`s must be unique across both exams, since progress is stored by `id`. Glossaries are shared by both exams.
 
 First exam (*1. Dönem 1. Yazılı*):
 
@@ -144,6 +150,7 @@ First exam (*1. Dönem 1. Yazılı*):
 Second exam (*1. Dönem 2. Yazılı*):
 
 - **Chemistry:** 241 questions across 12 topics
+- **Physics:** 253 questions across 13 topics
 - **Math:** 339 questions across 16 topics
 - **German:** 228 questions across 11 topics
 - **History:** 136 questions across 11 topics
@@ -153,7 +160,7 @@ Computer Olympiad (*TÜBİTAK Bilim Olimpiyatları · 1. Aşama*), in `docs/olim
 
 - **Computer Olympiad:** 230 questions across 17 topics
 
-Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json` (the second exam also has `questions-tar.json` and `questions-cog.json`); the Computer Olympiad bank is `docs/olimpiyat/questions-bil.json`. A subject's `exams` list in `index.html` names the sections it has; subjects without one use the two written exams. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
+Question banks live in `docs/yazili-<n>/questions-bio.json`, `questions-kim.json`, `questions-mat.json`, `questions-alm.json`, `questions-edb.json`, and `questions-ing.json` (the second exam also has `questions-fiz.json`, `questions-tar.json`, and `questions-cog.json`); the Computer Olympiad bank is `docs/olimpiyat/questions-bil.json`. A subject's `exams` list in `index.html` names the sections it has; subjects without one use the two written exams. Each entry includes an `id`, `unit`, `type`, question text (`q`), and explanation (`why`), plus fields specific to its question type:
 
 | Type | Answer data |
 | --- | --- |
@@ -175,7 +182,7 @@ Any question can also carry an optional `fig` (a figure as a list of drawing com
 
 Illustrations live in `docs/pics.js` and are used by name. A question's `pic` (such as `"pic": "backen"`) shows one under the question. In `mc` and `fill` choices and in `tiles` pairs, a text that starts with `pic:` (such as `"pic:sommer"`) is replaced by the picture. Besides the named scenes, `monat-3` draws a calendar page for a month, `datum-17-6` one for a date, and `uhr-14-00` a clock. A question or lesson step that names a picture that does not exist is skipped and listed as a loading error.
 
-Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, `lessons-ing.json`, and for the second exam `lessons-tar.json` and `lessons-cog.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `pic` (one picture name, or a list of `[name, caption]` pairs shown side by side), `table` (a two-column one can also carry `p`, one picture name per row), a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
+Topic lessons live next to them in `docs/yazili-<n>/lessons-bio.json`, `lessons-kim.json`, `lessons-mat.json`, `lessons-alm.json`, `lessons-edb.json`, `lessons-ing.json`, and for the second exam `lessons-fiz.json`, `lessons-tar.json`, and `lessons-cog.json`, keyed by topic name. Each step has Mikey's line (`say`) and a `title`, plus optional `poem`, `text`, `code`, `pages` (explained below), formulas (`f`), a bullet `list`, `fig`, `pic` (one picture name, or a list of `[name, caption]` pairs shown side by side), `table` (a two-column one can also carry `p`, one picture name per row), a `tip`, a mascot `mood`, and a quick `check` (a question with `q`, `choices`, a zero-based `answer`, and `why`; leave out `choices` and use a boolean `answer` for true/false). A check can also be a list of such questions.
 
 `pages` explains one figure step by step: a list of `{fig, t, m}` where `fig` is the drawing, `t` is the caption and `m` (optional) is a list of math lines. Pages are stacked in the same spot, so the figure stays still while a different part lights up; the reader moves with Devam, the arrows, the dots or a swipe. In `t` and `m`, `{r:…}`, `{b:…}`, `{o:…}` and `{g:…}` color a word red, blue, orange or green to match the highlighted part, and `[[a||b]]` draws a stacked fraction. Figures use the same letters for thick lines (`hr`), shaded areas (`qr`), solid dots (`sr`) and labels (`tr`).
 
@@ -238,6 +245,7 @@ docs/
     ├── lessons-bio.json
     ├── lessons-cog.json
     ├── lessons-edb.json
+    ├── lessons-fiz.json
     ├── lessons-ing.json
     ├── lessons-kim.json
     ├── lessons-mat.json
@@ -246,6 +254,7 @@ docs/
     ├── questions-bio.json
     ├── questions-cog.json
     ├── questions-edb.json
+    ├── questions-fiz.json
     ├── questions-ing.json
     ├── questions-kim.json
     ├── questions-mat.json
