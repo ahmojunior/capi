@@ -12,6 +12,8 @@
 
 **capi** is a Turkish-language study app for reviewing biology, chemistry, math, German, Turkish literature, English, history, and geography with short, interactive quizzes, and for preparing for the TÜBİTAK Science Olympiad in computer science. Choose a subject, pick the written exam you are studying for (*1. Dönem 1. Yazılı* or *1. Dönem 2. Yazılı*), practice across all its topics or focus on one, and review explanations after each answer.
 
+The site is at **[capi.ahmo.dev](https://capi.ahmo.dev/)**. Its old address, `ahmojunior.github.io/capi`, redirects there.
+
 ## <div align="center">Features</div>
 
 ### Flexible Practice
@@ -123,6 +125,8 @@ When the site is opened in a new tab, a pop-up styled like a workplace safety si
 
 ### Progress Tracking
 See your accuracy for each topic. Progress is saved in your browser, so it stays available on the same browser and device.
+
+Browsers keep saved data per address, so progress made at the old address is carried over on the first visit to `capi.ahmo.dev`. The site opens `web/capi.html` from the [ahmotools](https://github.com/ahmojunior/ahmotools) repository, which is still served from `ahmojunior.github.io` and can read the old record, and that page sends it straight back in the `#` part of the address, which never reaches a server. Only a transfer the site started itself is accepted (a random code has to match), every value is checked, and counts are added to whatever the new address already has. If the old address cannot be reached, the app opens as usual, tries again on a later visit, and shows an **İlerlememi getir** button at the bottom of the home page. The old record is never deleted.
 
 ## <div align="center">Question Banks</div>
 

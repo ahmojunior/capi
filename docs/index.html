@@ -221,6 +221,7 @@
     background: none; border: 0; padding: 12px 0; cursor: pointer; color: var(--ink);
     font-family: var(--body); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
   }
+  .moved { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
   .loginmsg { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
 
   /* ---- konu listesi ---- */
@@ -1642,11 +1643,13 @@ function setLogin(l) {
 }
 function logout() { setLogin(null); renderHome(); showLogin(); }
 
+function newCode() { return [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""); }
 function startLogin() {
-  loginCode = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+  loginCode = newCode();
   // sonuç bu sekmeye değil adresle dönerse kod buradan okunur
   try { localStorage.setItem(CODE_KEY, loginCode); } catch (e) {}
-  const url = LOUNGE + "/?capi=" + loginCode;
+  // adres: Lounge sonucu, kendi listesindeki capi adreslerinden buna gönderir
+  const url = LOUNGE + "/?" + new URLSearchParams({ capi: loginCode, adres: location.origin });
   const w = window.open(url, "lounge-giris", "popup,width=460,height=780");
   if (!w) { location.href = url; return; } // pencere engellendi: aynı sekmede aç
   const msg = document.getElementById("loginmsg");
@@ -1675,6 +1678,88 @@ function loginFromUrl() {
   history.replaceState(null, "", location.pathname + location.search);
   try { loginCode = localStorage.getItem(CODE_KEY); } catch (e) {}
   finishLogin(p.get("lounge"), p.get("id"), p.get("alias"));
+}
+
+/* ---------- eski adresteki ilerlemeyi taşıma ---------- */
+
+// Site ahmojunior.github.io/capi adresinden capi.ahmo.dev'e taşındı. Tarayıcı kayıtları adrese bağlı tutar, bu yüzden yeni adres eski
+// ilerlemeyi göremez; eski adres de buraya yönlendirdiği için orada kod çalışmaz. Eski adresle aynı kökte duran küçük bir sayfa
+// (ahmojunior/ahmotools içindeki web/capi.html) kaydı okuyup adresin # kısmında geri getirir. Her tarayıcıda bir kez yapılır:
+// taşınınca store.moved yazılır. Eski adresteki kayıt silinmez
+const MOVE_PAGE = location.hostname === "capi.ahmo.dev" ? "https://ahmojunior.github.io/ahmotools/capi.html" : null;
+const MOVE_KEY = "capi-tasima-kodu"; // { code, at }: başlattığımız taşıma. Başka bir yerden gelen kayıt kabul edilmez
+let moveMsg = null;
+
+// eski kayda ulaşılabiliyorsa oraya gider ve true döner. Ulaşılamıyorsa (ör. okulda engelliyse) sayfa normal açılır, sonraki açılışta yeniden denenir
+async function startMove(byHand) {
+  if (!MOVE_PAGE || store.moved) return false;
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 4000);
+  try {
+    const last = JSON.parse(localStorage.getItem(MOVE_KEY));
+    if (!byHand && last && Math.abs(Date.now() - last.at) < 120000) return false; // az önce gidildi: iki sayfa arasında dönüp durmasın
+    const res = await fetch(MOVE_PAGE, { cache: "no-store", signal: stop.signal });
+    if (!res.ok || !(await res.text()).includes("capi-tasima")) return false;
+    const code = newCode();
+    localStorage.setItem(MOVE_KEY, JSON.stringify({ code, at: Date.now() }));
+    location.replace(MOVE_PAGE + "?kod=" + code);
+    return true;
+  } catch (e) { return false; } // eski adrese ulaşılamadı ya da depolama kapalı
+  finally { clearTimeout(timer); }
+}
+// eski kayıt buraya #tasima=kod&ilerleme=…&giris=… ile döner
+function moveFromUrl() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.has("tasima")) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  try {
+    const last = JSON.parse(localStorage.getItem(MOVE_KEY));
+    if (store.moved || !last || !last.code || p.get("tasima") !== last.code) return;
+    localStorage.removeItem(MOVE_KEY);
+  } catch (e) { return; }
+  let old = null, oldLogin = null;
+  try { old = JSON.parse(p.get("ilerleme")); } catch (e) { /* bozuk kayıt: eski adreste de okunamıyordu */ }
+  try { oldLogin = readLogin(JSON.parse(p.get("giris"))); } catch (e) {}
+  if (mergeStore(old)) moveMsg = "Eski adresteki ilerlemen buraya taşındı.";
+  store.moved = true; // ilerlemeyle aynı kayıtta: ikisi birlikte yazılır, yarım kalmaz
+  saveStore();
+  if (!login && oldLogin) setLogin(oldLogin);
+}
+// gelen kayıt denetlenerek eklenir. İki adresteki çalışmalar ayrı olduğu için sayılar toplanır, derslerde en iyi puan kalır
+function mergeStore(old) {
+  const obj = (x) => x && typeof x === "object" && !Array.isArray(x) ? x : {};
+  const num = (x) => Number.isInteger(x) && x > 0 ? Math.min(x, 99999) : 0;
+  let n = 0;
+  for (const [id, x] of Object.entries(obj(obj(old).q))) {
+    if (!/^[a-z0-9]{1,20}(-[a-z0-9]{1,20}){1,4}$/i.test(id)) continue;
+    const a = obj(x), b = stat(id);
+    const s = { c: b.c + num(a.c), w: b.w + num(a.w) };
+    const skips = (b.s || 0) + num(a.s);
+    if (skips) s.s = skips;
+    if (s.c + s.w + skips) { store.q[id] = s; n++; }
+  }
+  for (const [k, x] of Object.entries(obj(obj(old).les))) {
+    if (!/^[a-z]{1,10}(@\d)?\/.{1,120}$/.test(k) || !num(obj(x).n)) continue;
+    store.les = store.les || {};
+    const b = store.les[k] || { n: 0, best: 0 };
+    store.les[k] = { n: b.n + num(x.n), best: Math.max(b.best, num(x.best)) };
+    n++;
+  }
+  return n;
+}
+// ana sayfanın altındaki satır: taşıma bitince bir kez haber verir, henüz yapılamadıysa elle denemeyi sunar
+function moveLine() {
+  if (moveMsg) return el("p", { class: "moved", role: "status", text: moveMsg });
+  if (!MOVE_PAGE || store.moved) return null;
+  const msg = el("span", { role: "status", text: "Eski adresteki ilerlemen henüz gelmedi." });
+  const btn = el("button", { class: "linkbtn", type: "button", onclick: async () => {
+    btn.disabled = true;
+    msg.textContent = "Eski adrese bakılıyor…";
+    if (await startMove(true)) return;
+    msg.textContent = "Eski adrese şu an ulaşılamıyor. Kaydın duruyor, sonra yeniden dene.";
+    btn.disabled = false;
+  } }, ["İlerlememi getir"]);
+  return el("div", { class: "who" }, [msg, btn]);
 }
 
 // Özel Mikey'ler bu repoda durmaz: çizimler ve hangi numaranın hangisine sahip olduğu Lounge'daki mikey.js + mikey.css'ten gelir.
@@ -1880,6 +1965,8 @@ function renderHome() {
     el("span", { text: lounge ? login.alias + " olarak giriş yaptın." : "Misafir olarak çalışıyorsun." }),
     el("button", { class: "linkbtn", type: "button", onclick: lounge ? logout : showLogin }, [lounge ? "Çıkış yap" : "Giriş yap"])
   ]));
+  const move = moveLine();
+  if (move) app.appendChild(move);
 }
 
 // Mikey's Lounge hesabıyla mı, misafir olarak mı devam edilecek: ana sayfanın üstünde açılan pencere
@@ -3240,9 +3327,12 @@ function showWarning(next) {
 loadStore();
 loadLogin();
 loginFromUrl();
+moveFromUrl();
+const moving = startMove();
 applySkin();
 const introAt = Date.now();
-loadBanks().then(() => {
+loadBanks().then(() => moving).then((leaving) => {
+  if (leaving) return; // eski adresteki kaydı almaya gidiliyor, sayfa birazdan yeniden açılacak
   renderHome();
   // açılış ekranı en az bu kadar durur, yoksa yükleme hızlıysa göz kırpıp geçer
   setTimeout(() => {
